@@ -19,7 +19,8 @@
 This is a temporary "coming soon" website for **Outfox Energía**. It will stay live while the company setup and processes in Spain are being completed, then be replaced by the full website.
 
 The page introduces the brand, explains what customers can expect, and features the Outfox fox mascot in a Spanish village scene.
-<img width="1850" height="989" alt="image" src="https://github.com/user-attachments/assets/b6599bcf-d946-4f00-b078-280f1bf8815d" />
+<img width="1394" height="785" alt="image" src="https://github.com/user-attachments/assets/bd06cd80-0c2e-4f71-9f90-47553fb235f3" />
+
 
 
 ### Features
