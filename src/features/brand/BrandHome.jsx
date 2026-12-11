@@ -22,6 +22,8 @@ export function linkFor(key, locale, plan) {
       return "#tarifas";
     case "how":
       return "#como-funciona";
+    case "about":
+      return locale === "en" ? "/sobre-nosotros?lang=en" : "/sobre-nosotros";
     case "faq":
       return "#preguntas";
     case "contact":
@@ -458,10 +460,9 @@ export const organization = {
   sameAs: [],
 };
 
-/** Everything under the hero: tariffs, price chart, steps, why Outfox, FAQ and the call to action. Shared by every version of the home page. */
-export function LowerSections({ copy, locale }) {
+/** The tariffs: two cards, a footnote and a notice. The glow page places this section higher up, so it is its own component. */
+export function TariffsSection({ copy, locale }) {
   return (
-    <>
         <section className="sec" id="tarifas">
           <div className="wrap">
             <div className="sec-head">
@@ -489,7 +490,16 @@ export function LowerSections({ copy, locale }) {
             </div>
           </div>
         </section>
+  );
+}
 
+/** Everything under the hero: tariffs, price chart, steps, why Outfox, FAQ and the call to action. Shared by every version of the home page. */
+export function LowerSections({ copy, locale, includeTariffs = true, includeFeature = true }) {
+  return (
+    <>
+        {includeTariffs ? <TariffsSection copy={copy} locale={locale} /> : null}
+
+        {includeFeature ? (
         <section className="sec band">
           <div className="wrap feature">
             <div className="chartcard">
@@ -516,6 +526,7 @@ export function LowerSections({ copy, locale }) {
             </div>
           </div>
         </section>
+        ) : null}
 
         <section className="sec" id="como-funciona">
           <div className="wrap">
@@ -592,6 +603,14 @@ export function LowerSections({ copy, locale }) {
         <section className="sec tight">
           <div className="wrap">
             <div className="ctaband">
+              <img
+                className="ctaband-fox"
+                src="/assets/fox-blink.webp"
+                alt={locale === "en" ? "Outfox Energía mascot" : "Mascota de Outfox Energía"}
+                width="96"
+                height="144"
+                loading="lazy"
+              />
               <div>
                 <h2>{copy.cta.title}</h2>
                 <p>{copy.cta.text}</p>

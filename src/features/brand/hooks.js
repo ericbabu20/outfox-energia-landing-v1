@@ -25,13 +25,13 @@ function addHeadTags(tags) {
  *    so it can never change the look of the sign-up or the legal pages;
  *  - the page language, the title, the description, "noindex" (pre-launch), theme colour and favicon.
  */
-export function useBrandPage(copy, locale, extraCss = "") {
+export function useBrandPage(copy, locale, extraCss = "", { light = true } = {}) {
   useLayoutEffect(() => {
     const style = document.createElement("style");
     style.dataset.brandHome = "";
     // `extraCss` lets another version of the home page add its own rules after the brand ones.
-    // The white theme (light.css) comes last so it wins over the dark colours of the other two.
-    style.textContent = siteCss + extraCss + lightCss;
+    // The white theme (light.css) comes last when `light` is true so it wins over the dark colours.
+    style.textContent = siteCss + extraCss + (light ? lightCss : "");
     document.head.appendChild(style);
 
     // The older pages of this app style <body data-page="home"> and hide elements named .hero-fox / .rise / ...
@@ -48,7 +48,7 @@ export function useBrandPage(copy, locale, extraCss = "") {
       else body.dataset.page = previousPage;
       if (hadMotion) documentElement.classList.add("motion");
     };
-  }, [extraCss]);
+  }, [extraCss, light]);
 
   useEffect(() => {
     const previousTitle = document.title;

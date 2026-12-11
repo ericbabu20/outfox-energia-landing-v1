@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { A, contact, LowerSections, SiteFooter } from "./BrandHome";
+import { A, contact, LowerSections, SiteFooter, TariffsSection } from "./BrandHome";
 import { BrandChat } from "./BrandChat";
 import { brandCopy } from "./copy";
 import { editorialCopy } from "./editorialCopy";
@@ -274,6 +274,7 @@ export function GlowHome({ locale }) {
 
   const rootRef = useRef(null);
   const restRef = useRef(null);
+  const tariffsRef = useRef(null);
   const canvasRef = useRef(null);
   const navRef = useRef(null);
   const h1Ref = useRef(null);
@@ -287,6 +288,7 @@ export function GlowHome({ locale }) {
 
   useBrandPage(copy, locale, glowCss);
   useReveal(restRef, locale);
+  useReveal(tariffsRef, locale);
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [locale]);
@@ -521,6 +523,14 @@ export function GlowHome({ locale }) {
                   </A>
                 </div>
               </div>
+              <img
+                src="/assets/fox-blink.webp"
+                alt={en ? "Outfox Energía mascot" : "Mascota de Outfox Energía"}
+                width="180"
+                height="270"
+                className="gx-hero-fox gx-fade"
+                style={{ "--d": "0.6s" }}
+              />
             </div>
             <div className="gx-stage-pitch">
               <p className="gx-lede">{hero.lede}</p>
@@ -541,6 +551,11 @@ export function GlowHome({ locale }) {
             </p>
           </div>
         </section>
+
+        {/* The tariffs come right after the statement, as the third section of the page. */}
+        <div ref={tariffsRef} className="vx-root gx-rest gx-tariffs">
+          <TariffsSection copy={copy} locale={locale} />
+        </div>
 
         <section className="gx-split" id="split" ref={splitRef}>
           <div className="gx-l">
@@ -604,7 +619,7 @@ export function GlowHome({ locale }) {
 
       {/* Everything below the dark panel is the same content as on the other versions, on white. */}
       <div ref={restRef} className="vx-root gx-rest">
-        <LowerSections copy={copy} locale={locale} />
+        <LowerSections copy={copy} locale={locale} includeTariffs={false} includeFeature={false} />
         <SiteFooter copy={copy} locale={locale} logoSrc="/assets/logo-wordmark-dark.png" />
         <BrandChat copy={copy} contact={contact} contactHref="#contacto" />
       </div>

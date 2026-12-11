@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useSearchParams } from "react-router";
+import { AboutPage } from "./features/brand/AboutPage";
 import { BrandHome } from "./features/brand/BrandHome";
 import { EditorialHome } from "./features/brand/EditorialHome";
 import { GlowHome } from "./features/brand/GlowHome";
@@ -31,6 +32,8 @@ export function App() {
       {/* The same page with a glowing hero, a statement that appears as you scroll and a dark photo panel (see src/features/brand/GlowHome.jsx). */}
       <Route path="/glow" element={<GlowHome key="es" locale="es" />} />
       <Route path="/en/glow" element={<GlowHome key="en" locale="en" />} />
+      {/* Sobre nosotros / About us (same route for ES and EN, language from the ES/EN toggle). */}
+      <Route path="/sobre-nosotros" element={<AboutPage />} />
       {/* The previous home page (fog hero, Halden look) is kept here until the team decides to remove it. */}
       <Route path="/classic" element={<HomePage />} />
       {/* Prototype only. Reachable by URL; nothing on the live site links to it. */}

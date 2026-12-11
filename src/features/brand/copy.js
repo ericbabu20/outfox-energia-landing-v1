@@ -22,7 +22,7 @@ export const brandCopy = {
       menuLabel: "Menú",
       items: [
         { text: "Tarifas", href: "tariffs" },
-        { text: "Cómo funciona", href: "how" },
+        { text: "Sobre nosotros", href: "about" },
         { text: "Preguntas", href: "faq" },
         { text: "Contacto", href: "contact" },
       ],
@@ -174,6 +174,7 @@ export const brandCopy = {
           title: "Outfox",
           links: [
             { text: "Tarifas", href: "tariffs" },
+            { text: "Sobre nosotros", href: "about" },
             { text: "Contratar", href: "signup" },
             { text: "Preguntas frecuentes", href: "faq" },
             { text: "Contacto", href: "contact" },
@@ -233,7 +234,7 @@ export const brandCopy = {
       menuLabel: "Menu",
       items: [
         { text: "Tariffs", href: "tariffs" },
-        { text: "How it works", href: "how" },
+        { text: "About us", href: "about" },
         { text: "FAQs", href: "faq" },
         { text: "Contact", href: "contact" },
       ],
@@ -385,6 +386,7 @@ export const brandCopy = {
           title: "Outfox",
           links: [
             { text: "Tariffs", href: "tariffs" },
+            { text: "About us", href: "about" },
             { text: "Sign up", href: "signup" },
             { text: "FAQs", href: "faq" },
             { text: "Contact", href: "contact" },

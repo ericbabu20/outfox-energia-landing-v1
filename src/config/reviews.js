@@ -7,6 +7,7 @@
  *    While `reviewsAreSamples` is true each card says "Opinión de ejemplo". Set it to false only for real reviews.
  *  - `award`: confirm that Outfox may use the Uswitch award in Spain.
  */
+export const TRUSTPILOT_RATING = "4.8";
 export const trust = { customers: "X", rating: "4,8" };
 
 export const reviewsAreSamples = true;
