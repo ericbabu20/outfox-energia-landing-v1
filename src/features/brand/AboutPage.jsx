@@ -173,7 +173,28 @@ export function AboutPage() {
               <p className="ab-hero-text">{ab.hero.text}</p>
             </div>
             <div className="ab-fade">
-              <ImagePlaceholder {...ab.images.hero} />
+              <div className="ab-marquee" aria-label={ab.images.hero.alt}>
+                <div className="ab-marquee-track">
+                  {[0, 1].map((dup) => (
+                    <div key={dup} className="ab-marquee-set" aria-hidden={dup === 1 ? "true" : undefined}>
+                      {[
+                        "/media/about/team-1.jpg",
+                        "/media/about/team-2.jpg",
+                        "/media/about/team-3.jpg",
+                        "/media/about/team-4.jpg",
+                      ].map((src, idx) => (
+                        <figure key={`${dup}-${src}`} className="ab-marquee-item">
+                          <img
+                            src={src}
+                            alt={dup === 0 ? `${ab.images.hero.alt} (${idx + 1})` : ""}
+                            loading={dup === 0 && idx < 2 ? "eager" : "lazy"}
+                          />
+                        </figure>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
