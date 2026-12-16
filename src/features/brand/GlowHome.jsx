@@ -1,9 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { A, contact, LowerSections, SiteFooter, TariffsSection } from "./BrandHome";
+import { A, contact, LowerSections, SiteFooter } from "./BrandHome";
 import { BrandChat } from "./BrandChat";
 import { brandCopy } from "./copy";
-import { editorialCopy } from "./editorialCopy";
 import { useBrandPage, useReveal } from "./hooks";
 import glowCss from "./glow.css?inline";
 
@@ -39,19 +38,44 @@ const HERO_VIDEO = {
 };
 
 const heroLines = {
-  es: ["Energía a", "precio justo.", "Sin líos."],
-  en: ["Fairly priced", "energy.", "No hassle."],
+  es: ["Energía a precio justo,", "sin líos"],
+  en: ["Fairly priced energy,", "no hassle"],
 };
 
 const heroButtons = {
-  es: { quote: "Calcula tu precio", call: "Llámanos" },
-  en: { quote: "Get a Quote", call: "Call us" },
+  es: { call: "Habla con nuestro representante", quote: "Calcula tu precio", shortCall: "Llámanos" },
+  en: { call: "Talk to our representative", quote: "Get a Quote", shortCall: "Call us" },
 };
 
-const altText = {
-  es: "Vista aérea de un pueblo español al amanecer, con placas solares en los tejados",
-  en: "Aerial view of a Spanish village at dawn, with solar panels on the roofs",
+const STORY_SLIDES = [
+  "/media/about/team-1.jpg",
+  "/media/about/team-2.jpg",
+  "/media/about/team-3.jpg",
+  "/media/about/team-4.jpg",
+];
+
+const storyBrief = {
+  es: {
+    eyebrow: "Nuestra historia",
+    heading: "Empezamos en Reino Unido en 2017. Ahora llegamos a España.",
+    text: "Desde 2017 hemos ayudado a miles de hogares a pagar menos por su energía, con precios claros y personas reales al otro lado. Traemos esa misma forma de hacer las cosas a España: luz y gas más simples, sin letra pequeña.",
+    cta: "Conoce nuestra historia",
+    imgAlt: "El equipo de Outfox Energía",
+  },
+  en: {
+    eyebrow: "Our story",
+    heading: "Started in the UK in 2017. Now coming to Spain.",
+    text: "Since 2017 we've helped thousands of homes pay less for their energy, with clear prices and real people on hand to help. Now we're bringing the same approach to Spain: simpler, fairer electricity and gas.",
+    cta: "Read our story",
+    imgAlt: "The Outfox Energía team",
+  },
 };
+
+const phoneIcon = (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+);
 
 /** Width of the pill that appears in the bar (it has to fit the label). */
 const ctaWidth = { es: "190px", en: "172px" };
@@ -263,32 +287,20 @@ function LetterBlock({ as: Tag, className, id, text, innerRef }) {
 /** `locale` is "es" (route "/glow") or "en" (route "/en/glow"). */
 export function GlowHome({ locale }) {
   const copy = brandCopy[locale];
-  const extra = editorialCopy[locale];
-  const { hero, quote, nav, why } = copy;
+  const { hero, nav } = copy;
   const en = locale === "en";
   const lines = statementLines[locale];
   const statementText = lines.join(" ");
-  const panelTitle = `${extra.panelTitle[0]} ${extra.panelTitle[1]}\n${extra.panelTitle[2]} ${extra.panelTitle[3]}`;
   const heroTitle = `${hero.h1} ${hero.h1Accent}`;
-  const [leadSentence, ...restSentences] = why.cards[0].text.split(/(?<=\.)\s+/);
-
   const rootRef = useRef(null);
   const restRef = useRef(null);
-  const tariffsRef = useRef(null);
   const canvasRef = useRef(null);
   const navRef = useRef(null);
   const h1Ref = useRef(null);
   const stmtRef = useRef(null);
   const stmtBoxRef = useRef(null);
-  const splitRef = useRef(null);
-  const h2Ref = useRef(null);
-  const rowRef = useRef(null);
-  const quoteRef = useRef(null);
-  const shipRef = useRef(null);
-
   useBrandPage(copy, locale, glowCss);
   useReveal(restRef, locale);
-  useReveal(tariffsRef, locale);
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [locale]);
@@ -305,30 +317,23 @@ export function GlowHome({ locale }) {
     const navEl = navRef.current;
     const stmtBox = stmtBoxRef.current;
     const stmtEl = stmtRef.current;
-    const splitEl = splitRef.current;
-    const rowEl = rowRef.current;
-    const quoteEl = quoteRef.current;
-    const shipEl = shipRef.current;
-    if (!root || !canvas || !navEl || !stmtBox || !stmtEl || !splitEl || !rowEl || !shipEl) return undefined;
+    if (!root || !canvas || !navEl || !stmtBox || !stmtEl) return undefined;
 
     const calm = reducedMotion();
     const context = canvas.getContext("2d");
     const image = context.createImageData(CANVAS_W, CANVAS_H);
 
     // 1. Cut the three texts into letters, all hidden for now.
-    const [h1a, h1b, h1c] = heroLines[locale];
+    const [h1a, h1b] = heroLines[locale];
     const heroLetters = splitLetters(h1Ref.current, [
-      { text: `${h1a}\n${h1b}\n` },
-      { text: h1c, highlight: true },
+      { text: `${h1a}\n` },
+      { text: h1b, highlight: true },
     ]);
     const stmtLetters = splitLetters(stmtBox, [{ text: lines.join("\n") }]);
-    const h2Letters = splitLetters(h2Ref.current, [{ text: panelTitle }]);
     const paintHero = (p) => paintLetters(heroLetters, p, 0.35, WHITE, DARK_ACCENT, DARK_GHOST, DARK_ACCENT);
     const paintStatement = (p) => paintLetters(stmtLetters, p, 0.16, INK, REVEAL_BLUE, WHITE);
-    const paintPanel = (p) => paintLetters(h2Letters, p, 0.35, WHITE, DARK_ACCENT, DARK_GHOST);
     paintHero(calm ? 1 : 0);
     paintStatement(0);
-    paintPanel(0);
 
     // 2. The state of the glow: "cur" is what is drawn, "tgt" is where it is heading.
     const intro = { from: { tip: -0.3, half: 0.3, soft: 0.1 }, wait: 250, length: 1050 };
@@ -336,7 +341,6 @@ export function GlowHome({ locale }) {
     let tgt = bowlTargets(0);
     let aspect = window.innerWidth / window.innerHeight;
     let ctaOn = false;
-    let rowOn = false;
     let navCompact = false;
 
     const setCta = (on) => {
@@ -371,17 +375,6 @@ export function GlowHome({ locale }) {
       paintStatement(statementProgress);
       setCta(statementProgress > 0.4);
 
-      // the dark panel
-      const top = splitEl.getBoundingClientRect().top;
-      const panelProgress = clamp((0.8 - top / vh) / 0.65);
-      paintPanel(panelProgress);
-      const shown = panelProgress > 0.92;
-      if (shown !== rowOn) {
-        rowOn = shown;
-        rowEl.classList.toggle("show", shown);
-        if (quoteEl) quoteEl.classList.toggle("show", shown);
-      }
-      shipEl.style.transform = `scale(${(1.08 - 0.08 * clamp(1 - top / vh)).toFixed(4)})`;
     };
 
     // 4. The animation loop: letters of the headline, the glow, and the drawing.
@@ -451,6 +444,18 @@ export function GlowHome({ locale }) {
   }, []);
   const heroVideo = isMobile ? HERO_VIDEO.mobile : HERO_VIDEO.desktop;
 
+  const [slide, setSlide] = useState(0);
+  const [slidePaused, setSlidePaused] = useState(false);
+  const [heroAlign, setHeroAlign] = useState("center");
+  const [sec2Style, setSec2Style] = useState("scroll");
+  useEffect(() => {
+    if (slidePaused || reducedMotion()) return undefined;
+    const timer = window.setInterval(() => {
+      setSlide((current) => (current + 1) % STORY_SLIDES.length);
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [slidePaused]);
+
   const base = en ? "/en/glow" : "/glow";
 
   return (
@@ -497,7 +502,7 @@ export function GlowHome({ locale }) {
       <main id="main">
         <section className="gx-hero" id="hero" aria-label={heroTitle}>
           <div className="gx-stage">
-            <div className="gx-stage-video">
+            <div className={heroAlign === "classic" ? "gx-stage-video gx-stage-video-classic" : "gx-stage-video"}>
               <video
                 key={heroVideo.src}
                 className="gx-stage-vid"
@@ -512,16 +517,41 @@ export function GlowHome({ locale }) {
                 tabIndex={-1}
               />
               <div className="gx-stage-scrim" aria-hidden="true" />
-              <div className="gx-head">
+              <div className={heroAlign === "center" ? "gx-head" : "gx-head gx-head-left"}>
                 <LetterBlock as="h1" className="gx-h1" id="hero-title" text={heroTitle} innerRef={h1Ref} />
-                <div className="gx-hero-actions gx-fade" style={{ "--d": "0.85s" }}>
-                  <GlowButton to="signup" locale={locale} large light>
-                    {heroButtons[locale].quote}
-                  </GlowButton>
-                  <A className="gx-btn lg gx-btn-outline" to="contact" locale={locale}>
-                    <span className="lbl">{heroButtons[locale].call}</span>
-                  </A>
-                </div>
+                {heroAlign === "classic" ? (
+                  <div className="gx-hero-actions gx-fade" style={{ "--d": "0.85s" }}>
+                    <GlowButton to="signup" locale={locale} large light>
+                      {heroButtons[locale].quote}
+                    </GlowButton>
+                    <A className="gx-btn lg gx-btn-outline" to="contact" locale={locale}>
+                      <span className="lbl">{heroButtons[locale].shortCall}</span>
+                    </A>
+                  </div>
+                ) : (
+                  <>
+                    <p className="gx-hero-lede gx-fade" style={{ "--d": "0.55s" }}>
+                      {hero.lede}
+                    </p>
+                    <div className="gx-hero-actions gx-fade" style={{ "--d": "0.75s" }}>
+                      <A className="gx-hero-btn gx-hero-btn-purple" to="contact" locale={locale}>
+                        {phoneIcon}
+                        <span>{heroButtons[locale].call}</span>
+                      </A>
+                      <A className="gx-hero-btn gx-hero-btn-cream" to="signup" locale={locale}>
+                        <span>{heroButtons[locale].quote}</span>
+                      </A>
+                    </div>
+                    <ul className="gx-hero-ticks gx-fade" style={{ "--d": "0.95s" }}>
+                      {hero.trust.map((item) => (
+                        <li key={item}>
+                          <span className="gx-tick-badge" aria-hidden="true">✓</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
               <img
                 src="/assets/fox-blink.webp"
@@ -531,90 +561,130 @@ export function GlowHome({ locale }) {
                 className="gx-hero-fox gx-fade"
                 style={{ "--d": "0.6s" }}
               />
+              <div className="gx-demo-ctrl" role="group" aria-label="Hero layout demo control">
+                <span className="gx-demo-lbl">Hero</span>
+                <button
+                  type="button"
+                  aria-pressed={heroAlign === "center"}
+                  className={heroAlign === "center" ? "active" : ""}
+                  onClick={() => setHeroAlign("center")}
+                >
+                  Center
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={heroAlign === "left"}
+                  className={heroAlign === "left" ? "active" : ""}
+                  onClick={() => setHeroAlign("left")}
+                >
+                  Left
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={heroAlign === "classic"}
+                  className={heroAlign === "classic" ? "active" : ""}
+                  onClick={() => setHeroAlign("classic")}
+                >
+                  Classic
+                </button>
+                <span className="gx-demo-sep" aria-hidden="true" />
+                <span className="gx-demo-lbl">Sec 2</span>
+                <button
+                  type="button"
+                  aria-pressed={sec2Style === "scroll"}
+                  className={sec2Style === "scroll" ? "active" : ""}
+                  onClick={() => setSec2Style("scroll")}
+                >
+                  Scroll
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={sec2Style === "standard"}
+                  className={sec2Style === "standard" ? "active" : ""}
+                  onClick={() => setSec2Style("standard")}
+                >
+                  Standard
+                </button>
+              </div>
             </div>
-            <div className="gx-stage-pitch">
-              <p className="gx-lede">{hero.lede}</p>
-              <ul className="gx-pitch-ticks">
-                {hero.trust.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
+            {heroAlign === "classic" ? (
+              <div className="gx-stage-pitch">
+                <p className="gx-lede">{hero.lede}</p>
+                <ul className="gx-pitch-ticks">
+                  {hero.trust.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
         </section>
 
-        <section className="gx-statement" id="statement">
-          <div className="gx-pin">
-            <p className="gx-stmt" ref={stmtRef}>
+        <section
+          className={sec2Style === "standard" ? "gx-statement gx-statement-std" : "gx-statement"}
+          id="statement"
+        >
+          <div className={sec2Style === "standard" ? "gx-pin gx-pin-std" : "gx-pin"}>
+            {sec2Style === "standard" ? (
+              <div className="gx-stmt-card">
+                <p className="gx-story-eyebrow">{en ? "Our promise" : "Nuestra promesa"}</p>
+                <h2 className="gx-stmt-std-h2">
+                  {en
+                    ? "Energy you actually understand."
+                    : "La energía que por fin entiendes."}
+                </h2>
+                <p className="gx-stmt-std-text">{statementText}</p>
+              </div>
+            ) : null}
+            <p className="gx-stmt" ref={stmtRef} style={sec2Style === "standard" ? { display: "none" } : undefined}>
               <span className="gx-sr">{statementText}</span>
               <span ref={stmtBoxRef} aria-hidden="true" />
             </p>
           </div>
         </section>
 
-        {/* The tariffs come right after the statement, as the third section of the page. */}
-        <div ref={tariffsRef} className="vx-root gx-rest gx-tariffs">
-          <TariffsSection copy={copy} locale={locale} />
-        </div>
-
-        <section className="gx-split" id="split" ref={splitRef}>
-          <div className="gx-l">
-            <LetterBlock as="h2" className="gx-h2" text={panelTitle.replace("\n", " ")} innerRef={h2Ref} />
-            <div className="gx-row" ref={rowRef}>
-              <h3>{why.cards[0].title}</h3>
-              <p>
-                <b>{leadSentence}</b> {restSentences.join(" ")}
-              </p>
+        {/* Section 3: Brief about our story with link to the About us page */}
+        <section className="gx-story" id="nuestra-historia" aria-labelledby="gx-story-title">
+          <div className="gx-story-inner">
+            <div className="gx-story-copy">
+              <p className="gx-story-eyebrow">{storyBrief[locale].eyebrow}</p>
+              <h2 id="gx-story-title">{storyBrief[locale].heading}</h2>
+              <p className="gx-story-text">{storyBrief[locale].text}</p>
+              <Link className="gx-story-btn" to={en ? "/sobre-nosotros?lang=en" : "/sobre-nosotros"}>
+                {storyBrief[locale].cta}
+              </Link>
             </div>
-            {/* The price form: it sends the postcode and the product to the sign-up prototype (it only opens with preview=1). */}
-            <form className="gx-quote" ref={quoteRef} action="/contratar" method="get">
-              <input type="hidden" name="preview" value="1" />
-              {en ? <input type="hidden" name="lang" value="en" /> : null}
-              <h3>{quote.title}</h3>
-              <div>
-                <label htmlFor="gx-cp">{quote.postcode}</label>
-                <input
-                  id="gx-cp"
-                  type="text"
-                  name="cp"
-                  inputMode="numeric"
-                  pattern="[0-9]{5}"
-                  maxLength={5}
-                  autoComplete="postal-code"
-                  placeholder="28013"
-                  required
+            <div
+              className="gx-story-media"
+              onMouseEnter={() => setSlidePaused(true)}
+              onMouseLeave={() => setSlidePaused(false)}
+            >
+              {STORY_SLIDES.map((src, idx) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={`${storyBrief[locale].imgAlt} (${idx + 1})`}
+                  className={idx === slide ? "gx-slide active" : "gx-slide"}
+                  loading={idx === 0 ? "eager" : "lazy"}
                 />
+              ))}
+              <div className="gx-slide-dots" role="tablist" aria-label={storyBrief[locale].imgAlt}>
+                {STORY_SLIDES.map((src, idx) => (
+                  <button
+                    key={src}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === slide}
+                    aria-label={`${idx + 1} / ${STORY_SLIDES.length}`}
+                    className={idx === slide ? "gx-slide-dot active" : "gx-slide-dot"}
+                    onClick={() => setSlide(idx)}
+                  />
+                ))}
               </div>
-              <div>
-                <span className="legend" id="gx-p">
-                  {quote.legend}
-                </span>
-                <div className="gx-seg" role="radiogroup" aria-labelledby="gx-p">
-                  <label>
-                    <input type="radio" name="p" value="luz" />
-                    {quote.options.luz}
-                  </label>
-                  <label>
-                    <input type="radio" name="p" value="gas" />
-                    {quote.options.gas}
-                  </label>
-                  <label>
-                    <input type="radio" name="p" value="ambos" defaultChecked />
-                    {quote.options.ambos}
-                  </label>
-                </div>
-              </div>
-              <button className="gx-btn light" type="submit">
-                <span className="lbl">{quote.cta.replace(/\s*→\s*$/, "")}</span>
-                <span className="dot">{chevron}</span>
-              </button>
-              <p className="gx-note">{quote.hint}</p>
-            </form>
-          </div>
-          <div className="gx-r">
-            <img ref={shipRef} className="gx-ship" src="/media/home-aerial.jpg" alt={altText[locale]} width="1000" height="1333" />
+            </div>
           </div>
         </section>
+
       </main>
 
       {/* Everything below the dark panel is the same content as on the other versions, on white. */}

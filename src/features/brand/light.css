@@ -177,9 +177,14 @@ a {
 .vx-root .vx-white,
 .vx-root .vx-btn.white,
 .vx-root .btn,
-.vx-root .btn:hover,
 .vx-root .vx-btn.white:hover {
-  background: #000000;
+  background: #071d26;
+  color: #ffffff;
+  border-radius: 999px;
+  box-shadow: none;
+}
+.vx-root .btn:hover {
+  background: #0e2e3b;
   color: #ffffff;
   box-shadow: none;
 }
@@ -191,13 +196,14 @@ a {
 }
 .vx-root .vx-btn.glass,
 .vx-root .btn.line {
-  background: transparent;
-  color: #000000;
-  border: 1px solid rgba(0, 0, 0, 0.3);
+  background: #ffffff;
+  color: #071d26;
+  border: 1px solid rgba(7, 29, 38, 0.22);
+  border-radius: 999px;
 }
 .vx-root .vx-btn.glass:hover,
 .vx-root .btn.line:hover {
-  background: #000000;
+  background: #071d26;
   color: #ffffff;
 }
 .vx-root .btn.ghost {
@@ -205,41 +211,139 @@ a {
 }
 .vx-root .strip b {
   background: none;
-  color: #000000;
-  -webkit-text-fill-color: #000000;
+  color: #071d26;
+  -webkit-text-fill-color: #071d26;
 }
+
+/* Figma-matched bottom CTA band (soft lavender card + midnight-teal pill CTA with white arrow circle) */
 .vx-root .ctaband {
-  background: linear-gradient(135deg, #f1f1f4, #e4e4ea);
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  color: #000000;
+  background: linear-gradient(135deg, #efe8ff 0%, #e4d5ff 55%, #f5f0ff 100%);
+  border: 1px solid rgba(113, 0, 241, 0.14);
+  border-radius: 24px;
+  color: #071d26;
+}
+.vx-root .ctaband h2 {
+  color: #071d26;
 }
 .vx-root .ctaband p {
-  color: #3a3a42;
+  color: #3b354a;
 }
+.vx-root .ctaband .btn {
+  background: #071d26;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 7px 6px 24px;
+  border-radius: 999px;
+}
+.vx-root .ctaband .btn::after {
+  content: "→";
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #071d26;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.vx-root .ctaband .btn:hover {
+  background: #0e2e3b;
+  color: #ffffff;
+}
+
+/* Figma-matched tariff cards (deep midnight-teal dark cards + mint ticks + white pill CTA) */
+.vx-root .tcard,
 .tcard.feat,
 .tcard.feat:hover,
 .vx-root .tcard.feat,
 .vx-root .tcard.feat:hover {
-  border-color: #000000;
-  background: #f4f4f6;
-  box-shadow: none;
+  background: radial-gradient(85% 95% at 100% 0%, rgba(113, 0, 241, 0.22), transparent 60%), linear-gradient(145deg, #071d26 0%, #0b2633 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  color: #ffffff;
+  box-shadow: 0 18px 40px -24px rgba(7, 29, 38, 0.45);
 }
-.vx-root .tcard .tag {
-  background: #000000;
+.vx-root .tcard h3,
+.vx-root .tcard .price b,
+.vx-root .tcard .ticks li {
   color: #ffffff;
 }
+.vx-root .tcard p,
+.vx-root .tcard .price span,
+.vx-root .tcard .price small,
+.vx-root .tcard .sub {
+  color: rgba(255, 255, 255, 0.78);
+}
+.vx-root .tcard .ticks li::before {
+  color: #35e082;
+}
+.vx-root .tcard .tag {
+  background: #7100f1;
+  color: #ffffff;
+  border: 0;
+}
+.vx-root .tcard .btn {
+  background: #ffffff;
+  color: #071d26;
+}
+.vx-root .tcard .btn:hover {
+  background: #f3ecff;
+  color: #071d26;
+}
+
+/* Figma-matched feature / Why Outfox cards & FAQs (pure white cards + lavender icon badges) */
+.vx-root .card {
+  background: #ffffff;
+  border: 1px solid #e7e5ee;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px -20px rgba(7, 29, 38, 0.2);
+}
 .vx-root .card.ic .ico {
-  background: #f1f1f4;
-  border-color: rgba(0, 0, 0, 0.18);
-  color: #000000;
+  background: #f3ecff;
+  border-color: rgba(113, 0, 241, 0.14);
+  color: #7100f1;
+}
+.vx-root .faq details {
+  background: #ffffff;
+  border: 1px solid #e7e5ee;
+  border-radius: 16px;
 }
 .vx-root .steps3 li::before {
-  background: #f1f1f4;
-  border-color: rgba(0, 0, 0, 0.3);
-  color: #000000;
+  background: #f3ecff;
+  border-color: rgba(113, 0, 241, 0.22);
+  color: #7100f1;
 }
 .vx-root .steps3 li {
-  border-image: linear-gradient(90deg, #000000, rgba(0, 0, 0, 0.1)) 1;
+  border-image: none;
+  border: 1px solid #eceaf3;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: 0 10px 26px -20px rgba(7, 29, 38, 0.16);
+}
+.vx-root #como-funciona .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+.vx-root #como-funciona .sec-head {
+  margin: 0;
+}
+.vx-root #como-funciona .steps3 {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.vx-root .sec.band {
+  background: #f7f6fb;
+}
+@media (max-width: 860px) {
+  .vx-root #como-funciona .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .vx-root .pill::before {
   background: #000000;
