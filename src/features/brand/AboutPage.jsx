@@ -251,7 +251,7 @@ export function AboutPage() {
         </section>
       </main>
 
-      <SiteFooter copy={copy} locale={locale} logoSrc="/assets/logo-wordmark-dark.png" />
+      <SiteFooter copy={copy} locale={locale} logoSrc="/assets/logo-wordmark.png" />
       <BrandChat copy={copy} contact={contact} contactHref="#contacto" />
     </div>
   );

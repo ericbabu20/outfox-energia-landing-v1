@@ -96,9 +96,11 @@ a {
 .vx-root .liquid-glass::before {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.06) 40%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.06));
 }
-.vx-root .vx-logo img,
-.vx-root .foot img {
+.vx-root .vx-logo img {
   filter: brightness(0);
+}
+.vx-root .foot img {
+  filter: none;
 }
 .vx-root .vx-links a,
 .vx-root .vx-account,

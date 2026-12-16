@@ -401,48 +401,121 @@ function TariffCard({ data, featured, locale, plan }) {
 export function SiteFooter({ copy, locale, logoSrc = "/assets/logo-wordmark.png" }) {
   const { footer } = copy;
   const en = locale === "en";
+  const pageLinks = footer.columns[0]?.links ?? [];
+  const moreLinks = [...(footer.columns[1]?.links ?? []), ...(footer.columns[2]?.links ?? [])];
   return (
-    <footer className="foot" id="contacto">
-      <div className="wrap">
-        <div className="cols">
-          <div>
+    <footer className="foot foot-purple" id="contacto">
+      <div className="foot-top">
+        <div className="wrap foot-grid">
+          <div className="foot-brand">
             <Link className="logo" to={en ? "/en" : "/"}>
-              <img src={logoSrc} alt="Outfox Energía" width="128" height="22" />
+              <img src={logoSrc} alt="Outfox Energía" width="180" height="31" />
             </Link>
-            <p>{footer.blurb}</p>
-            <div className="socials">
-              {socials.map((social) => (
-                <span key={social.name} className="soc off" title={footer.soon}>
-                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                    {social.icon}
-                  </svg>
-                  <span>
-                    {social.name} <small>· {footer.soonShort}</small>
-                  </span>
-                </span>
-              ))}
+            <p className="foot-social-label">
+              {en ? "Follow us on social media" : "Síguenos en redes sociales"}
+            </p>
+            <div className="foot-socials" aria-label={en ? "Social media" : "Redes sociales"}>
+              <span className="foot-soc" title={footer.soon} aria-label="Facebook">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+                </svg>
+              </span>
+              <span className="foot-soc" title={footer.soon} aria-label="X">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
+                </svg>
+              </span>
+              <span className="foot-soc" title={footer.soon} aria-label="YouTube">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z" />
+                </svg>
+              </span>
+              <span className="foot-soc" title={footer.soon} aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                  <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.5 8h4V22h-4V8Zm7.5 0h3.8v1.9h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V22h-4v-6.8c0-1.62-.03-3.7-2.25-3.7-2.26 0-2.6 1.76-2.6 3.58V22h-4V8Z" />
+                </svg>
+              </span>
             </div>
           </div>
-          {footer.columns.map((column) => (
-            <div key={column.title}>
-              <h4>{column.title}</h4>
-              <ul>
-                {column.links.map((link) => (
-                  <li key={link.href}>
-                    <A to={link.href} locale={locale} external={link.external}>
-                      {link.text}
-                    </A>
-                  </li>
-                ))}
-              </ul>
+
+          <div className="foot-right">
+            <div className="foot-cols">
+              <div className="foot-col foot-col-contact">
+                <h4>{en ? "Contact" : "Contacto"}</h4>
+                <div className="foot-contact-row">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path d="M2.5 4.5A1.5 1.5 0 0 1 4 3h12a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17H4a1.5 1.5 0 0 1-1.5-1.5v-11Zm1.7.3L10 9.15 15.8 4.8H4.2ZM16 6.55l-5.55 4.16a.75.75 0 0 1-.9 0L4 6.55v8.95h12V6.55Z" />
+                  </svg>
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                </div>
+                <div className="foot-contact-row">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                    <path d="M10 17.5s5.5-4.7 5.5-9.25a5.5 5.5 0 1 0-11 0C4.5 12.8 10 17.5 10 17.5Z" />
+                    <circle cx="10" cy="8.25" r="2" />
+                  </svg>
+                  <p className="foot-address">
+                    Outfox Energía
+                    <br />
+                    (EV-Parking S.L.)
+                    <br />
+                    {footer.blurb}
+                  </p>
+                </div>
+              </div>
+
+              <div className="foot-col">
+                <h4>{en ? "Page" : "Páginas"}</h4>
+                <ul>
+                  {pageLinks.map((link) => (
+                    <li key={link.href}>
+                      <A to={link.href} locale={locale} external={link.external}>
+                        {link.text}
+                      </A>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="foot-col">
+                <h4>{en ? "More" : "Más"}</h4>
+                <ul>
+                  {moreLinks.map((link) => (
+                    <li key={link.href}>
+                      <A to={link.href} locale={locale} external={link.external}>
+                        {link.text}
+                      </A>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          ))}
+
+            <p className="foot-cookie">
+              {en ? (
+                <>
+                  Like most websites, Outfox Energía uses cookies. Read our{" "}
+                  <A to="privacy" locale={locale} className="foot-cookie-link">
+                    Cookie Policy
+                  </A>{" "}
+                  for more information.
+                </>
+              ) : (
+                <>
+                  Como la mayoría de los sitios web, Outfox Energía utiliza cookies. Lee nuestra{" "}
+                  <A to="privacy" locale={locale} className="foot-cookie-link">
+                    Política de Cookies
+                  </A>{" "}
+                  para más información.
+                </>
+              )}
+            </p>
+          </div>
         </div>
-        <div className="legalline">
-          <span>{footer.legal}</span>
-          <span>
-            {footer.miteco} <span className="tbc">{footer.mitecoPending}</span>
-          </span>
+      </div>
+
+      <div className="foot-bottom">
+        <div className="wrap">
+          <p className="foot-copy">{footer.legal}</p>
         </div>
       </div>
     </footer>

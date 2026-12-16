@@ -452,7 +452,7 @@ export function GlowHome({ locale }) {
     if (slidePaused || reducedMotion()) return undefined;
     const timer = window.setInterval(() => {
       setSlide((current) => (current + 1) % STORY_SLIDES.length);
-    }, 3500);
+    }, 1800);
     return () => window.clearInterval(timer);
   }, [slidePaused]);
 
@@ -690,7 +690,7 @@ export function GlowHome({ locale }) {
       {/* Everything below the dark panel is the same content as on the other versions, on white. */}
       <div ref={restRef} className="vx-root gx-rest">
         <LowerSections copy={copy} locale={locale} includeTariffs={false} includeFeature={false} />
-        <SiteFooter copy={copy} locale={locale} logoSrc="/assets/logo-wordmark-dark.png" />
+        <SiteFooter copy={copy} locale={locale} logoSrc="/assets/logo-wordmark.png" />
         <BrandChat copy={copy} contact={contact} contactHref="#contacto" />
       </div>
     </div>
