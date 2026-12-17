@@ -1,4 +1,8 @@
 /* Outfox Energía — brand: aubergine night, Outfox purple, lilac + mint highlights, DM Sans light display, Inter body, pill controls, glass cards (from outfoxenergia.es) */
+@font-face{font-family:"Mundial";src:url(/assets/fonts/Mundial-Light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Mundial";src:url(/assets/fonts/Mundial-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Mundial";src:url(/assets/fonts/Mundial-Demibold.woff2) format("woff2");font-weight:500 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Mundial";src:url(/assets/fonts/Mundial-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(/assets/fonts/dmsans.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"Inter";src:url(/assets/fonts/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(/assets/fonts/jbmono.woff2) format("woff2");font-weight:400 500;font-display:swap}
@@ -6,7 +10,7 @@
   --night:#120c1c; --night-2:#1a1228; --night-3:#231835; --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.07); --line:rgba(255,255,255,.14); --line-soft:rgba(255,255,255,.08);
   --ink:#fff; --soft:#e9e6ee; --muted:#b9b8bb; --purple:#7100f1; --purple-hi:#8a2bff; --lilac:#c084fc; --mint:#bdf7ee;
   --ok:#7de3c3; --warn:#ffc876; --err:#ff9a9a;
-  --f-display:"DM Sans","Segoe UI",system-ui,sans-serif; --f-body:"Inter","Segoe UI",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --f-display:"Mundial","DM Sans","Segoe UI",system-ui,sans-serif; --f-body:"Mundial","Inter","Segoe UI",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
   --gut:max(16px,env(safe-area-inset-left,0px)); --r:22px;
   color-scheme:dark;
 }
@@ -252,7 +256,7 @@ table.t{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
 .foot.foot-purple .foot-top{border-bottom:1px solid rgba(255,255,255,.85);padding:48px 0 36px}
 .foot.foot-purple .foot-grid{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1.65fr);gap:48px;align-items:start}
 .foot.foot-purple .foot-brand{display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px}
-.foot.foot-purple .foot-brand .logo img{height:30px;width:auto;margin-bottom:0;display:block}
+.foot.foot-purple .foot-brand .logo img{height:30px;width:auto;margin-bottom:0;display:block;filter:brightness(0) invert(1)}
 .foot.foot-purple .foot-social-label{margin:0;color:#f8f6f3;font-size:14px;line-height:1.5}
 .foot.foot-purple .foot-socials{display:flex;align-items:center;gap:22px}
 .foot.foot-purple .foot-soc{display:inline-flex;align-items:center;justify-content:center;color:#fff;opacity:.95;transition:opacity .2s ease}

@@ -1,7 +1,9 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useSearchParams } from "react-router";
 import { AboutPage } from "./features/brand/AboutPage";
+import { BlogPage } from "./features/brand/BlogPage";
 import { GlowHome } from "./features/brand/GlowHome";
+import { PartnershipsPage } from "./features/brand/PartnershipsPage";
 import { LegalPage } from "./pages/LegalPage";
 
 /** "/" is the Spanish home page. An older address ending in ?lang=en still opens the English one. */
@@ -25,6 +27,13 @@ export function App() {
       <Route path="/en/glow" element={<GlowHome key="en" locale="en" />} />
       {/* Sobre nosotros / About us (same route for ES and EN, language from the ES/EN toggle). */}
       <Route path="/sobre-nosotros" element={<AboutPage />} />
+      {/* Blog listing & reading page (/blog, /blog?lang=en, /blog?article=<slug>). */}
+      <Route path="/blog" element={<BlogPage />} />
+      {/* Colaboraciones / Partnerships (i18n routes; linked from About Us and sitemap, not main nav). */}
+      <Route path="/es/colaboraciones" element={<PartnershipsPage key="es" locale="es" />} />
+      <Route path="/en/partnerships" element={<PartnershipsPage key="en" locale="en" />} />
+      <Route path="/colaboraciones" element={<Navigate to="/es/colaboraciones" replace />} />
+      <Route path="/partnerships" element={<Navigate to="/en/partnerships" replace />} />
       {/* Prototype only. Reachable by URL; nothing on the live site links to it. */}
       <Route
         path="/contratar"

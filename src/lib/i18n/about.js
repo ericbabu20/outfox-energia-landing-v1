@@ -1,205 +1,313 @@
-import { TRUSTPILOT_RATING } from "../../config/reviews";
-
 /**
- * All copy and image slot metadata for the "Sobre nosotros / About us" page (/sobre-nosotros).
- * Brand name: Outfox Energía. Sentence case. ES is default; EN via the ES/EN toggle.
+ * All copy, alt text and asset slot metadata for the "Sobre nosotros / About us" page (/sobre-nosotros).
+ * Brand: Outfox Energía. Spanish (es-ES) is primary; English (en-GB) via the ES/EN toggle or ?lang=en.
  */
 export const aboutCopy = {
   es: {
-    htmlLang: "es",
+    htmlLang: "es-ES",
     metaTitle: "Sobre nosotros · Outfox Energía",
     metaDescription:
       "Desde 2017 ayudamos a miles de hogares en el Reino Unido a pagar menos por su energía. Ahora llegamos a España con luz más barata y más simple.",
     hero: {
       headline: "Sobre nosotros",
+      // TODO: needs approval — claims "miles de hogares" ("thousands of homes") and "más barata" ("cheaper")
       text: "Desde 2017 ayudamos a miles de hogares en el Reino Unido a pagar menos por su energía, con precios claros y personas reales para atenderles. Ahora llegamos a España con la misma idea: luz más barata y más simple.",
+      marqueeLabel: "Nuestro equipo",
+      teamAlts: [
+        "Miembros del equipo de Outfox Energía sonriendo juntos",
+        "El equipo de Outfox Energía en un encuentro de empresa",
+        "Compañeros de Outfox Energía colaborando en la oficina",
+        "Celebración del equipo de Outfox Energía",
+      ],
     },
-    stats: [
-      { value: "Desde 2017", label: "suministrando energía en el Reino Unido" },
-      { value: `${TRUSTPILOT_RATING}/5`, label: "en Trustpilot (clientes del Reino Unido)" },
-      { value: "Top 3", label: "en atención al cliente en la encuesta de Citizens Advice (Reino Unido)" },
-    ],
-    sections: [
-      {
-        id: "historia",
-        eyebrow: "Nuestra historia",
-        heading: "Nuestra historia",
-        text: "Outfox nació en el Reino Unido en 2017 con una idea sencilla: la energía no debería ser complicada ni cara. Desde entonces nos hemos mantenido entre las comercializadoras más económicas y fiables del mercado británico, siempre con el cliente en el centro. Nuestro objetivo sigue siendo el mismo: ayudarte a ahorrar.",
-        imageKey: "office",
-        imageSide: "left",
-      },
-      {
-        id: "atencion",
-        eyebrow: "Atención de verdad",
-        heading: "Personas reales que te ayudan",
-        text: "Ahorrar está muy bien, pero no lo es todo. Queremos que te sientas acompañado. Por eso nuestro equipo está para responder tus dudas, resolver cualquier problema y ayudarte cuando lo necesites: una pregunta sobre tu factura, entender tu consumo o lo que haga falta. En español o en inglés.",
-        imageKey: "support",
-        imageSide: "right",
-      },
-      {
-        id: "energia-facil",
-        eyebrow: "Energía fácil",
-        heading: "Energía sin letra pequeña",
-        text: "La confianza empieza por la transparencia. Por eso nuestros precios y condiciones son claros y fáciles de entender. Sin costes ocultos y sin palabras raras: solo energía sencilla, pensada para tu casa.",
-        imageKey: "people",
-        imageSide: "left",
-      },
-      {
-        id: "contigo",
-        eyebrow: "Contigo",
-        heading: "Más que una comercializadora",
-        text: "Con Outfox no solo eliges quién te suministra la luz. Te unes a una comunidad de clientes que valoran pagar menos y recibir un buen servicio. Lo hemos hecho en el Reino Unido y ahora queremos hacerlo contigo en España.",
-        imageKey: "community",
-        imageSide: "right",
-      },
-    ],
-    closing: {
-      heading: "¿Por qué pagar más por tu luz?",
-      text: "Muy pronto podrás cambiarte a Outfox Energía en unos minutos.",
-      ctaLive: "Ver tarifas",
-      ctaSoon: "Próximamente",
-      foxAlt: "Mascota de Outfox Energía",
+    launchVideo: {
+      // TODO: needs approval
+      eyebrow: "Presentación",
+      heading: "Conoce a Outfox Energía",
+      comingSoon: "Vídeo próximamente",
+      playLabel: "Reproducir vídeo",
+      pauseLabel: "Pausar vídeo",
+      captionsLabel: "Español",
+      placeholderAria: "Espacio reservado para el vídeo de lanzamiento de Outfox Energía, próximamente",
     },
-    images: {
-      hero: {
-        file: "about-hero-team.jpg",
-        src: "/images/about/about-hero-team.jpg",
-        aspect: "16 / 9",
-        size: "1600×900",
-        slotLabel: "Foto de equipo (hero)",
-        alt: "El equipo de Outfox Energy",
-      },
-      office: {
-        file: "about-office.jpg",
-        src: "/images/about/about-office.jpg",
-        aspect: "4 / 3",
-        size: "1200×900",
-        slotLabel: "Nuestra oficina",
-        alt: "Nuestra oficina",
-      },
-      support: {
+    founder: {
+      // TODO: needs approval
+      eyebrow: "Carta del fundador",
+      heading: "Por qué traemos Outfox a España",
+      quote:
+        "Cuando fundamos Outfox en el Reino Unido en 2017, teníamos una convicción muy simple: nadie debería necesitar un máster para entender su factura de la luz, ni pagar de más por fidelidad. Durante casi una década hemos demostrado que se puede ofrecer energía a un precio justo, con un equipo humano que responde de verdad cuando hace falta. Hoy traemos esa misma forma de hacer las cosas a España: tarifas claras, sin letra pequeña y con el cliente siempre en el centro.",
+      // TODO: needs approval
+      name: "Alec Bastian – TODO confirm",
+      // TODO: needs approval
+      role: "Fundador, Outfox Energía",
+      portraitPlaceholder: "Retrato del fundador pendiente",
+      portraitAlt: "Espacio reservado para el retrato del fundador de Outfox Energía",
+      signaturePlaceholder: "Firma pendiente",
+      signatureAlt: "Firma del fundador de Outfox Energía",
+    },
+    story: {
+      eyebrow: "Nuestra historia",
+      heading: "Nuestra historia: la experiencia en Reino Unido",
+      text: "Outfox nació en el Reino Unido en 2017 con una idea sencilla: la energía no debería ser complicada ni cara. Desde entonces nos hemos mantenido entre las comercializadoras más económicas y fiables del mercado británico, siempre con el cliente en el centro. Nuestro objetivo sigue siendo el mismo: ayudarte a ahorrar.",
+      stats: [
+        {
+          id: "founded",
+          value: "2017",
+          label: "Fundada en el Reino Unido",
+          placeholder: false,
+        },
+        {
+          id: "homes",
+          // TODO: needs approval
+          value: "[X]",
+          label: "hogares en el Reino Unido",
+          placeholder: true,
+        },
+        {
+          id: "rating",
+          // TODO: needs approval
+          value: "[X]",
+          label: "valoración de clientes",
+          placeholder: true,
+        },
+      ],
+    },
+    support: {
+      eyebrow: "Atención de verdad",
+      heading: "Personas reales que te ayudan",
+      // TODO: needs approval — "En español o en inglés" ("In Spanish or English") support claim
+      text: "Ahorrar está muy bien, pero no lo es todo. Queremos que te sientas acompañado. Por eso nuestro equipo está para responder tus dudas, resolver cualquier problema y ayudarte cuando lo necesites: una pregunta sobre tu factura, entender tu consumo o lo que haga falta. En español o en inglés.",
+      captionChip: "Nuestro equipo de atención al cliente",
+      image: {
+        // TODO: needs approval — replace with UK contact-centre photo when supplied
         file: "about-support-team.jpg",
         src: "/images/about/about-support-team.jpg",
         aspect: "4 / 3",
         size: "1200×900",
-        slotLabel: "Equipo de atención al cliente",
-        alt: "Nuestro equipo de atención al cliente",
+        alt: "Nuestro equipo de atención al cliente de Outfox Energía",
       },
-      people: {
-        file: "about-people.jpg",
-        src: "/images/about/about-people.jpg",
-        aspect: "4 / 3",
-        size: "1200×900",
-        slotLabel: "Personas del equipo",
-        alt: "Personas del equipo Outfox",
-      },
-      community: {
-        file: "about-community.jpg",
-        src: "/images/about/about-community.jpg",
-        aspect: "16 / 9",
-        size: "1600×900",
-        slotLabel: "Comunidad y equipo",
-        alt: "El equipo Outfox, juntos",
-      },
+    },
+    simpleEnergy: {
+      eyebrow: "Energía fácil",
+      heading: "Energía sin letra pequeña",
+      text: "La confianza empieza por la transparencia. Por eso nuestros precios y condiciones son claros y fáciles de entender. Sin costes ocultos y sin palabras raras: solo energía sencilla, pensada para tu casa.",
+      cards: [
+        {
+          id: "tariffs",
+          title: "Dos tarifas claras",
+          body: "Dos tarifas claras, un precio con todos los impuestos.",
+          // TODO: needs approval — replace with final 3D icon if new set is supplied
+          iconSrc: "/assets/promise-1.png",
+          iconAlt: "Icono de dos tarifas claras de energía",
+        },
+        {
+          id: "switch",
+          title: "Sin cortes ni papeleo",
+          body: "Y un cambio sin cortes ni papeleo.",
+          // TODO: needs approval — replace with final 3D icon if new set is supplied
+          iconSrc: "/assets/promise-2.png",
+          iconAlt: "Icono de cambio de compañía sin cortes ni papeleo",
+        },
+        {
+          id: "clarity",
+          title: "Siempre sabes lo que pagas",
+          body: "Para que sepas siempre lo que pagas.",
+          // TODO: needs approval — replace with final 3D icon if new set is supplied
+          iconSrc: "/assets/promise-3.png",
+          iconAlt: "Icono de factura transparente verificada",
+        },
+      ],
+    },
+    partnerships: {
+      eyebrow: "Colaboraciones",
+      heading: "Nuestras colaboraciones",
+      intro:
+        "Apoyamos a clubes que comparten nuestra forma de ser: ambición, esfuerzo y las personas primero.",
+      ctaLabel: "Descubre nuestras colaboraciones",
+    },
+    mission: {
+      eyebrow: "Nuestra misión",
+      // TODO: needs approval
+      heading: "Hacer que la energía sea más justa, clara y humana para cada hogar.",
+      text: "Con Outfox no solo eliges quién te suministra la luz. Te unes a una comunidad de clientes que valoran pagar menos y recibir un buen servicio. Lo hemos hecho en el Reino Unido y ahora queremos hacerlo contigo en España.",
+      values: [
+        { id: "prices", icon: "prices", label: "Precios claros" },
+        { id: "people", icon: "people", label: "Personas reales" },
+        { id: "customers", icon: "customers", label: "El cliente primero" },
+      ],
+    },
+    closing: {
+      heading: "¿Por qué pagar más por tu luz?",
+      text: "Muy pronto podrás cambiarte a Outfox Energía en unos minutos.",
+      ctaLabel: "Calcula tu precio",
+      foxAlt: "Mascota de Outfox Energía",
+      // TODO: needs approval — email capture has no backend yet (controlled by ABOUT_EMAIL_CAPTURE)
+      emailLabel: "Correo electrónico",
+      emailPlaceholder: "tu@correo.es",
+      notifyButton: "Avísame",
+      consentPrefix: "Acepto la ",
+      consentLink: "política de privacidad",
+      consentSuffix: " para recibir el aviso de lanzamiento.",
+      submittedMessage: "¡Gracias! Te avisaremos en cuanto abramos. (Prototipo: no se envía ningún dato todavía.)",
+    },
+    versionToggle: {
+      ariaLabel: "Selector de versión de vista previa",
+      v1: "V1",
+      v2: "V2",
     },
   },
 
   en: {
-    htmlLang: "en",
+    htmlLang: "en-GB",
     metaTitle: "About us · Outfox Energía",
     metaDescription:
       "Since 2017 we've helped thousands of homes in the UK pay less for their energy. Now we're coming to Spain with cheaper, simpler electricity.",
     hero: {
       headline: "About us",
+      // TODO: needs approval — claims "thousands of homes" and "cheaper"
       text: "Since 2017 we've helped thousands of homes in the UK pay less for their energy, with clear prices and real people to help them. Now we're coming to Spain with the same idea: cheaper, simpler electricity.",
+      marqueeLabel: "Our team",
+      teamAlts: [
+        "Outfox Energía team members smiling together",
+        "The Outfox Energía team at a company gathering",
+        "Outfox Energía colleagues collaborating in the office",
+        "Outfox Energía team celebration",
+      ],
     },
-    stats: [
-      { value: "Since 2017", label: "supplying energy in the UK" },
-      { value: `${TRUSTPILOT_RATING}/5`, label: "on Trustpilot (UK customers)" },
-      { value: "Top 3", label: "for customer service in the Citizens Advice survey (UK)" },
-    ],
-    sections: [
-      {
-        id: "story",
-        eyebrow: "Our story",
-        heading: "Our story",
-        text: "Outfox started in the UK in 2017 with a simple idea: energy shouldn't be complicated or expensive. Since then we've stayed among the most affordable and reliable suppliers in the UK market, always putting customers first. Our goal is still the same: helping you save.",
-        imageKey: "office",
-        imageSide: "left",
-      },
-      {
-        id: "support",
-        eyebrow: "Real support",
-        heading: "Real people who help you",
-        text: "Saving money is great, but it's not everything. We want you to feel looked after. That's why our team is here to answer your questions, sort out any problem and help when you need it: a question about your bill, understanding your usage, or anything else. In Spanish or English.",
-        imageKey: "support",
-        imageSide: "right",
-      },
-      {
-        id: "energy-easy",
-        eyebrow: "Energy made easy",
-        heading: "Energy without the small print",
-        text: "Trust starts with transparency. That's why our prices and terms are clear and easy to understand. No hidden costs and no jargon: just simple energy, made for your home.",
-        imageKey: "people",
-        imageSide: "left",
-      },
-      {
-        id: "with-you",
-        eyebrow: "With you",
-        heading: "More than an energy supplier",
-        text: "With Outfox you're not just choosing who supplies your electricity. You're joining a community of customers who value paying less and getting great service. We've done it in the UK, and now we want to do it with you in Spain.",
-        imageKey: "community",
-        imageSide: "right",
-      },
-    ],
-    closing: {
-      heading: "Why pay more for your electricity?",
-      text: "Soon you'll be able to switch to Outfox Energía in minutes.",
-      ctaLive: "See tariffs",
-      ctaSoon: "Coming soon",
-      foxAlt: "Outfox Energía mascot",
+    launchVideo: {
+      // TODO: needs approval
+      eyebrow: "Launch film",
+      heading: "Meet Outfox Energía",
+      comingSoon: "Video coming soon",
+      playLabel: "Play video",
+      pauseLabel: "Pause video",
+      captionsLabel: "English",
+      placeholderAria: "Placeholder for the Outfox Energía launch video, coming soon",
     },
-    images: {
-      hero: {
-        file: "about-hero-team.jpg",
-        src: "/images/about/about-hero-team.jpg",
-        aspect: "16 / 9",
-        size: "1600×900",
-        slotLabel: "Wide team photo",
-        alt: "The Outfox Energy team",
-      },
-      office: {
-        file: "about-office.jpg",
-        src: "/images/about/about-office.jpg",
-        aspect: "4 / 3",
-        size: "1200×900",
-        slotLabel: "Our office",
-        alt: "Our office",
-      },
-      support: {
+    founder: {
+      // TODO: needs approval
+      eyebrow: "Founder's note",
+      heading: "Why we're bringing Outfox to Spain",
+      quote:
+        "When we started Outfox in the UK in 2017, we built it on a simple belief: nobody should need a degree to understand their energy bill, or pay a loyalty penalty just for staying put. For nearly a decade we've shown that fairly priced energy and genuinely helpful customer support can go hand in hand. Now we're bringing that same approach to Spain — clear tariffs, no fine print, and real people on your side from day one.",
+      // TODO: needs approval
+      name: "Alec Bastian – TODO confirm",
+      // TODO: needs approval
+      role: "Founder, Outfox Energía",
+      portraitPlaceholder: "Founder portrait TBC",
+      portraitAlt: "Placeholder for the Outfox Energía founder portrait",
+      signaturePlaceholder: "Signature TBC",
+      signatureAlt: "Signature of the Outfox Energía founder",
+    },
+    story: {
+      eyebrow: "Our story",
+      heading: "Our story: the UK experience",
+      text: "Outfox started in the UK in 2017 with a simple idea: energy shouldn't be complicated or expensive. Since then we've stayed among the most affordable and reliable suppliers in the UK market, always putting customers first. Our goal is still the same: helping you save.",
+      stats: [
+        {
+          id: "founded",
+          value: "2017",
+          label: "Founded in the UK",
+          placeholder: false,
+        },
+        {
+          id: "homes",
+          // TODO: needs approval
+          value: "[X]",
+          label: "UK homes supplied",
+          placeholder: true,
+        },
+        {
+          id: "rating",
+          // TODO: needs approval
+          value: "[X]",
+          label: "customer rating",
+          placeholder: true,
+        },
+      ],
+    },
+    support: {
+      eyebrow: "Real support",
+      heading: "Real people who help you",
+      // TODO: needs approval — "In Spanish or English" support claim
+      text: "Saving money is great, but it's not everything. We want you to feel looked after. That's why our team is here to answer your questions, sort out any problem and help when you need it: a question about your bill, understanding your usage, or anything else. In Spanish or English.",
+      captionChip: "Our customer support team",
+      image: {
+        // TODO: needs approval — replace with UK contact-centre photo when supplied
         file: "about-support-team.jpg",
         src: "/images/about/about-support-team.jpg",
         aspect: "4 / 3",
         size: "1200×900",
-        slotLabel: "Customer service team",
-        alt: "Our customer support team",
+        alt: "Our Outfox Energía customer support team",
       },
-      people: {
-        file: "about-people.jpg",
-        src: "/images/about/about-people.jpg",
-        aspect: "4 / 3",
-        size: "1200×900",
-        slotLabel: "Team members, candid",
-        alt: "People from the Outfox team",
-      },
-      community: {
-        file: "about-community.jpg",
-        src: "/images/about/about-community.jpg",
-        aspect: "16 / 9",
-        size: "1600×900",
-        slotLabel: "Team event / community",
-        alt: "The Outfox team together",
-      },
+    },
+    simpleEnergy: {
+      eyebrow: "Energy made easy",
+      heading: "Energy without the small print",
+      text: "Trust starts with transparency. That's why our prices and terms are clear and easy to understand. No hidden costs and no jargon: just simple energy, made for your home.",
+      cards: [
+        {
+          id: "tariffs",
+          title: "Two clear tariffs",
+          body: "Two clear tariffs, one price with every tax included.",
+          // TODO: needs approval — replace with final 3D icon if new set is supplied
+          iconSrc: "/assets/promise-1.png",
+          iconAlt: "Icon of two clear energy tariffs",
+        },
+        {
+          id: "switch",
+          title: "No cuts, no paperwork",
+          body: "A switch with no cuts and no paperwork.",
+          // TODO: needs approval — replace with final 3D icon if new set is supplied
+          iconSrc: "/assets/promise-2.png",
+          iconAlt: "Icon of a smooth energy switch with no paperwork",
+        },
+        {
+          id: "clarity",
+          title: "Always know what you pay",
+          body: "So you always know what you pay.",
+          // TODO: needs approval — replace with final 3D icon if new set is supplied
+          iconSrc: "/assets/promise-3.png",
+          iconAlt: "Icon of a verified transparent bill",
+        },
+      ],
+    },
+    partnerships: {
+      eyebrow: "Partnerships",
+      heading: "Our partnerships",
+      intro:
+        "We back clubs that share how we work: ambition, hard work and putting people first.",
+      ctaLabel: "Explore our partnerships",
+    },
+    mission: {
+      eyebrow: "Our mission",
+      // TODO: needs approval
+      heading: "Making energy fairer, clearer and more human for every home.",
+      text: "With Outfox you're not just choosing who supplies your electricity. You're joining a community of customers who value paying less and getting great service. We've done it in the UK, and now we want to do it with you in Spain.",
+      values: [
+        { id: "prices", icon: "prices", label: "Clear prices" },
+        { id: "people", icon: "people", label: "Real people" },
+        { id: "customers", icon: "customers", label: "Customers first" },
+      ],
+    },
+    closing: {
+      heading: "Why pay more for your electricity?",
+      text: "Soon you'll be able to switch to Outfox Energía in minutes.",
+      ctaLabel: "Get your price",
+      foxAlt: "Outfox Energía mascot",
+      // TODO: needs approval — email capture has no backend yet (controlled by ABOUT_EMAIL_CAPTURE)
+      emailLabel: "Email address",
+      emailPlaceholder: "you@example.com",
+      notifyButton: "Notify me",
+      consentPrefix: "I accept the ",
+      consentLink: "privacy policy",
+      consentSuffix: " to receive a launch notification.",
+      submittedMessage: "Thanks! We'll let you know as soon as we launch. (Prototype: no data is sent yet.)",
+    },
+    versionToggle: {
+      ariaLabel: "Preview version toggle",
+      v1: "V1",
+      v2: "V2",
     },
   },
 };

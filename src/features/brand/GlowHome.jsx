@@ -33,8 +33,8 @@ const statementLines = {
 };
 
 const HERO_VIDEO = {
-  desktop: { src: "/media/hero-bg-desktop.mp4", poster: "/media/hero-bg-desktop-poster.jpg" },
-  mobile: { src: "/media/hero-bg-mobile.mp4", poster: "/media/hero-bg-mobile-poster.jpg" },
+  desktop: { src: "/media/hero-bg-coffee.mp4", poster: undefined },
+  mobile: { src: "/media/hero-bg-coffee.mp4", poster: undefined },
 };
 
 const heroLines = {
@@ -46,6 +46,56 @@ const heroButtons = {
   es: { call: "Habla con nuestro representante", quote: "Calcula tu precio", shortCall: "Llámanos" },
   en: { call: "Talk to our representative", quote: "Get a Quote", shortCall: "Call us" },
 };
+
+const promiseCards = {
+  es: [
+    {
+      title: "Dos tarifas claras",
+      body: "Dos tarifas claras, un precio con todos los impuestos.",
+    },
+    {
+      title: "Sin cortes ni papeleo",
+      body: "Y un cambio sin cortes ni papeleo.",
+    },
+    {
+      title: "Siempre sabes lo que pagas",
+      body: "Para que sepas siempre lo que pagas.",
+    },
+  ],
+  en: [
+    {
+      title: "Two clear tariffs",
+      body: "Two clear tariffs, one price with every tax included.",
+    },
+    {
+      title: "No cuts, no paperwork",
+      body: "A switch with no cuts and no paperwork.",
+    },
+    {
+      title: "Always know what you pay",
+      body: "So you always know what you pay.",
+    },
+  ],
+};
+
+const PROMISE_ICONS = [
+  "/assets/promise-1.png",
+  "/assets/promise-2.png",
+  "/assets/promise-3.png",
+];
+
+function PromiseArt({ index }) {
+  return (
+    <img
+      className="gx-promise-icon"
+      src={PROMISE_ICONS[index]}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
 
 const STORY_SLIDES = [
   "/media/about/team-1.jpg",
@@ -488,9 +538,6 @@ export function GlowHome({ locale }) {
               EN
             </Link>
           </div>
-          <A className="gx-login" to="account" locale={locale}>
-            {nav.account}
-          </A>
           <div className="gx-navcta">
             <GlowButton to="signup" locale={locale} tabIndex={-1}>
               {nav.cta}
@@ -627,13 +674,23 @@ export function GlowHome({ locale }) {
           <div className={sec2Style === "standard" ? "gx-pin gx-pin-std" : "gx-pin"}>
             {sec2Style === "standard" ? (
               <div className="gx-stmt-card">
-                <p className="gx-story-eyebrow">{en ? "Our promise" : "Nuestra promesa"}</p>
-                <h2 className="gx-stmt-std-h2">
-                  {en
-                    ? "Energy you actually understand."
-                    : "La energía que por fin entiendes."}
-                </h2>
-                <p className="gx-stmt-std-text">{statementText}</p>
+                <div className="gx-stmt-std-head">
+                  <h2 className="gx-stmt-std-h2">{lines[0]}</h2>
+                  <p className="gx-stmt-std-sub">{statementText}</p>
+                </div>
+                <div className="gx-promise-grid">
+                  {promiseCards[locale].map((card, idx) => (
+                    <article key={card.title} className="gx-promise-card">
+                      <div className="gx-promise-banner">
+                        <PromiseArt index={idx} />
+                      </div>
+                      <div className="gx-promise-content">
+                        <h3>{card.title}</h3>
+                        <p>{card.body}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </div>
             ) : null}
             <p className="gx-stmt" ref={stmtRef} style={sec2Style === "standard" ? { display: "none" } : undefined}>

@@ -1,23 +1,37 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { signupLive } from "../../config/launch";
+import { ABOUT_PAGE_VERSION, isAboutPreviewEnv } from "../../config/about";
 import { aboutCopy } from "../../lib/i18n/about";
 import { A, contact, SiteFooter } from "./BrandHome";
 import { BrandChat } from "./BrandChat";
 import { brandCopy } from "./copy";
 import { useBrandPage } from "./hooks";
-import { ImagePlaceholder } from "./ImagePlaceholder";
+import { AboutHero } from "./about/AboutHero";
+import { AboutLaunchVideo } from "./about/AboutLaunchVideo";
+import { AboutFounderNote } from "./about/AboutFounderNote";
+import { AboutStoryExperience } from "./about/AboutStoryExperience";
+import { AboutSupportSection } from "./about/AboutSupportSection";
+import { AboutSimpleEnergy } from "./about/AboutSimpleEnergy";
+import { AboutPartnerships } from "./about/AboutPartnerships";
+import { AboutMission } from "./about/AboutMission";
+import { AboutClosingCta } from "./about/AboutClosingCta";
 import aboutCss from "./about.css?inline";
+
+function resolveVersion(param) {
+  if (param === "v1" || param === "v2") return param;
+  return ABOUT_PAGE_VERSION === "v2" ? "v2" : "v1";
+}
 
 /**
  * "Sobre nosotros / About us" page at /sobre-nosotros.
- * Same route for ES (default) and EN (via the ES/EN toggle or ?lang=en).
- * Uses the dark purple night design system (site.css + about.css, without light.css).
+ * Same route for ES (default, lang="es-ES") and EN (via ES/EN toggle or ?lang=en, lang="en-GB").
+ * Supports V1 (default, no launch video) and V2 (?version=v2 or dev/staging floating toggle).
  */
 export function AboutPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const locale = searchParams.get("lang") === "en" ? "en" : "es";
   const en = locale === "en";
+  const version = resolveVersion(searchParams.get("version"));
   const copy = brandCopy[locale];
   const ab = aboutCopy[locale];
   const [menuOpen, setMenuOpen] = useState(false);
@@ -38,7 +52,10 @@ export function AboutPage() {
   useEffect(() => {
     const root = rootRef.current;
     if (!root || !("IntersectionObserver" in window)) return undefined;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.querySelectorAll(".ab-fade").forEach((el) => el.classList.add("in"));
+      return undefined;
+    }
 
     const nodes = [...root.querySelectorAll(".ab-fade")];
     const observer = new IntersectionObserver(
@@ -59,11 +76,20 @@ export function AboutPage() {
       }
     });
     return () => observer.disconnect();
-  }, [locale]);
+  }, [locale, version]);
 
   const setLang = (next) => {
-    if (next === "en") setSearchParams({ lang: "en" }, { replace: true });
-    else setSearchParams({}, { replace: true });
+    const nextParams = new URLSearchParams(searchParams);
+    if (next === "en") nextParams.set("lang", "en");
+    else nextParams.delete("lang");
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const setVersion = (next) => {
+    const nextParams = new URLSearchParams(searchParams);
+    if (next === "v2") nextParams.set("version", "v2");
+    else nextParams.set("version", "v1");
+    setSearchParams(nextParams, { replace: true });
   };
 
   const homeHref = en ? "/en/glow" : "/glow";
@@ -125,16 +151,13 @@ export function AboutPage() {
 
           <div className="ab-right">
             <div className="ab-lang" role="group" aria-label={copy.nav.langLabel}>
-              <button type="button" lang="es" aria-pressed={!en} onClick={() => setLang("es")}>
+              <button type="button" lang="es-ES" aria-pressed={!en} onClick={() => setLang("es")}>
                 ES
               </button>
-              <button type="button" lang="en" aria-pressed={en} onClick={() => setLang("en")}>
+              <button type="button" lang="en-GB" aria-pressed={en} onClick={() => setLang("en")}>
                 EN
               </button>
             </div>
-            <A className="ab-account" to="account" locale={locale}>
-              {copy.nav.account}
-            </A>
             <A className="ab-cta" to="signup" locale={locale}>
               {copy.nav.cta}
             </A>
@@ -155,9 +178,6 @@ export function AboutPage() {
 
         <nav className="ab-mnav" id="ab-mnav" hidden={!menuOpen} aria-label={copy.nav.menuLabel}>
           {copy.nav.items.map((item) => renderNavItem(item, () => setMenuOpen(false)))}
-          <A to="account" locale={locale} onClick={() => setMenuOpen(false)}>
-            {copy.nav.account}
-          </A>
           <A to="signup" locale={locale} onClick={() => setMenuOpen(false)}>
             {copy.nav.cta}
           </A>
@@ -165,91 +185,60 @@ export function AboutPage() {
       </header>
 
       <main id="main">
-        {/* 1. Hero */}
-        <section className="ab-hero" aria-labelledby="about-hero-title">
-          <div className="wrap">
-            <div className="ab-hero-head ab-fade">
-              <h1 id="about-hero-title">{ab.hero.headline}</h1>
-              <p className="ab-hero-text">{ab.hero.text}</p>
-            </div>
-            <div className="ab-fade">
-              <div className="ab-marquee" aria-label={ab.images.hero.alt}>
-                <div className="ab-marquee-track">
-                  {[0, 1].map((dup) => (
-                    <div key={dup} className="ab-marquee-set" aria-hidden={dup === 1 ? "true" : undefined}>
-                      {[
-                        "/media/about/team-1.jpg",
-                        "/media/about/team-2.jpg",
-                        "/media/about/team-3.jpg",
-                        "/media/about/team-4.jpg",
-                      ].map((src, idx) => (
-                        <figure key={`${dup}-${src}`} className="ab-marquee-item">
-                          <img
-                            src={src}
-                            alt={dup === 0 ? `${ab.images.hero.alt} (${idx + 1})` : ""}
-                            loading={dup === 0 && idx < 2 ? "eager" : "lazy"}
-                          />
-                        </figure>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* 1. Hero + left-to-right team photo marquee */}
+        <AboutHero hero={ab.hero} />
 
-        {/* 2–5. Alternating story sections */}
-        {ab.sections.map((section) => {
-          const img = ab.images[section.imageKey];
-          const isRight = section.imageSide === "right";
-          return (
-            <section key={section.id} className="ab-story" id={section.id} aria-labelledby={`heading-${section.id}`}>
-              <div className="wrap">
-                <div className={`ab-split ab-fade${isRight ? " rev" : ""}`}>
-                  <div className="ab-split-media">
-                    <ImagePlaceholder {...img} />
-                  </div>
-                  <div className="ab-split-copy">
-                    <span className="ab-eyebrow">{section.eyebrow}</span>
-                    <h2 id={`heading-${section.id}`}>{section.heading}</h2>
-                    <p>{section.text}</p>
-                  </div>
-                </div>
-              </div>
-            </section>
-          );
-        })}
+        {/* 2. Launch video (V2 only) */}
+        {version === "v2" ? (
+          <AboutLaunchVideo copy={ab.launchVideo} captionsLang={en ? "en" : "es"} />
+        ) : null}
 
-        {/* 7. Closing CTA */}
-        <section className="ab-closing-sec" aria-labelledby="about-closing-title">
-          <div className="wrap">
-            <div className="ab-closing ab-fade">
-              <img
-                src="/assets/fox-blink.webp"
-                alt={ab.closing.foxAlt}
-                width="108"
-                height="108"
-                loading="lazy"
-                className="ab-closing-fox"
-              />
-              <div className="ab-closing-copy">
-                <h2 id="about-closing-title">{ab.closing.heading}</h2>
-                <p>{ab.closing.text}</p>
-              </div>
-              {signupLive ? (
-                <Link className="ab-closing-btn" to={tariffsHref}>
-                  {ab.closing.ctaLive}
-                </Link>
-              ) : (
-                <button type="button" className="ab-closing-btn" disabled>
-                  {ab.closing.ctaSoon}
-                </button>
-              )}
-            </div>
-          </div>
-        </section>
+        {/* 3. Founder's note */}
+        <AboutFounderNote founder={ab.founder} />
+
+        {/* 4. Our story: the UK experience + stat tiles */}
+        <AboutStoryExperience story={ab.story} />
+
+        {/* 5. Real people who help you */}
+        <AboutSupportSection support={ab.support} />
+
+        {/* 6. Energy without the small print */}
+        <AboutSimpleEnergy simpleEnergy={ab.simpleEnergy} />
+
+        {/* 7. Partnerships summary cards -> Partnerships page */}
+        <AboutPartnerships partnerships={ab.partnerships} locale={locale} />
+
+        {/* 8. Our mission */}
+        <AboutMission mission={ab.mission} />
+
+        {/* 9. Closing CTA */}
+        <AboutClosingCta closing={ab.closing} locale={locale} />
       </main>
+
+      {isAboutPreviewEnv ? (
+        <div
+          className="ab-version-toggle"
+          role="group"
+          aria-label={ab.versionToggle.ariaLabel}
+        >
+          <button
+            type="button"
+            className={version === "v1" ? "active" : undefined}
+            aria-pressed={version === "v1"}
+            onClick={() => setVersion("v1")}
+          >
+            {ab.versionToggle.v1}
+          </button>
+          <button
+            type="button"
+            className={version === "v2" ? "active" : undefined}
+            aria-pressed={version === "v2"}
+            onClick={() => setVersion("v2")}
+          >
+            {ab.versionToggle.v2}
+          </button>
+        </div>
+      ) : null}
 
       <SiteFooter copy={copy} locale={locale} logoSrc="/assets/logo-wordmark.png" />
       <BrandChat copy={copy} contact={contact} contactHref="#contacto" />

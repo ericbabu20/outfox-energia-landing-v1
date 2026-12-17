@@ -24,6 +24,8 @@ export function linkFor(key, locale, plan) {
       return "#como-funciona";
     case "about":
       return locale === "en" ? "/sobre-nosotros?lang=en" : "/sobre-nosotros";
+    case "blog":
+      return locale === "en" ? "/blog?lang=en" : "/blog";
     case "faq":
       return "#preguntas";
     case "contact":
@@ -254,9 +256,6 @@ function SiteHeader({ copy, locale }) {
           ))}
         </nav>
         <div className="acts">
-          <A className="btn line small hide-m" to="account" locale={locale}>
-            {nav.account}
-          </A>
           <A className="btn small" to="signup" locale={locale}>
             {nav.cta}
           </A>
@@ -288,9 +287,6 @@ function SiteHeader({ copy, locale }) {
             {item.text}
           </A>
         ))}
-        <A to="account" locale={locale}>
-          {nav.account}
-        </A>
         <A className="btn" to="signup" locale={locale}>
           {nav.cta}
         </A>
@@ -601,6 +597,28 @@ export function LowerSections({ copy, locale, includeTariffs = true, includeFeat
         </section>
         ) : null}
 
+        <section className="sec band">
+          <div className="wrap">
+            <div className="sec-head">
+              <p className="eyebrow">{copy.why.eyebrow}</p>
+              <h2>
+                <Title parts={copy.why.title} />
+              </h2>
+            </div>
+            <div className="grid3">
+              {copy.why.cards.map((card) => (
+                <div key={card.title} className="card ic">
+                  <i className="ico ico-3d">
+                    <img src={`/assets/why-${card.icon}.jpg`} alt="" loading="lazy" decoding="async" />
+                  </i>
+                  <h3>{card.title}</h3>
+                  <p>{card.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="sec" id="como-funciona">
           <div className="wrap">
             <div className="sec-head">
@@ -618,32 +636,6 @@ export function LowerSections({ copy, locale, includeTariffs = true, includeFeat
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        <section className="sec band">
-          <div className="wrap">
-            <div className="sec-head">
-              <p className="eyebrow">{copy.why.eyebrow}</p>
-              <h2>
-                <Title parts={copy.why.title} />
-              </h2>
-              {/* Portraits for warmth. They are example pictures, not named customers, so they stay decorative. */}
-              <div className="faces" aria-hidden="true">
-                {["1", "2", "3", "4", "5", "6"].map((id) => (
-                  <img key={id} src={`/media/people/person-${id}.jpg`} alt="" width="64" height="64" loading="lazy" />
-                ))}
-              </div>
-            </div>
-            <div className="grid3">
-              {copy.why.cards.map((card) => (
-                <div key={card.title} className="card ic">
-                  <i className="ico">{whyIcons[card.icon]}</i>
-                  <h3>{card.title}</h3>
-                  <p>{card.text}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -673,29 +665,84 @@ export function LowerSections({ copy, locale, includeTariffs = true, includeFeat
           </div>
         </section>
 
-        <section className="sec tight">
-          <div className="wrap">
-            <div className="ctaband">
-              <img
-                className="ctaband-fox"
-                src="/assets/fox-blink.webp"
-                alt={locale === "en" ? "Outfox Energía mascot" : "Mascota de Outfox Energía"}
-                width="96"
-                height="144"
-                loading="lazy"
-              />
-              <div>
-                <h2>{copy.cta.title}</h2>
-                <p>{copy.cta.text}</p>
-              </div>
-              <A className="btn light big" to="signup" locale={locale}>
-                {copy.cta.button}
-              </A>
-            </div>
-          </div>
-        </section>
+        <EmailUpdatesBand copy={copy} locale={locale} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
     </>
+  );
+}
+
+function EmailUpdatesBand({ copy, locale }) {
+  const en = locale === "en";
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState("idle");
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const trimmed = email.trim();
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setStatus("error");
+      return;
+    }
+    setStatus("sent");
+    setEmail("");
+  };
+
+  return (
+    <section className="sec tight" id="novedades">
+      <div className="wrap">
+        <div className="ctaband ctaband-updates">
+          <h2>{copy.cta.title}</h2>
+          <p className="ctaband-sub">
+            {en
+              ? "Leave your email and we’ll tell you as soon as we open in Spain. No commitment."
+              : "Déjanos tu email y te avisaremos en cuanto abramos en España. Sin compromiso."}
+          </p>
+
+          <form className="ctaband-form" onSubmit={handleSubmit} noValidate>
+            <label className="sr-only" htmlFor="home-updates-email">
+              {en ? "Email address" : "Correo electrónico"}
+            </label>
+            <input
+              id="home-updates-email"
+              type="email"
+              autoComplete="email"
+              placeholder={en ? "name@email.com" : "nombre@email.com"}
+              value={email}
+              aria-invalid={status === "error"}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                if (status !== "idle") setStatus("idle");
+              }}
+            />
+            <button type="submit" className="ctaband-submit">
+              <span>{en ? "Get updates" : "Avísame"}</span>
+              <span className="ctaband-arrow" aria-hidden="true">
+                →
+              </span>
+            </button>
+          </form>
+
+          {status === "error" ? (
+            <p className="ctaband-note ctaband-err" role="alert">
+              {en ? "Please enter a valid email address." : "Por favor, introduce un email válido."}
+            </p>
+          ) : status === "sent" ? (
+            <p className="ctaband-note ctaband-ok" role="status">
+              {en
+                ? "Thanks! We’ll let you know as soon as we open in Spain."
+                : "¡Gracias! Te avisaremos en cuanto abramos en España."}
+            </p>
+          ) : (
+            <p className="ctaband-note">
+              {en ? "We’ll only use your email to let you know. " : "Solo usaremos tu email para avisarte. "}
+              <A to="privacy" locale={locale}>
+                {en ? "Privacy policy" : "Política de privacidad"}
+              </A>
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
 

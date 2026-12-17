@@ -1,245 +1,218 @@
 import { Fragment, useEffect, useState } from "react";
-import Box from "@mui/material/Box";
-import Link from "@mui/material/Link";
-import Stack from "@mui/material/Stack";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Typography from "@mui/material/Typography";
-import { Link as RouterLink, useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { CookieConsent, hasStoredConsent } from "../components/CookieConsent";
-import { Footer } from "../components/Footer";
-import { LangToggle } from "../components/LangToggle";
 import { nonEssentialCookies } from "../config/cookies";
-import { usePageShell, setMeta } from "../lib/document";
+import { A, contact, SiteFooter } from "../features/brand/BrandHome";
+import { BrandChat } from "../features/brand/BrandChat";
+import { brandCopy } from "../features/brand/copy";
+import { useBrandPage } from "../features/brand/hooks";
 import { consentCopy, legalDocument } from "../lib/i18n/legal";
-import { messages } from "../lib/i18n/messages";
-import { homeHref, legalNoticeHref, privacyHref } from "../lib/routes";
-import { fluidU } from "../theme";
+import { legalNoticeHref, privacyHref } from "../lib/routes";
+import aboutCss from "../features/brand/about.css?inline";
+import legalCss from "./legal.css?inline";
 
 const consentEnabled = nonEssentialCookies().length > 0;
-
-const policyLinkSx = {
-  color: "#d7ccff",
-  textDecoration: "underline",
-  textUnderlineOffset: "0.15em",
-};
+const combinedCss = `${aboutCss}\n${legalCss}`;
 
 export function LegalPage({ page, locale }) {
   const navigate = useNavigate();
-  const copy = messages[locale];
+  const en = locale === "en";
+  const copy = brandCopy[locale];
   const doc = legalDocument(page, locale);
   const consent = consentCopy(locale);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [consentOpen, setConsentOpen] = useState(() => consentEnabled && !hasStoredConsent());
 
-  usePageShell(page, locale);
+  const pageMeta = {
+    htmlLang: en ? "en-GB" : "es-ES",
+    metaTitle: doc.documentTitle,
+    metaDescription: doc.description,
+  };
+  useBrandPage(pageMeta, locale, combinedCss);
 
   useEffect(() => {
-    document.title = doc.documentTitle;
-    setMeta('meta[name="description"]', doc.description);
-  }, [doc.documentTitle, doc.description]);
+    window.scrollTo(0, 0);
+  }, [page, locale]);
 
   const switchLocale = (next) => {
+    if (next === locale) return;
     const href = page === "privacy" ? privacyHref : legalNoticeHref;
     navigate(href(next));
   };
 
-  return (
-    <>
-      <Link
-        href="#content"
-        sx={{
-          position: "absolute",
-          left: 12,
-          top: 12,
-          zIndex: 20,
-          display: "inline-flex",
-          alignItems: "center",
-          minHeight: 44,
-          px: 1.5,
-          py: 1,
-          bgcolor: "#fff",
-          color: "#0d0c11",
-          textDecoration: "none",
-          transform: "translateY(-140%)",
-          "&:focus": { transform: "none" },
-        }}
-      >
-        {copy.skip}
-      </Link>
-      <Stack
-        className="header"
-        component="header"
-        direction="row"
-        sx={{
-          position: "relative",
-          width: "100%",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 2,
-          px: "clamp(16px, 5vw, 40px)",
-          minHeight: `calc(148 * ${fluidU})`,
-          boxSizing: "border-box",
-        }}
-      >
-        <Link
-          className="brand"
-          component={RouterLink}
-          to={homeHref(locale)}
-          sx={{ display: "flex", alignItems: "center", minHeight: 44, textDecoration: "none" }}
-        >
-          <Box
-            className="logo"
-            component="img"
-            src="/media/logo.svg"
-            alt="Outfox Energía"
-            sx={{ display: "block", height: `max(28px, calc(48 * ${fluidU}))`, width: "auto" }}
-          />
+  const homeHref = en ? "/en/glow" : "/glow";
+  const tariffsHref = `${homeHref}#tarifas`;
+  const faqHref = `${homeHref}#preguntas`;
+
+  const navLinkFor = (href) => {
+    if (href === "tariffs") return tariffsHref;
+    if (href === "faq") return faqHref;
+    if (href === "contact") return "#contacto";
+    return null;
+  };
+
+  const renderNavItem = (item, onClick) => {
+    if (item.href === "about") {
+      return (
+        <Link key={item.href} to={en ? "/sobre-nosotros?lang=en" : "/sobre-nosotros"} onClick={onClick}>
+          {item.text}
         </Link>
-        <LangToggle locale={locale} label={copy.langLabel} onSelect={switchLocale} />
-      </Stack>
+      );
+    }
+    const target = navLinkFor(item.href);
+    if (target && target.startsWith("#")) {
+      return (
+        <a key={item.href} href={target} onClick={onClick}>
+          {item.text}
+        </a>
+      );
+    }
+    if (target) {
+      return (
+        <Link key={item.href} to={target} onClick={onClick}>
+          {item.text}
+        </Link>
+      );
+    }
+    return (
+      <A key={item.href} to={item.href} locale={locale} onClick={onClick}>
+        {item.text}
+      </A>
+    );
+  };
 
-      <Box
-        className="policy"
-        component="main"
-        id="content"
-        sx={{
-          width: "min(70ch, calc(100% - 2rem))",
-          my: "2.5rem",
-          mb: "4rem",
-          mx: "auto",
-          color: "#f4f4f5",
-          fontSize: "1.0625rem",
-          lineHeight: 1.7,
-          fontWeight: 400,
-        }}
-      >
-        <Typography
-          component="h1"
-          sx={{
-            m: "0 0 0.75rem",
-            color: "#fff",
-            fontFamily: '"DM Sans", sans-serif',
-            fontSize: "clamp(2rem, 5vw, 2.75rem)",
-            fontWeight: 500,
-            letterSpacing: "-0.03em",
-            lineHeight: 1.15,
-          }}
-        >
-          {doc.title}
-        </Typography>
-        <Typography className="updated" sx={{ m: "0 0 1.5rem", color: "#d3d3d7" }}>
-          {doc.updated}
-        </Typography>
-        <Box component="nav" className="toc" aria-label={doc.tocLabel} sx={{ mb: "2rem" }}>
-          <Typography className="toc-title" sx={{ m: "0 0 0.5rem", color: "#fff", fontSize: "1rem", fontWeight: 600 }}>
-            {doc.tocLabel}
-          </Typography>
-          <Box component="ul" sx={{ m: 0, p: 0, listStyle: "none" }}>
-            {doc.sections.map((section) => (
-              <Box component="li" key={section.id} sx={{ my: "0.35rem" }}>
-                <Link href={`#${section.id}`} sx={policyLinkSx}>
-                  {section.heading}
-                </Link>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-        {doc.sections.map((section) => (
-          <Box component="section" key={section.id} id={section.id}>
-            <Typography
-              component="h2"
-              sx={{
-                m: "2.25rem 0 0.75rem",
-                color: "#fff",
-                fontSize: "1.35rem",
-                fontWeight: 560,
-                letterSpacing: "-0.02em",
-                lineHeight: 1.3,
-              }}
+  return (
+    <div className="ab-root">
+      <a className="skip" href="#main">
+        {copy.skip}
+      </a>
+
+      <header className="ab-header">
+        <div className="ab-bar">
+          <Link className="ab-logo" to={homeHref} aria-label={copy.logoLabel}>
+            <img src="/assets/logo-wordmark-dark.png" alt="Outfox Energía" width="128" height="22" />
+          </Link>
+
+          <nav className="ab-nav" aria-label={copy.nav.label}>
+            {copy.nav.items.map((item) => renderNavItem(item))}
+          </nav>
+
+          <div className="ab-right">
+            <div className="ab-lang" role="group" aria-label={copy.nav.langLabel}>
+              <button type="button" lang="es-ES" aria-pressed={!en} onClick={() => switchLocale("es")}>
+                ES
+              </button>
+              <button type="button" lang="en-GB" aria-pressed={en} onClick={() => switchLocale("en")}>
+                EN
+              </button>
+            </div>
+            <A className="ab-cta" to="signup" locale={locale}>
+              {copy.nav.cta}
+            </A>
+            <button
+              type="button"
+              className="ab-menubtn"
+              aria-expanded={menuOpen}
+              aria-controls="lg-mnav"
+              aria-label={copy.nav.menuLabel}
+              onClick={() => setMenuOpen((open) => !open)}
             >
-              {section.heading}
-            </Typography>
-            {section.blocks.map((block, index) => (
-              <LegalBlock key={index} block={block} caption={section.heading} />
-            ))}
-          </Box>
-        ))}
-      </Box>
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
 
-      <Footer
-        locale={locale}
-        cookieSettings={consentEnabled ? { label: consent.footerLink, onOpen: () => setConsentOpen(true) } : undefined}
-      />
+        <nav className="ab-mnav" id="lg-mnav" hidden={!menuOpen} aria-label={copy.nav.menuLabel}>
+          {copy.nav.items.map((item) => renderNavItem(item, () => setMenuOpen(false)))}
+          <A to="signup" locale={locale} onClick={() => setMenuOpen(false)}>
+            {copy.nav.cta}
+          </A>
+        </nav>
+      </header>
+
+      <main id="main" className="lg-main">
+        <div className="lg-wrap">
+          <header className="lg-head">
+            <span className="ab-eyebrow">{en ? "Legal" : "Legal"}</span>
+            <h1>{doc.title}</h1>
+            <p className="lg-updated">{doc.updated}</p>
+          </header>
+
+          <nav className="lg-toc" aria-label={doc.tocLabel}>
+            <p className="lg-toc-title">{doc.tocLabel}</p>
+            <ul>
+              {doc.sections.map((section) => (
+                <li key={section.id}>
+                  <a href={`#${section.id}`}>{section.heading}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {doc.sections.map((section) => (
+            <section className="lg-section" key={section.id} id={section.id}>
+              <h2>{section.heading}</h2>
+              {section.blocks.map((block, index) => (
+                <LegalBlock key={index} block={block} caption={section.heading} />
+              ))}
+            </section>
+          ))}
+        </div>
+      </main>
+
+      <SiteFooter copy={copy} locale={locale} logoSrc="/assets/logo-wordmark.png" />
+      <BrandChat copy={copy} contact={contact} contactHref="#contacto" />
 
       {consentEnabled && <CookieConsent copy={consent} open={consentOpen} onClose={() => setConsentOpen(false)} />}
-    </>
+    </div>
   );
 }
 
 function LegalBlock({ block, caption }) {
   if (block.kind === "p") {
     return (
-      <Typography component="p" sx={{ m: "0 0 1rem" }}>
+      <p>
         <InlineParts parts={block.parts} />
-      </Typography>
+      </p>
     );
   }
   if (block.kind === "ul") {
     return (
-      <Box component="ul" sx={{ m: "0 0 1rem", pl: "1.25rem" }}>
+      <ul>
         {block.items.map((parts, index) => (
-          <Box component="li" key={index} sx={{ mb: "1rem" }}>
+          <li key={index}>
             <InlineParts parts={parts} />
-          </Box>
+          </li>
         ))}
-      </Box>
+      </ul>
     );
   }
   return (
-    <TableContainer tabIndex={0} sx={{ maxWidth: "100%", mb: "1.25rem", overflowX: "auto" }}>
-      <Table sx={{ minWidth: "40rem", fontSize: "0.95rem" }}>
-        <Box
-          component="caption"
-          sx={{
-            position: "absolute",
-            width: 1,
-            height: 1,
-            p: 0,
-            m: -1,
-            overflow: "hidden",
-            clip: "rect(0, 0, 0, 0)",
-            whiteSpace: "nowrap",
-            border: 0,
-          }}
-        >
-          {caption}
-        </Box>
-        <TableHead>
-          <TableRow>
+    <div className="lg-table-wrap" tabIndex={0}>
+      <table className="lg-table">
+        <caption className="ab-sr">{caption}</caption>
+        <thead>
+          <tr>
             {block.headers.map((label) => (
-              <TableCell key={label} scope="col" sx={{ color: "#fff", fontWeight: 600, borderColor: "rgba(255,255,255,0.16)", verticalAlign: "top" }}>
+              <th key={label} scope="col">
                 {label}
-              </TableCell>
+              </th>
             ))}
-          </TableRow>
-        </TableHead>
-        <TableBody>
+          </tr>
+        </thead>
+        <tbody>
           {block.rows.map((row, rowIndex) => (
-            <TableRow key={rowIndex}>
+            <tr key={rowIndex}>
               {row.map((value, cellIndex) => (
-                <TableCell key={cellIndex} sx={{ borderColor: "rgba(255,255,255,0.16)", verticalAlign: "top", lineHeight: 1.45 }}>
-                  {value}
-                </TableCell>
+                <td key={cellIndex}>{value}</td>
               ))}
-            </TableRow>
+            </tr>
           ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -248,15 +221,15 @@ function InlineParts({ parts }) {
     if (part.kind === "text") return <Fragment key={index}>{part.text}</Fragment>;
     if (part.external) {
       return (
-        <Link key={index} href={part.href} target="_blank" rel="noopener noreferrer" sx={policyLinkSx}>
+        <a key={index} href={part.href} target="_blank" rel="noopener noreferrer" className="lg-link">
           {part.text}
-        </Link>
+        </a>
       );
     }
     return (
-      <Link key={index} href={part.href} sx={policyLinkSx}>
+      <a key={index} href={part.href} className="lg-link">
         {part.text}
-      </Link>
+      </a>
     );
   });
 }
