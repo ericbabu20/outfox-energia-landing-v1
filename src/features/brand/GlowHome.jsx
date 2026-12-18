@@ -33,8 +33,8 @@ const statementLines = {
 };
 
 const HERO_VIDEO = {
-  desktop: { src: "/media/hero-bg-coffee.mp4", poster: undefined },
-  mobile: { src: "/media/hero-bg-coffee.mp4", poster: undefined },
+  desktop: { src: "/media/hero-bg-montage.mp4", poster: undefined },
+  mobile: { src: "/media/hero-bg-montage.mp4", poster: undefined },
 };
 
 const heroLines = {

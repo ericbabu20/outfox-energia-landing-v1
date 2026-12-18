@@ -6,7 +6,7 @@ export function PartnershipsHero({ hero, partners, locale }) {
   const [first, second] = partners;
 
   const renderCircle = (partner, className) => {
-    const img = partner?.images?.feature;
+    const img = partner?.images?.hero || partner?.images?.feature;
     const alt = img?.alt?.[locale] || partner?.name || "";
     const placeholder = img?.placeholderLabel?.[locale] || "";
 

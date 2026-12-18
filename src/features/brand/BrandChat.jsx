@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
+// Switch to true when the chat launcher should appear again (not part of this release).
+const CHAT_LAUNCHER_ENABLED = false;
+
 /**
  * The round fox button at the bottom-right and the small contact panel it opens (spec section 6.5).
  * Pre-launch there is no chat service yet, so the panel lists the other ways to reach Outfox.
@@ -40,6 +43,8 @@ export function BrandChat({ copy, contact, contactHref }) {
     setOpen(false);
     buttonRef.current?.focus();
   };
+
+  if (!CHAT_LAUNCHER_ENABLED) return null;
 
   return (
     <>

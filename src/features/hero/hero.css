@@ -146,7 +146,7 @@
 .ox-h1 {
   margin: calc(14 * var(--u)) 0 0;
   text-align: center;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Mundial", Arial, sans-serif;
   font-size: calc(64 * var(--u));
   line-height: 1.06;
   font-weight: 420;
@@ -216,7 +216,7 @@
   color: color-mix(in srgb, #1c2316 calc(var(--on) * 100%), #fff);
 }
 .ox-toggle b {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Mundial", Arial, sans-serif;
   font-size: max(16px, calc(23 * var(--u)));
   font-weight: 500;
   letter-spacing: -0.012em;

@@ -1,6 +1,8 @@
 /*
  * Styles for /es/colaboraciones and /en/partnerships (PartnershipsPage.jsx).
- * Composed on top of about.css shared tokens, header, typography and fade transitions.
+ * Styled to match the Outfox Energía Landing page (glow.css + light.css):
+ * clean white & #f7f6fb bands, #071d26 deep teal ink, #7100f1 Outfox purple accents,
+ * elevated rounded cards and Mundial typography.
  */
 
 html {
@@ -17,13 +19,16 @@ html {
   scroll-margin-top: 96px;
 }
 
-/* ---------- B1. Hero (dark teal #001E28, text left + overlapping circular frames right) ---------- */
+/* ---------- B1. Hero (light landing-page aesthetic, #f7f6fb with soft lavender glow) ---------- */
 .pt-hero {
   position: relative;
   margin-top: -92px;
-  padding: clamp(132px, 14vw, 176px) 0 clamp(68px, 8.5vw, 112px);
-  background: var(--ab-teal);
-  color: var(--ab-white);
+  padding: clamp(132px, 13.5vw, 172px) 0 clamp(64px, 7.5vw, 100px);
+  background:
+    radial-gradient(58% 72% at 80% 42%, rgba(113, 0, 241, 0.085) 0%, rgba(113, 0, 241, 0) 70%),
+    linear-gradient(180deg, #f7f6fb 0%, #ffffff 100%);
+  color: #071d26;
+  border-bottom: 1px solid #eceaf3;
   overflow: hidden;
 }
 .pt-hero-grid {
@@ -36,21 +41,26 @@ html {
   display: grid;
   gap: 18px;
 }
+.pt-hero .ab-eyebrow-light {
+  color: #7100f1;
+}
 .pt-hero h1 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 600;
-  font-size: clamp(38px, 5.2vw, 62px);
+  font-weight: 400;
+  font-size: clamp(38px, 5vw, 60px);
   line-height: 1.04;
   letter-spacing: -0.035em;
-  color: var(--ab-white);
+  color: #071d26;
 }
 .pt-hero-sub {
   margin: 0;
   max-width: 54ch;
-  font-size: clamp(16px, 1.3vw, 18.5px);
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--f-body);
+  font-weight: 300;
+  font-size: clamp(16.5px, 1.3vw, 19px);
+  line-height: 1.62;
+  color: #4a4a52;
 }
 
 .pt-hero-visual {
@@ -62,18 +72,20 @@ html {
 }
 .pt-hero-ring-accent {
   position: absolute;
-  width: 340px;
-  height: 340px;
+  width: 344px;
+  height: 344px;
   border-radius: 50%;
-  border: 2px solid rgba(113, 0, 241, 0.45);
+  border: 1.5px solid rgba(113, 0, 241, 0.18);
+  background: radial-gradient(circle, rgba(243, 236, 255, 0.7) 0%, rgba(243, 236, 255, 0) 70%);
   pointer-events: none;
 }
 .pt-hero-circle {
   position: relative;
   border-radius: 50%;
-  padding: 7px;
-  background: var(--ab-teal);
-  border: 2.5px solid var(--ab-purple);
+  padding: 8px;
+  background: #ffffff;
+  border: 1.5px solid #e7e5ee;
+  box-shadow: 0 22px 46px -24px rgba(7, 29, 38, 0.24);
   flex-shrink: 0;
 }
 .pt-hero-circle-a {
@@ -93,7 +105,7 @@ html {
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  background: #d9dce2;
+  background: #f4f4f7;
 }
 .pt-hero-circle-inner img {
   width: 100%;
@@ -110,23 +122,33 @@ html {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: #e5e7eb;
-  color: #374151;
+  background: #f4f4f7;
+  color: #4a4a52;
   font: 500 12.5px/1.35 var(--f-body);
 }
 
-/* ---------- B2 & B3. Partner Spotlights ---------- */
+/* ---------- B2 & B3. Partner Spotlights (matches Landing .gx-story-inner card layout) ---------- */
 .pt-partner-sec {
-  background: var(--ab-white);
+  background: #f7f6fb;
+  padding: clamp(32px, 4vw, 48px) 0;
+}
+.pt-partner-sec:first-of-type {
+  padding-top: clamp(56px, 6.5vw, 88px);
 }
 .pt-partner-sec.pt-partner-alt {
-  background: var(--ab-surface);
+  background: #f7f6fb;
+  padding-bottom: clamp(56px, 6.5vw, 88px);
 }
 .pt-partner-grid {
+  background: #ffffff;
+  border: 1px solid #eceaf3;
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 52px);
+  box-shadow: 0 16px 40px -28px rgba(7, 29, 38, 0.18);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: clamp(32px, 5vw, 68px);
-  align-items: start;
+  gap: clamp(28px, 4.5vw, 60px);
+  align-items: center;
 }
 .pt-partner-mirrored .pt-partner-media {
   order: 2;
@@ -141,10 +163,11 @@ html {
 .pt-partner-photo-frame {
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 24px;
+  border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(0, 30, 40, 0.1);
-  background: #e5e7eb;
+  border: 1px solid rgba(18, 12, 28, 0.08);
+  box-shadow: 0 18px 40px -24px rgba(18, 12, 28, 0.24);
+  background: #f4f4f7;
 }
 .pt-partner-photo-frame img {
   width: 100%;
@@ -163,8 +186,8 @@ html {
   justify-content: center;
   gap: 12px;
   text-align: center;
-  background: #e5e7eb;
-  color: #374151;
+  background: #f4f4f7;
+  color: #4a4a52;
   font: 500 14px/1.4 var(--f-body);
 }
 .pt-crest-row {
@@ -180,27 +203,33 @@ html {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 12px;
-  border: 1px dashed rgba(0, 30, 40, 0.25);
-  background: #f3f4f6;
-  color: #4b5563;
-  font: 500 13px/1.2 var(--f-body);
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px dashed #d5d2e0;
+  background: #f7f6fb;
+  color: #5b5766;
+  font: 500 12.5px/1.2 var(--f-body);
 }
 
 .pt-partner-copy {
   display: grid;
   gap: 18px;
 }
+.pt-partner-copy .ab-partner-chip {
+  justify-self: start;
+  background: #f3ecff;
+  color: #7100f1;
+  border: 1px solid rgba(113, 0, 241, 0.14);
+}
 .pt-partner-copy h2 {
   margin: 0;
   font-family: var(--f-display);
   font-weight: 600;
-  font-size: clamp(30px, 3.8vw, 46px);
-  line-height: 1.06;
+  font-size: clamp(28px, 3.5vw, 44px);
+  line-height: 1.08;
   letter-spacing: -0.03em;
-  color: var(--ab-teal);
+  color: #071d26;
 }
 .pt-partner-block {
   display: grid;
@@ -209,28 +238,28 @@ html {
 .pt-partner-block h3 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: 16.5px;
+  font-weight: 600;
+  font-size: 15.5px;
   letter-spacing: -0.01em;
-  color: var(--ab-teal);
+  color: #071d26;
 }
 .pt-partner-block p {
   margin: 0;
-  font-size: 16px;
+  font-size: 15.5px;
   line-height: 1.65;
-  color: var(--ab-muted);
+  color: #4a4a52;
 }
 .pt-facts {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 10px;
+  gap: 9px;
 }
 .pt-facts li {
   position: relative;
   padding-left: 20px;
-  font-size: 15.5px;
+  font-size: 15px;
   line-height: 1.55;
   color: #2f333a;
 }
@@ -239,121 +268,159 @@ html {
   position: absolute;
   left: 0;
   top: 0.62em;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--ab-purple);
+  background: #7100f1;
 }
 .pt-quote {
-  margin: 6px 0 0;
-  padding: 4px 0 4px 20px;
-  border-left: 3px solid var(--ab-purple);
+  margin: 4px 0 0;
+  padding: 16px 20px;
+  background: #f7f6fb;
+  border: 1px solid #eceaf3;
+  border-left: 3px solid #7100f1;
+  border-radius: 14px;
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 .pt-quote blockquote {
   margin: 0;
 }
 .pt-quote blockquote p {
   margin: 0;
-  font-size: clamp(16.5px, 1.35vw, 19px);
+  font-size: clamp(15.5px, 1.25vw, 17.5px);
   font-weight: 500;
   line-height: 1.55;
-  color: var(--ab-teal);
+  color: #071d26;
 }
 .pt-quote figcaption {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
-  color: var(--ab-muted);
+  color: #5b5766;
 }
 
-/* ---------- B4. What We Share (light lavender, 3 tiles with purple circle icons) ---------- */
+/* ---------- B4. What We Share (editorial split: heading left, numbered statements right) ---------- */
 .pt-shared-sec {
-  background: #f3ecff;
+  background: #ffffff;
+  border-top: 1px solid #eceaf3;
+}
+.pt-shared-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: start;
 }
 .pt-shared-head {
-  max-width: 700px;
-  margin-bottom: clamp(28px, 4vw, 44px);
+  position: sticky;
+  top: 112px;
+  display: grid;
+  gap: 20px;
 }
 .pt-shared-head h2 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 600;
-  font-size: clamp(28px, 3.6vw, 44px);
-  line-height: 1.08;
+  font-weight: 400;
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #071d26;
+}
+.pt-shared-rule {
+  display: block;
+  width: 56px;
+  height: 3px;
+  border-radius: 999px;
+  background: #7100f1;
+}
+.pt-shared-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #e7e5ee;
+}
+.pt-shared-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: baseline;
+  padding: clamp(24px, 3.2vw, 36px) 0;
+  border-bottom: 1px solid #e7e5ee;
+  transition: border-color 0.2s ease;
+}
+.pt-shared-num {
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--ab-teal);
+  color: rgba(113, 0, 241, 0.52);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
 }
-.pt-shared-grid {
+.pt-shared-row:hover .pt-shared-num {
+  color: #7100f1;
+}
+.pt-shared-copy {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 8px;
 }
-.pt-shared-card {
-  background: var(--ab-white);
-  border-radius: 24px;
-  padding: clamp(24px, 3vw, 32px);
-  border: 1px solid rgba(113, 0, 241, 0.12);
-  display: grid;
-  gap: 14px;
-  align-content: start;
-}
-.pt-shared-ico {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--ab-purple);
-  color: var(--ab-white);
-  display: grid;
-  place-items: center;
-}
-.pt-shared-card h3 {
+.pt-shared-copy h3 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--ab-teal);
+  font-weight: 600;
+  font-size: clamp(21px, 2vw, 26px);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #071d26;
 }
-.pt-shared-card p {
+.pt-shared-copy p {
   margin: 0;
-  font-size: 15.5px;
-  line-height: 1.6;
-  color: var(--ab-muted);
+  max-width: 50ch;
+  font-size: clamp(15.5px, 1.2vw, 17px);
+  font-weight: 300;
+  line-height: 1.62;
+  color: #4a4a52;
 }
 
-/* ---------- B5. Spain + CTA (Outfox Purple #7100F1, centred) ---------- */
+/* ---------- B5. Spain + CTA (matches Landing .ctaband rounded dark-teal card) ---------- */
 .pt-spain-sec {
-  background: var(--ab-purple);
-  color: var(--ab-white);
+  background: #f7f6fb;
+  padding: clamp(48px, 6vw, 80px) 0 clamp(64px, 7.5vw, 96px);
 }
 .pt-spain-inner {
-  max-width: 740px;
+  max-width: 1180px;
   margin: 0 auto;
+  padding: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 56px);
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 90% at 88% 15%, rgba(113, 0, 241, 0.38) 0%, rgba(113, 0, 241, 0) 70%),
+    #071d26;
+  color: #ffffff;
   text-align: center;
   display: grid;
   justify-items: center;
   gap: 18px;
+  box-shadow: 0 22px 48px -28px rgba(7, 29, 38, 0.45);
 }
 .pt-spain-inner h2 {
   margin: 0;
+  max-width: 22ch;
   font-family: var(--f-display);
   font-weight: 600;
-  font-size: clamp(32px, 4.4vw, 52px);
-  line-height: 1.06;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.08;
   letter-spacing: -0.03em;
-  color: var(--ab-white);
+  color: #ffffff;
 }
 .pt-spain-inner p {
   margin: 0;
-  max-width: 52ch;
-  font-size: clamp(16.5px, 1.35vw, 19px);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.94);
+  max-width: 54ch;
+  font-size: clamp(16px, 1.25vw, 18.5px);
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.86);
 }
 .pt-spain-actions {
-  margin-top: 8px;
+  margin-top: 10px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -362,37 +429,54 @@ html {
 .pt-btn-primary,
 .pt-btn-secondary {
   height: 50px;
-  padding: 0 26px;
+  padding: 0 24px;
   border-radius: 999px;
   font: 600 15px/1 var(--f-body);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 12px;
   white-space: nowrap;
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .pt-btn-primary {
-  background: var(--ab-white);
-  color: var(--ab-teal);
+  padding: 5px 6px 5px 22px;
+  background: #ffffff;
+  color: #071d26;
+}
+.pt-btn-primary::after {
+  content: "→";
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #071d26;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  transition: transform 0.2s ease;
 }
 .pt-btn-primary:hover {
-  background: var(--ab-teal);
-  color: var(--ab-white);
+  background: #f3ecff;
   transform: translateY(-1px);
 }
+.pt-btn-primary:hover::after {
+  transform: translateX(2px);
+}
 .pt-btn-secondary {
-  border: 1.5px solid rgba(255, 255, 255, 0.78);
-  background: transparent;
-  color: var(--ab-white);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
 }
 .pt-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.75);
   transform: translateY(-1px);
 }
 .pt-btn-primary:focus-visible,
 .pt-btn-secondary:focus-visible {
-  outline: 2px solid var(--ab-white);
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
@@ -400,8 +484,11 @@ html {
 @media (max-width: 960px) {
   .pt-hero-grid,
   .pt-partner-grid,
-  .pt-shared-grid {
+  .pt-shared-layout {
     grid-template-columns: 1fr;
+  }
+  .pt-shared-head {
+    position: static;
   }
   /* Always stack image first on mobile for two-column partner spotlights */
   .pt-partner-mirrored .pt-partner-media,
@@ -413,18 +500,28 @@ html {
     order: 1;
   }
   .pt-hero-visual {
-    min-height: 270px;
+    min-height: 290px;
   }
   .pt-hero-ring-accent {
-    width: 260px;
-    height: 260px;
+    width: 270px;
+    height: 270px;
   }
+}
+
+@media (max-width: 640px) {
   .pt-hero-circle-a {
-    width: clamp(160px, 42vw, 210px);
+    width: 170px;
     transform: translate(12px, -14px);
   }
   .pt-hero-circle-b {
-    width: clamp(150px, 38vw, 195px);
-    transform: translate(-14px, 22px);
+    width: 158px;
+    transform: translate(-14px, 24px);
+  }
+  .pt-spain-actions {
+    width: 100%;
+  }
+  .pt-btn-primary,
+  .pt-btn-secondary {
+    width: 100%;
   }
 }

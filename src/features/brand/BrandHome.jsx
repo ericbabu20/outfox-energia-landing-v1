@@ -4,6 +4,7 @@ import { ph } from "../../lib/dev";
 import { legalNoticeHref, privacyHref, signupPreviewHref } from "../../lib/routes";
 import { brandCopy, hourlyPrices } from "./copy";
 import { BrandChat } from "./BrandChat";
+import { HowItWorksSection } from "./HowItWorksSection";
 import { useBrandPage, useCycle, useReveal } from "./hooks";
 
 /**
@@ -619,25 +620,7 @@ export function LowerSections({ copy, locale, includeTariffs = true, includeFeat
           </div>
         </section>
 
-        <section className="sec" id="como-funciona">
-          <div className="wrap">
-            <div className="sec-head">
-              <p className="eyebrow">{copy.how.eyebrow}</p>
-              <h2>
-                <Title parts={copy.how.title} />
-              </h2>
-              <p className="lede">{copy.how.lede}</p>
-            </div>
-            <ol className="steps3">
-              {copy.how.steps.map((step) => (
-                <li key={step.title}>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <HowItWorksSection how={copy.how} locale={locale} Title={Title} />
 
         <section className="sec" id="preguntas">
           <div className="wrap" style={{ display: "grid", gap: "28px" }}>

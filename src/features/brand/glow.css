@@ -440,14 +440,14 @@
 }
 .gx-stmt-std-h2 {
   margin: 0;
-  font: 700 clamp(30px, 3.4vw, 44px) / 1.1 var(--f-display);
+  font: 300 clamp(30px, 3.4vw, 44px) / 1.1 var(--f-display);
   letter-spacing: -0.03em;
   color: #071d26;
 }
 .gx-stmt-std-sub {
   margin: 12px 0 0;
   max-width: 66ch;
-  font: 400 clamp(15px, 1.15vw, 17px) / 1.55 var(--f-body);
+  font: 300 clamp(15px, 1.15vw, 17px) / 1.55 var(--f-body);
   color: #4a4a52;
 }
 .gx-promise-grid {
@@ -507,13 +507,13 @@
 }
 .gx-promise-content h3 {
   margin: 0 0 8px;
-  font: 700 clamp(18px, 1.4vw, 20px) / 1.25 var(--f-display);
+  font: 300 clamp(18px, 1.4vw, 20px) / 1.25 var(--f-display);
   letter-spacing: -0.02em;
   color: #071d26;
 }
 .gx-promise-content p {
   margin: 0;
-  font: 400 14.5px / 1.55 var(--f-body);
+  font: 300 14.5px / 1.55 var(--f-body);
   color: #555460;
 }
 @media (max-width: 900px) {
@@ -717,7 +717,7 @@
   left: 0;
   right: 0;
   text-align: center;
-  font: 400 clamp(20px, 2.8vw, 42px) / 1.16 var(--f-display);
+  font: 300 clamp(20px, 2.8vw, 42px) / 1.16 var(--f-display);
   letter-spacing: -0.03em;
   color: var(--gx-ink);
   white-space: nowrap;

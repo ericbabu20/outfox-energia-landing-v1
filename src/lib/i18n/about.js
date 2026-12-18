@@ -49,6 +49,31 @@ export const aboutCopy = {
       eyebrow: "Nuestra historia",
       heading: "Nuestra historia: la experiencia en Reino Unido",
       text: "Outfox nació en el Reino Unido en 2017 con una idea sencilla: la energía no debería ser complicada ni cara. Desde entonces nos hemos mantenido entre las comercializadoras más económicas y fiables del mercado británico, siempre con el cliente en el centro. Nuestro objetivo sigue siendo el mismo: ayudarte a ahorrar.",
+      chapters: [
+        {
+          year: "2017 · Reino Unido",
+          title: "Una idea sencilla",
+          body: "Empezamos con la convicción de que la energía del hogar debe ser clara, justa y fácil de entender.",
+        },
+        {
+          year: "Crecimiento",
+          title: "Miles de hogares, el mismo compromiso",
+          body: "Construimos una comercializadora centrada en precios competitivos y atención cercana, sin letra pequeña.",
+        },
+        {
+          year: "Ahora · España",
+          title: "Un nuevo capítulo",
+          body: "Traemos esa misma experiencia y forma de trabajar a los hogares de España con Outfox Energía.",
+        },
+      ],
+      officeImage: {
+        // TODO: supply approved office building photo
+        src: null,
+        alt: "Edificio de oficinas de Outfox",
+        placeholderTitle: "Foto del edificio de oficinas — pendiente",
+        placeholderMeta: "about-office-building.jpg · 1200×900",
+        caption: "Nuestras oficinas",
+      },
       stats: [
         {
           id: "founded",
@@ -80,8 +105,8 @@ export const aboutCopy = {
       captionChip: "Nuestro equipo de atención al cliente",
       image: {
         // TODO: needs approval — replace with UK contact-centre photo when supplied
-        file: "about-support-team.jpg",
-        src: "/images/about/about-support-team.jpg",
+        file: "about-support-team.png",
+        src: "/assets/about-support-team.png",
         aspect: "4 / 3",
         size: "1200×900",
         alt: "Nuestro equipo de atención al cliente de Outfox Energía",
@@ -203,6 +228,31 @@ export const aboutCopy = {
       eyebrow: "Our story",
       heading: "Our story: the UK experience",
       text: "Outfox started in the UK in 2017 with a simple idea: energy shouldn't be complicated or expensive. Since then we've stayed among the most affordable and reliable suppliers in the UK market, always putting customers first. Our goal is still the same: helping you save.",
+      chapters: [
+        {
+          year: "2017 · UK",
+          title: "A simple idea",
+          body: "We began with a clear belief: home energy should be fair, transparent and easy to understand.",
+        },
+        {
+          year: "Growing up",
+          title: "Thousands of homes, same promise",
+          body: "We built a supplier focused on competitive pricing and human support, with no small print.",
+        },
+        {
+          year: "Now · Spain",
+          title: "A new chapter",
+          body: "We're bringing that same experience and straightforward approach to homes across Spain with Outfox Energía.",
+        },
+      ],
+      officeImage: {
+        // TODO: supply approved office building photo
+        src: null,
+        alt: "Outfox office building",
+        placeholderTitle: "Office building photo — TBC",
+        placeholderMeta: "about-office-building.jpg · 1200×900",
+        caption: "Our office",
+      },
       stats: [
         {
           id: "founded",
@@ -234,8 +284,8 @@ export const aboutCopy = {
       captionChip: "Our customer support team",
       image: {
         // TODO: needs approval — replace with UK contact-centre photo when supplied
-        file: "about-support-team.jpg",
-        src: "/images/about/about-support-team.jpg",
+        file: "about-support-team.png",
+        src: "/assets/about-support-team.png",
         aspect: "4 / 3",
         size: "1200×900",
         alt: "Our Outfox Energía customer support team",

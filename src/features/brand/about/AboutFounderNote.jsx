@@ -5,7 +5,7 @@
  */
 export function AboutFounderNote({
   founder,
-  portraitSrc = null, // TODO: supply approved founder portrait
+  portraitSrc = "/assets/founder-portrait.png",
   signatureSrc = null, // TODO: supply approved founder signature asset
 }) {
   return (

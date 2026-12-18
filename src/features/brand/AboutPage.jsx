@@ -11,9 +11,7 @@ import { AboutLaunchVideo } from "./about/AboutLaunchVideo";
 import { AboutFounderNote } from "./about/AboutFounderNote";
 import { AboutStoryExperience } from "./about/AboutStoryExperience";
 import { AboutSupportSection } from "./about/AboutSupportSection";
-import { AboutSimpleEnergy } from "./about/AboutSimpleEnergy";
 import { AboutPartnerships } from "./about/AboutPartnerships";
-import { AboutMission } from "./about/AboutMission";
 import { AboutClosingCta } from "./about/AboutClosingCta";
 import aboutCss from "./about.css?inline";
 
@@ -202,16 +200,10 @@ export function AboutPage() {
         {/* 5. Real people who help you */}
         <AboutSupportSection support={ab.support} />
 
-        {/* 6. Energy without the small print */}
-        <AboutSimpleEnergy simpleEnergy={ab.simpleEnergy} />
-
-        {/* 7. Partnerships summary cards -> Partnerships page */}
+        {/* 6. Partnerships summary cards -> Partnerships page */}
         <AboutPartnerships partnerships={ab.partnerships} locale={locale} />
 
-        {/* 8. Our mission */}
-        <AboutMission mission={ab.mission} />
-
-        {/* 9. Closing CTA */}
+        {/* 8. Closing CTA */}
         <AboutClosingCta closing={ab.closing} locale={locale} />
       </main>
 

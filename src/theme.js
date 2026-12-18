@@ -75,7 +75,7 @@ const globalCss = `
     font-display: swap;
   }
   ${themeCss()}
-  :root { --ox-font: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif; }
+  :root { --ox-font: "Mundial", Arial, sans-serif; }
   /* Everything on the home page below the hero uses Inter Tight (the hero keeps DM Sans). */
   .ox-page,
   .ox-page .MuiTypography-root,

@@ -71,6 +71,18 @@ export const PARTNERS = [
           en: "Sponsorship image – pending",
         },
       },
+      // Hero circle on the Partnerships page (kit photo). Falls back to `feature` if absent.
+      hero: {
+        src: "/assets/partner-exeter-jersey.jpg",
+        alt: {
+          es: "Camiseta de Outfox Energy con el escudo de Exeter Chiefs",
+          en: "Outfox Energy kit with the Exeter Chiefs crest",
+        },
+        placeholderLabel: {
+          es: "Foto de la equipación – pendiente",
+          en: "Kit photo – pending",
+        },
+      },
       feature: {
         // TODO: needs approval — confirm final high-res 4:3 match/kit photo
         src: "/assets/partner-exeter-chiefs.png",
