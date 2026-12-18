@@ -105,8 +105,8 @@ export const aboutCopy = {
       captionChip: "Nuestro equipo de atención al cliente",
       image: {
         // TODO: needs approval — replace with UK contact-centre photo when supplied
-        file: "about-support-team.png",
-        src: "/assets/about-support-team.png",
+        file: "about-support-team.jpg",
+        src: "/assets/about-support-team.jpg",
         aspect: "4 / 3",
         size: "1200×900",
         alt: "Nuestro equipo de atención al cliente de Outfox Energía",
@@ -284,8 +284,8 @@ export const aboutCopy = {
       captionChip: "Our customer support team",
       image: {
         // TODO: needs approval — replace with UK contact-centre photo when supplied
-        file: "about-support-team.png",
-        src: "/assets/about-support-team.png",
+        file: "about-support-team.jpg",
+        src: "/assets/about-support-team.jpg",
         aspect: "4 / 3",
         size: "1200×900",
         alt: "Our Outfox Energía customer support team",

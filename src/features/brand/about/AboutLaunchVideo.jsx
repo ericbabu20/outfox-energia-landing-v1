@@ -11,7 +11,7 @@ import { useRef, useState } from "react";
  */
 export function AboutLaunchVideo({
   copy,
-  src = null, // TODO: drop in final launch MP4 URL when approved
+  src = "/media/about-launch-video.mp4",
   poster = null, // TODO: drop in final video poster image when approved
   captionsSrc = null, // TODO: drop in .vtt captions file when approved
   captionsLang = "es",
@@ -65,21 +65,20 @@ export function AboutLaunchVideo({
               </video>
               <button
                 type="button"
-                className="ab-video-ctrl"
+                className={`ab-video-ctrl${playing ? " is-playing" : ""}`}
                 onClick={togglePlayback}
                 aria-label={playing ? copy.pauseLabel : copy.playLabel}
               >
                 {playing ? (
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
                     <rect x="6" y="5" width="4" height="14" rx="1" />
                     <rect x="14" y="5" width="4" height="14" rx="1" />
                   </svg>
                 ) : (
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" style={{ marginLeft: "3px" }}>
                     <path d="M8 5.5v13l11-6.5-11-6.5Z" />
                   </svg>
                 )}
-                <span>{playing ? copy.pauseLabel : copy.playLabel}</span>
               </button>
             </>
           ) : (

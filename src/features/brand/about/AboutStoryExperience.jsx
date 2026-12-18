@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
 
 const BANNER_CONFIG = [
-  { at: 0.83, side: "left", color: "#7100F1", gap: "96px", dy: "0px" },
+  { at: 0.2, side: "right", color: "#7100F1", gap: "120px", dy: "40px" },
   { at: 0.5, side: "left", color: "#3590F3", gap: "80px", dy: "60px" },
-  { at: 0.2, side: "right", color: "#1C7C54", gap: "120px", dy: "40px" },
+  { at: 0.83, side: "left", color: "#1C7C54", gap: "96px", dy: "0px" },
 ];
 
 /**
@@ -76,8 +76,7 @@ export function AboutStoryExperience({ story }) {
     root.querySelector("#ofxRoadEdgeL")?.setAttribute("d", open(eL));
     root.querySelector("#ofxRoadEdgeR")?.setAttribute("d", open(eR));
     root.querySelectorAll(".ofx-tl__reveal").forEach((el) => {
-      el.style.setProperty("--len", `${L + 220}px`);
-      el.style.setProperty("--off", `${-(L + 220)}px`);
+      el.style.setProperty("--len", String(L + 220));
     });
 
     // 2. Scenery: sun, clouds, wind turbines, solar panels.
@@ -106,9 +105,9 @@ export function AboutStoryExperience({ story }) {
         );
       };
       cloud(300, 210, 0.9, 26, 40);
-      cloud(1010, 190, 0.9, 32, -40);
+      cloud(1040, 210, 1.1, 32, -50);
 
-      add(`<path d="M840 720 C 920 560 1160 560 1240 720 Z" fill="url(#ofxHill)"/>`);
+      add(`<path d="M880 720 C 960 560 1180 560 1260 720 Z" fill="url(#ofxHill)"/>`);
 
       const turbine = (x, y, h, dur) => {
         const blade = `<path d="M-4 0 C -6 -30 -3 -${h * 0.42} 0 -${h * 0.46} C 4 -${h * 0.3} 5 -20 4 0 Z" fill="url(#ofxTower)" stroke="#c4ccd1" stroke-width="1"/>`;
@@ -123,9 +122,9 @@ export function AboutStoryExperience({ story }) {
             `<circle r="5" fill="#fff" stroke="#c4ccd1" stroke-width="1.5"/></g></g>`
         );
       };
-      turbine(930, 662, 150, 5);
-      turbine(1025, 630, 180, 6.2);
-      turbine(1105, 668, 120, 4.6);
+      turbine(960, 660, 150, 5);
+      turbine(1070, 630, 185, 6.2);
+      turbine(1160, 668, 130, 4.6);
 
       const panel = (x, y, s) => {
         let cells = "";
@@ -149,76 +148,6 @@ export function AboutStoryExperience({ story }) {
       panel(640, 505, 0.8);
       panel(700, 505, 0.8);
       panel(760, 505, 0.8);
-
-      // Pylons and power lines carrying the wind farm's energy
-      const pylon = (x, y, h) => {
-        const w = h * 0.22;
-        const arm1 = h * 0.72;
-        const arm2 = h * 0.88;
-        const a1 = h * 0.34;
-        const a2 = h * 0.26;
-        const st = 'stroke="#7f8b91" stroke-width="2" fill="none" stroke-linejoin="round"';
-        let lat = "";
-        const lv = [0, 0.2, 0.4, 0.6, 0.78];
-        for (let i = 0; i < lv.length - 1; i++) {
-          const y0 = -h * lv[i];
-          const y1 = -h * lv[i + 1];
-          const w0 = w * (1 - lv[i] * 0.75);
-          const w1 = w * (1 - lv[i + 1] * 0.75);
-          lat += `<path d="M${-w0} ${y0} L${w1} ${y1} M${w0} ${y0} L${-w1} ${y1} M${-w1} ${y1} L${w1} ${y1}" stroke="#9aa5ab" stroke-width="1.2"/>`;
-        }
-        const ins = [
-          [-a1, arm1],
-          [a1, arm1],
-          [-a2, arm2],
-          [a2, arm2],
-        ]
-          .map(
-            (pt) =>
-              `<rect x="${pt[0] - 1.5}" y="-${pt[1]}" width="3" height="9" rx="1.5" fill="#5f6b72"/>`
-          )
-          .join("");
-        add(
-          `<g transform="translate(${x} ${y})">` +
-            `<ellipse cx="0" cy="2" rx="${w * 1.4}" ry="${w * 0.35}" fill="rgba(0,30,40,.10)"/>` +
-            `<path d="M${-w} 0 L${-w * 0.18} -${h} L${w * 0.18} -${h} L${w} 0" ${st}/>${lat}` +
-            `<path d="M${-a1} -${arm1} L${a1} -${arm1} M${-a2} -${arm2} L${a2} -${arm2}" ${st}/>${ins}</g>`
-        );
-        return [
-          [x - a1, y - arm1 + 9],
-          [x + a1, y - arm1 + 9],
-          [x - a2, y - arm2 + 9],
-          [x + a2, y - arm2 + 9],
-        ];
-      };
-      const cables = (A, B) => {
-        let out = "";
-        for (let i = 0; i < 4; i++) {
-          const a = A[i];
-          const b = B[i];
-          const mx = (a[0] + b[0]) / 2;
-          const my = (a[1] + b[1]) / 2 + Math.abs(b[0] - a[0]) * 0.12;
-          out += `<path d="M${a[0]} ${a[1]} Q${mx} ${my} ${b[0]} ${b[1]}" stroke="#5f6b72" stroke-width="1.2" fill="none"/>`;
-        }
-        scen.insertAdjacentHTML("afterbegin", out);
-      };
-      const pyA = pylon(1190, 305, 85);
-      const pyB = pylon(1160, 450, 105);
-      const pyC = pylon(1195, 625, 125);
-      cables(
-        [
-          [1260, 200],
-          [1290, 200],
-          [1265, 190],
-          [1285, 190],
-        ],
-        pyA
-      );
-      cables(pyA, pyB);
-      cables(pyB, pyC);
-      add(
-        `<circle r="3.5" fill="#FFC93C"><animateMotion dur="3.5s" repeatCount="indefinite" path="M${pyC[2][0]} ${pyC[2][1]} Q${(pyC[2][0] + pyB[2][0]) / 2} ${(pyC[2][1] + pyB[2][1]) / 2 + 12} ${pyB[2][0]} ${pyB[2][1]} Q${(pyB[2][0] + pyA[2][0]) / 2} ${(pyB[2][1] + pyA[2][1]) / 2 + 12} ${pyA[2][0]} ${pyA[2][1]}"/></circle>`
-      );
     }
 
     const svgEl = root.querySelector(".ofx-tl__svg");
