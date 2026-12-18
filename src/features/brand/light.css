@@ -832,6 +832,12 @@ a {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* Phones: hide the interactive card stage (step list stays) */
+@media (max-width: 540px) {
+  .vx-root .hw-right {
+    display: none;
+  }
+}
 
 /* Reduced motion, reduced transparency, and high contrast */
 @media (prefers-reduced-motion: reduce) {
