@@ -528,4 +528,22 @@ body.zd-loaded .chatbtn{display:none}
 @keyframes tilt{0%,100%{rotate:0deg}30%{rotate:-6deg}60%{rotate:4deg}}
 @keyframes hello{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(190px) rotate(540deg);opacity:0}}
+
+/* First-visit cookie consent banner */
+.ofx-cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:120;display:flex;justify-content:center;pointer-events:none;animation:ofx-cookie-in .35s cubic-bezier(.22,1,.36,1) both}
+.ofx-cookie-inner{pointer-events:auto;width:min(980px,100%);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 22px;border-radius:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid #e7e5ee;box-shadow:0 22px 50px -18px rgba(7,29,38,.32);color:#071d26;font-family:var(--f-body)}
+.ofx-cookie-copy{display:grid;gap:4px}
+.ofx-cookie-copy strong{font-family:var(--f-display);font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:#071d26}
+.ofx-cookie-copy p{margin:0;font-size:13.5px;line-height:1.5;color:#4a4a52}
+.ofx-cookie-link{color:#7100f1;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.ofx-cookie-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.ofx-cookie-btn{height:40px;padding:0 18px;border-radius:999px;font:600 13.5px/1 var(--f-body);cursor:pointer;white-space:nowrap;transition:transform .1s ease-out,background .18s ease,border-color .18s ease}
+.ofx-cookie-btn:active{transform:scale(.97)}
+.ofx-cookie-decline{background:#ffffff;color:#071d26;border:1px solid #d5d2e0}
+.ofx-cookie-decline:hover{background:#f7f6fb;border-color:#b8b3c7}
+.ofx-cookie-accept{background:#7100f1;color:#ffffff;border:1px solid #7100f1}
+.ofx-cookie-accept:hover{background:#5d00c7;border-color:#5d00c7}
+.ofx-cookie-btn:focus-visible{outline:2px solid #7100f1;outline-offset:2px}
+@keyframes ofx-cookie-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width:720px){.ofx-cookie-inner{flex-direction:column;align-items:stretch;gap:14px;padding:16px}.ofx-cookie-actions{width:100%}.ofx-cookie-btn{flex:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

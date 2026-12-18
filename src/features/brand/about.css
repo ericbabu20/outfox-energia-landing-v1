@@ -1433,6 +1433,11 @@
   .ab-split-media {
     order: 0;
   }
+  .ab-founder-ring {
+    width: min(220px, 64vw);
+    padding: 8px;
+    border-width: 2.5px;
+  }
   .ab-founder-copy,
   .ab-split-copy {
     order: 1;

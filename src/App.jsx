@@ -4,6 +4,7 @@ import { AboutPage } from "./features/brand/AboutPage";
 import { BlogPage } from "./features/brand/BlogPage";
 import { GlowHome } from "./features/brand/GlowHome";
 import { PartnershipsPage } from "./features/brand/PartnershipsPage";
+import { CookieBanner } from "./components/CookieBanner";
 import { LegalPage } from "./pages/LegalPage";
 
 /** "/" is the Spanish home page. An older address ending in ?lang=en still opens the English one. */
@@ -18,7 +19,8 @@ const SignupPage = lazy(() => import("./features/signup/SignupPage").then((modul
 
 export function App() {
   return (
-    <Routes>
+    <>
+      <Routes>
       {/* The home page is the glow version (see src/features/brand/GlowHome.jsx). */}
       <Route path="/" element={<SpanishOrLegacyEnglishHome />} />
       <Route path="/en" element={<GlowHome key="en" locale="en" />} />
@@ -50,6 +52,8 @@ export function App() {
       <Route path="/privacidad" element={<Navigate to="/es/privacidad" replace />} />
       <Route path="/aviso-legal" element={<Navigate to="/es/aviso-legal" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+      <CookieBanner />
+    </>
   );
 }

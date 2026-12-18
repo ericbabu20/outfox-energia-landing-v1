@@ -486,26 +486,6 @@ export function SiteFooter({ copy, locale, logoSrc = "/assets/logo-wordmark.png"
                 </ul>
               </div>
             </div>
-
-            <p className="foot-cookie">
-              {en ? (
-                <>
-                  Like most websites, Outfox Energía uses cookies. Read our{" "}
-                  <A to="privacy" locale={locale} className="foot-cookie-link">
-                    Cookie Policy
-                  </A>{" "}
-                  for more information.
-                </>
-              ) : (
-                <>
-                  Como la mayoría de los sitios web, Outfox Energía utiliza cookies. Lee nuestra{" "}
-                  <A to="privacy" locale={locale} className="foot-cookie-link">
-                    Política de Cookies
-                  </A>{" "}
-                  para más información.
-                </>
-              )}
-            </p>
           </div>
         </div>
       </div>
