@@ -1,11 +1,58 @@
 /**
- * B2 & B3. Partner spotlight section.
- * Rendered from the shared PARTNERS config array; odd-indexed partners mirror (content left, image right)
- * on desktop while always stacking image-first on mobile.
+ * B2 & B3. Partner spotlight section, styled with the landing page's building blocks:
+ * purple eyebrow, headline with a purple accent word, hero-style tick badges and a light pull quote.
+ * Odd-indexed partners mirror (copy left, photo right) on desktop; mobile always stacks photo first.
  */
+import { useEffect, useState } from "react";
+
+const SLIDE_MS = 1800;
+
+function ClubSlideshow({ slides, locale, title }) {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const count = slides.length;
+
+  useEffect(() => {
+    if (paused || count < 2) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const id = window.setInterval(() => setActive((i) => (i + 1) % count), SLIDE_MS);
+    return () => window.clearInterval(id);
+  }, [paused, count]);
+
+  return (
+    <div className="pt-slides" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      {slides.map((slide, i) => (
+        <img
+          key={slide.src}
+          className={`pt-slide${i === active ? " is-active" : ""}`}
+          src={slide.src}
+          alt={slide.alt[locale]}
+          width="800"
+          height="1000"
+          loading={i === 0 ? "eager" : "lazy"}
+          decoding="async"
+        />
+      ))}
+      <div className="pt-slide-dots" role="tablist" aria-label={title}>
+        {slides.map((slide, i) => (
+          <button
+            key={slide.src}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            aria-label={`${i + 1} / ${count}`}
+            className={`pt-slide-dot${i === active ? " is-active" : ""}`}
+            onClick={() => setActive(i)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function PartnerSpotlight({ partner, locale, mirrored = false }) {
+  const en = locale === "en";
   const sport = partner.sport[locale];
-  const factsHeading = partner.factsHeading[locale];
   const facts = partner.facts[locale];
   const aboutHeading = partner.aboutHeading[locale];
   const about = partner.about[locale];
@@ -13,84 +60,76 @@ export function PartnerSpotlight({ partner, locale, mirrored = false }) {
   const featureImg = partner.images.feature;
   const crestImg = partner.images.crest;
 
+  const nameParts = partner.name.split(" ");
+  const accent = nameParts.length > 1 ? nameParts.pop() : "";
+  const lead = nameParts.join(" ");
+
   return (
     <section
-      className={`ab-section pt-partner-sec${mirrored ? " pt-partner-alt" : ""}`}
+      className={`pt-partner-sec pt-club${mirrored ? " pt-club-alt" : ""}`}
       id={partner.anchor}
       aria-labelledby={`partner-title-${partner.id}`}
     >
       <div className="wrap">
-        <div className={`pt-partner-grid${mirrored ? " pt-partner-mirrored" : ""}`}>
-          <div className="pt-partner-media ab-fade">
-            <div className="pt-partner-photo-frame">
-              {featureImg.src ? (
-                <img
-                  src={featureImg.src}
-                  alt={featureImg.alt[locale]}
-                  width="800"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <div
-                  className="pt-photo-placeholder"
-                  role="img"
-                  aria-label={featureImg.alt[locale]}
-                >
-                  <span className="ab-partner-ring" aria-hidden="true" />
-                  <span>{featureImg.placeholderLabel[locale]}</span>
-                </div>
-              )}
-            </div>
-
-            <div className="pt-crest-row">
-              {crestImg.src ? (
-                <img
-                  src={crestImg.src}
-                  alt={crestImg.alt[locale]}
-                  width="96"
-                  height="56"
-                  loading="lazy"
-                  decoding="async"
-                  className="pt-crest-img"
-                />
-              ) : (
-                <span
-                  className="pt-crest-placeholder"
-                  role="img"
-                  aria-label={crestImg.alt[locale]}
-                >
-                  {crestImg.placeholderLabel[locale]}
-                </span>
-              )}
-            </div>
+        <div className={`pt-club-grid${mirrored ? " is-mirrored" : ""}`}>
+          <div className="pt-club-media ab-fade">
+            {featureImg.src && featureImg.slides?.length ? (
+              <ClubSlideshow
+                slides={[{ src: featureImg.src, alt: featureImg.alt }, ...featureImg.slides]}
+                locale={locale}
+                title={`${partner.name} – ${en ? "photos" : "fotos"}`}
+              />
+            ) : featureImg.src ? (
+              <img
+                src={featureImg.src}
+                alt={featureImg.alt[locale]}
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <div className="pt-photo-placeholder" role="img" aria-label={featureImg.alt[locale]}>
+                <span>{featureImg.placeholderLabel[locale]}</span>
+              </div>
+            )}
+            {crestImg.src ? (
+              <span className="pt-club-crest">
+                <img src={crestImg.src} alt={crestImg.alt[locale]} width="96" height="56" loading="lazy" decoding="async" />
+              </span>
+            ) : null}
           </div>
 
-          <div className="pt-partner-copy ab-fade">
-            <span className="ab-partner-chip">{sport}</span>
-            <h2 id={`partner-title-${partner.id}`}>{partner.name}</h2>
+          <div className="pt-club-copy ab-fade">
+            <p className="pt-club-eyebrow">
+              {sport} · {en ? "UK partnership" : "Colaboración en Reino Unido"}
+            </p>
+            <h2 id={`partner-title-${partner.id}`}>
+              {lead ? `${lead} ` : null}
+              <span className="pt-club-accent">{accent || partner.name}</span>
+            </h2>
+            <p className="pt-club-lede">{partner.summary[locale]}</p>
 
-            <div className="pt-partner-block">
-              <h3>{factsHeading}</h3>
-              <ul className="pt-facts">
-                {facts.map((fact) => (
-                  <li key={fact}>{fact}</li>
-                ))}
-              </ul>
-            </div>
+            <ul className="pt-club-ticks">
+              {facts.map((fact) => (
+                <li key={fact}>
+                  <span className="pt-club-tick" aria-hidden="true">✓</span>
+                  <span>{fact}</span>
+                </li>
+              ))}
+            </ul>
 
-            <div className="pt-partner-block">
+            <div className="pt-club-about">
               <h3>{aboutHeading}</h3>
               <p>{about}</p>
             </div>
 
             {quote ? (
-              <figure className="pt-quote">
+              <figure className="pt-club-quote">
                 <blockquote>
                   <p>{quote[locale]}</p>
                 </blockquote>
-                <figcaption>— {quote.attribution}</figcaption>
+                <figcaption>{quote.attribution}</figcaption>
               </figure>
             ) : null}
           </div>

@@ -177,7 +177,7 @@ Everything lives in `src/mocks/` and makes no network calls:
 
 `/` is the Spanish home page and `/en` the English one. It follows the brand spec: dark "aubergine night" look, Outfox purple buttons, lilac and mint highlights, DM Sans headings, Inter text.
 
-- Code: `src/features/brand/`. `BrandHome.jsx` is the page (header, hero, tariffs, chart, steps, "why Outfox", FAQ, call to action, footer), `BrandChat.jsx` the round fox button and its contact panel, `hooks.js` the small behaviours (loading the stylesheet and page title, the fox's speech bubble, fade-up on scroll).
+- Code: `src/features/brand/`. `BrandHome.jsx` is the page (header, hero, tariffs, chart, steps, "why Outfox", call to action, footer), `BrandChat.jsx` the round fox button and its contact panel, `hooks.js` the small behaviours (loading the stylesheet and page title, the fox's speech bubble, fade-up on scroll).
 - Look: `src/features/brand/site.css` is the brand's own stylesheet, **unchanged**. Change colours and sizes there (they are the `--purple`, `--lilac`, ... variables at the top). It is only loaded while this page is open, so it cannot change the sign-up or legal pages.
 - Words: all in `src/features/brand/copy.js` (Spanish and English side by side).
 - Images and fonts: `public/assets/` (wordmark, fox, fox head, favicon, DM Sans / Inter / JetBrains Mono).
@@ -187,7 +187,7 @@ Everything lives in `src/mocks/` and makes no network calls:
 
 ## Home page, editorial layout (a style to compare)
 
-`/editorial` (Spanish) and `/en/editorial` (English) show the same page in a different style, taken from the "Orvante" editorial brief: a light hero with a huge wide title and the fox as the figure, a black bar, a statement whose words fill from grey to white as you scroll, and a bordered panel of stat cards. The Outfox colours (night, purple, lilac, mint, a lilac-grey paper), words, quote form, tariffs, FAQ and chat are the same as on `/`.
+`/editorial` (Spanish) and `/en/editorial` (English) show the same page in a different style, taken from the "Orvante" editorial brief: a light hero with a huge wide title and the fox as the figure, a black bar, a statement whose words fill from grey to white as you scroll, and a bordered panel of stat cards. The Outfox colours (night, purple, lilac, mint, a lilac-grey paper), words, quote form, tariffs and chat are the same as on `/`.
 
 - Code: `src/features/brand/EditorialHome.jsx` (the page), `editorial.u.css` (the look), `editorialCopy.js` (the few extra words), `editorialHooks.js` (scroll fill, counters, fox drift). The sections below the panel are shared with `/` (`LowerSections` in `BrandHome.jsx`).
 - Sizes in `editorial.u.css` are written in `u`: 1u is 1/1440 of the window width on desktop (at most 1.333px) and 1/390 on a phone. `vite.config.js` turns `57u` into `calc(57 * var(--u))`, so only files named `*.u.css` can use it.
@@ -212,7 +212,7 @@ Everything lives in `src/mocks/` and makes no network calls:
 1. A white hero with a soft lilac bowl of light hanging from the top edge, a floating white pill bar, the headline, the intro text, the "Calcula tu precio" button and a 4 x 2 grid of facts (the four figures and the four "trust" lines already in `copy.js`).
 2. Scroll down: the bowl widens until the whole screen is lilac, and the statement ("Creemos que la mejor energía es la que se entiende...") appears letter by letter. When it is 40% shown, the price button pops into the bar.
 3. A dark panel slides up with the headline "Hecho para que entiendas lo que pagas", the first reason to choose Outfox, the postcode form (same fields and same address as before) and a photo.
-4. Under that: the usual tariffs, chart, steps, reasons, FAQ, call to action and footer, on white.
+4. Under that: the usual tariffs, chart, steps, reasons, call to action and footer, on white.
 
 - Code: `src/features/brand/GlowHome.jsx` (the page and the scroll effect: the glow is drawn in a tiny 96 x 60 canvas that the browser stretches) and `glow.css` (the look; every class starts with `gx`).
 - The bowl colours (`BOWL_CORE`, `BOWL_RIM`) and the letter colours are at the top of `GlowHome.jsx`.
@@ -220,6 +220,14 @@ Everything lives in `src/mocks/` and makes no network calls:
 - The dark logo `public/assets/logo-wordmark-dark.png` is the normal wordmark with the white parts made aubergine, so the purple "o" is kept on white.
 - No external files are loaded (the fonts are the self-hosted ones). With "reduce motion" on, the glow does not move and the letters are not animated on load.
 - To make it the main page, point the `/` and `/en` routes in `src/App.jsx` at `GlowHome`.
+
+## Contact details
+
+There is no contact page and no phone number: contact is **by e-mail only**. The "Contacto" / "Contact" links in the header and footer, the blog's "Escríbenos" button and the chat panel all open an e-mail to the address below.
+
+- **To change the e-mail address**, edit `CONTACT_EMAIL` in `src/content/contact.js`. It is the only place it's written.
+- **The address in the footer** is the company's registered address, `address` in `src/config/legal.js` (the same one the legal notice uses).
+- Do not add a phone number or a "Llámanos" / "Call us" button anywhere: there is no phone line.
 
 ## Earlier home page, at /classic
 

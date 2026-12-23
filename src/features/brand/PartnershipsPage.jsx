@@ -8,7 +8,6 @@ import { useBrandPage } from "./hooks";
 import { PartnershipsHero } from "./partnerships/PartnershipsHero";
 import { PartnerSpotlight } from "./partnerships/PartnerSpotlight";
 import { PartnershipsSharedValues } from "./partnerships/PartnershipsSharedValues";
-import { PartnershipsSpainCta } from "./partnerships/PartnershipsSpainCta";
 import aboutCss from "./about.css?inline";
 import partnershipsCss from "./partnerships.css?inline";
 
@@ -91,12 +90,9 @@ export function PartnershipsPage({ locale = "es" }) {
 
   const homeHref = en ? "/en/glow" : "/glow";
   const tariffsHref = `${homeHref}#tarifas`;
-  const faqHref = `${homeHref}#preguntas`;
 
   const navLinkFor = (href) => {
     if (href === "tariffs") return tariffsHref;
-    if (href === "faq") return faqHref;
-    if (href === "contact") return "#contacto";
     return null;
   };
 
@@ -155,8 +151,8 @@ export function PartnershipsPage({ locale = "es" }) {
                 EN
               </button>
             </div>
-            <A className="ab-cta" to="signup" locale={locale}>
-              {copy.nav.cta}
+            <A className="ab-cta" to="updates" locale={locale}>
+              {copy.nav.updates}
             </A>
             <button
               type="button"
@@ -175,8 +171,8 @@ export function PartnershipsPage({ locale = "es" }) {
 
         <nav className="ab-mnav" id="pt-mnav" hidden={!menuOpen} aria-label={copy.nav.menuLabel}>
           {copy.nav.items.map((item) => renderNavItem(item, () => setMenuOpen(false)))}
-          <A to="signup" locale={locale} onClick={() => setMenuOpen(false)}>
-            {copy.nav.cta}
+          <A to="updates" locale={locale} onClick={() => setMenuOpen(false)}>
+            {copy.nav.updates}
           </A>
         </nav>
       </header>
@@ -197,9 +193,6 @@ export function PartnershipsPage({ locale = "es" }) {
 
         {/* B4. What we share */}
         <PartnershipsSharedValues shared={pt.shared} />
-
-        {/* B5. Spain + CTA */}
-        <PartnershipsSpainCta spainCta={pt.spainCta} locale={locale} />
       </main>
 
       <SiteFooter copy={copy} locale={locale} logoSrc="/assets/logo-wordmark.png" />

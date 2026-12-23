@@ -23,11 +23,10 @@ export const brandCopy = {
       items: [
         { text: "Sobre nosotros", href: "about" },
         { text: "Blog", href: "blog" },
-        { text: "Preguntas", href: "faq" },
-        { text: "Contacto", href: "contact" },
       ],
       account: "Área de cliente",
       cta: "Calcula tu precio",
+      updates: "Avísame",
       langLabel: "Idioma",
     },
     hero: {
@@ -104,13 +103,13 @@ export const brandCopy = {
       cta: "Quiero la indexada",
     },
     how: {
-      eyebrow: "Cómo funciona",
-      title: ["Cambiarte es ", "fácil."],
-      lede: "Tú eliges la tarifa. Del papeleo nos encargamos nosotros, mientras tú descansas.",
+      // Approved copy (Jira OFXS-12): change it only through the PO.
+      title: ["Cómo ", "cambiarte."],
+      lede: "Es fácil. Son tres pasos.",
       steps: [
-        { title: "Calcula tu precio", text: "Con tu código postal y tu consumo te enseñamos lo que pagarías con cada tarifa, impuestos incluidos." },
-        { title: "Contrata online", text: "Tu CUPS, tus datos y tu cuenta bancaria. Firmas con un código por SMS, sin papeles." },
-        { title: "Nosotros hacemos el resto", text: "Hablamos con tu distribuidora y tu compañía actual. Sin cortes, sin obras y sin cambiar de contador." },
+        { title: "Deja tu email", text: "Te avisamos cuando abramos." },
+        { title: "Contrata por internet", text: "Con tu DNI, tu cuenta del banco y el código CUPS de tu factura." },
+        { title: "Nosotros hacemos el resto", text: "No te quedas sin luz ni gas. No hace falta cambiar el contador." },
       ],
     },
     why: {
@@ -118,72 +117,52 @@ export const brandCopy = {
       title: ["Hecho para que ", "entiendas", " lo que pagas."],
       cards: [
         { icon: "price", title: "Precio transparente", text: "Te enseñamos cada parte de tu precio: energía, potencia, peajes e impuestos. Sin ofertas que caducan ni subidas por sorpresa." },
-        { icon: "bolt", title: "Luz y gas juntos", text: "Una sola cuenta y una sola domiciliación. Y cada suministro con la tarifa que mejor te encaje." },
         { icon: "chat", title: "Atención de verdad", text: "Chat, email y redes. Nuestro asistente te responde al momento y, si hace falta, una persona del equipo." },
-        { icon: "sun", title: "Placas solares", text: "¿Tienes autoconsumo? Te compensamos la energía que viertes a la red en cada factura (0,060 €/kWh)." },
         { icon: "account", title: "Tu área de cliente", text: "Facturas, consumo por horas, precios de mañana y tus datos, todo en un sitio." },
         { icon: "globe", title: "Experiencia en Reino Unido", text: "Outfox ya suministra energía a hogares en Reino Unido. Ahora traemos a España la misma forma de hacer las cosas." },
       ],
     },
-    faq: {
-      eyebrow: "Preguntas frecuentes",
-      title: ["Lo que más nos ", "preguntan."],
-      items: [
-        {
-          q: "¿Cómo me cambio a Outfox?",
-          a: [
-            "Calcula tu precio, elige tarifa y contrata online con tu CUPS, tu DNI o NIE y tu cuenta bancaria. Firmas con un código que te enviamos por SMS.",
-            "Nosotros pedimos el cambio a tu distribuidora y tu contrato anterior se cierra solo el día que empiezas con Outfox. No tienes que llamar a tu compañía actual.",
-          ],
-        },
-        {
-          q: "¿Cómo funciona la tarifa indexada?",
-          a: [
-            "En la luz, pagas cada hora el precio del mercado mayorista (OMIE) más los peajes y cargos regulados y una gestión fija de Outfox por kWh. En el gas, el precio sigue el mercado ibérico del gas (MIBGAS) cada día.",
-            "El precio puede subir o bajar. Si consumes en las horas más baratas, ahorras. No tiene permanencia.",
-          ],
-        },
-        {
-          q: "¿Me quedaré sin luz o sin gas durante el cambio?",
-          a: ["No. El cambio es solo administrativo. La energía llega por la misma red, con el mismo contador y la misma distribuidora. No hay obras ni visitas."],
-        },
-        {
-          q: "¿Hay permanencia?",
-          a: [
-            "La tarifa indexada no tiene permanencia. La tarifa fija dura 12 meses; las condiciones de baja anticipada están en las condiciones generales. En cualquier caso, tienes 14 días desde la firma para desistir sin coste.",
-          ],
-        },
-        {
-          q: "¿Cada cuánto me llega la factura?",
-          a: ["La luz se factura cada mes con las lecturas reales de tu contador inteligente. Te la enviamos por email y la tienes siempre en tu área de cliente."],
-        },
-      ],
-      more: "Ver todas las preguntas →",
-    },
     cta: {
-      title: "¿Cuánto pagarías con Outfox?",
+      title: "¿Quieres pagar menos con Outfox?",
       text: "Calcula tu precio ahora y te avisamos en cuanto abramos. Sin compromiso.",
       button: "Calcula tu precio →",
     },
+    // "Our story" section. {award}, {year}, {rating} and {count} are filled in from src/content/proof.js.
+    story: {
+      heading: "Empezamos en Reino Unido en 2017. Ahora llegamos a España.",
+      intro: "Ayudamos a miles de hogares en Reino Unido a pagar menos por su energía. Ahora traemos lo mismo a España.",
+      cta: "Conoce nuestra historia",
+      slideshow: {
+        label: "Fotos del equipo de Outfox Energy",
+        roleDescription: "carrusel",
+        imgAlt: "El equipo de Outfox Energy en Reino Unido",
+        pause: "Pausar presentación",
+        play: "Reanudar presentación",
+        goTo: "Ir a la foto {n} de {total}",
+      },
+      cards: {
+        price: {
+          title: "Precios justos y claros",
+          text: "Premio a la {award} en los Uswitch Energy Awards {year} (pequeña comercializadora, Reino Unido).",
+        },
+        trustpilot: {
+          title: "Atención al cliente excelente",
+          text: "Excelente: {rating} de 5 en Trustpilot, con más de {count} opiniones de clientes en Reino Unido.",
+        },
+        uswitch: {
+          title: "Premiados en Reino Unido",
+          text: "Ganadores de {award} en los Uswitch Energy Awards {year} (pequeña comercializadora).",
+        },
+      },
+    },
     footer: {
-      blurb: "Luz y gas para hogares en España. Precio indexado al mercado o precio fijo, sin líos.",
       soon: "Próximamente",
       soonShort: "pronto",
       columns: [
         {
           title: "Outfox",
           links: [
-            { text: "Tarifas", href: "tariffs" },
             { text: "Sobre nosotros", href: "about" },
-            { text: "Contratar", href: "signup" },
-            { text: "Preguntas frecuentes", href: "faq" },
-            { text: "Contacto", href: "contact" },
-          ],
-        },
-        {
-          title: "Ayuda",
-          links: [
-            { text: "Comparador de ofertas CNMC", href: "cnmc", external: true },
           ],
         },
         {
@@ -226,11 +205,10 @@ export const brandCopy = {
       items: [
         { text: "About us", href: "about" },
         { text: "Blog", href: "blog" },
-        { text: "FAQs", href: "faq" },
-        { text: "Contact", href: "contact" },
       ],
       account: "My account",
       cta: "Get your price",
+      updates: "Get updates",
       langLabel: "Language",
     },
     hero: {
@@ -307,13 +285,13 @@ export const brandCopy = {
       cta: "I want indexed",
     },
     how: {
-      eyebrow: "How it works",
-      title: ["Switching is ", "easy."],
-      lede: "You pick the tariff. We handle the paperwork while you put your feet up.",
+      // Approved copy (Jira OFXS-12): change it only through the PO.
+      title: ["How ", "to", " switch."],
+      lede: "It’s easy. Just three steps.",
       steps: [
-        { title: "Get your price", text: "With your postcode and usage we show what you’d pay on each tariff, taxes included." },
-        { title: "Sign up online", text: "Your CUPS, your details and your bank account. You sign with an SMS code, no paperwork." },
-        { title: "We do the rest", text: "We deal with your network operator and old supplier. No interruptions, no works, no new meter." },
+        { title: "Leave your email", text: "We’ll tell you when we open." },
+        { title: "Sign up online", text: "With your DNI or NIE, your bank account and the CUPS code on your bill." },
+        { title: "We do the rest", text: "Your electricity and gas keep running. You keep your meter." },
       ],
     },
     why: {
@@ -321,72 +299,52 @@ export const brandCopy = {
       title: ["Built so you ", "understand", " what you pay."],
       cards: [
         { icon: "price", title: "Transparent pricing", text: "We show every part of your price: energy, power, network charges and taxes. No expiring offers or surprise rises." },
-        { icon: "bolt", title: "Electricity and gas together", text: "One account and one direct debit, with each fuel on the tariff that suits it best." },
         { icon: "chat", title: "Real help", text: "Chat, email and social. Our assistant answers straight away, and a person from the team when you need one." },
-        { icon: "sun", title: "Solar panels", text: "Got solar? We credit the energy you export on every bill (€0.060/kWh)." },
         { icon: "account", title: "Your online account", text: "Bills, hourly usage, tomorrow’s prices and your details, all in one place." },
         { icon: "globe", title: "Proven in the UK", text: "Outfox already supplies energy to homes in the UK. Now we’re bringing the same approach to Spain." },
       ],
     },
-    faq: {
-      eyebrow: "FAQs",
-      title: ["What people ", "ask us."],
-      items: [
-        {
-          q: "How do I switch to Outfox?",
-          a: [
-            "Get your price, choose a tariff and sign up online with your CUPS, your DNI or NIE and your bank account. You sign with a code we text you.",
-            "We ask your network operator for the switch, and your old contract closes automatically on the day you start with Outfox. You don’t need to call your current supplier.",
-          ],
-        },
-        {
-          q: "How does the indexed tariff work?",
-          a: [
-            "For electricity, each hour you pay the wholesale market price (OMIE) plus regulated network charges and a fixed Outfox fee per kWh. For gas, the price follows the Iberian gas market (MIBGAS) each day.",
-            "The price can go up or down. Use energy in the cheapest hours and you save. There’s no contract length.",
-          ],
-        },
-        {
-          q: "Will my power or gas be cut off during the switch?",
-          a: ["No. The switch is only administrative. Energy comes through the same network, the same meter and the same network operator. No works and no visits."],
-        },
-        {
-          q: "Is there a minimum term?",
-          a: [
-            "The indexed tariff has no contract length. The fixed tariff lasts 12 months; the terms for leaving early are in the terms and conditions. Either way, you have 14 days from signing to cancel at no cost.",
-          ],
-        },
-        {
-          q: "How often will I get a bill?",
-          a: ["Electricity is billed monthly using real readings from your smart meter. We email it to you and it’s always in your online account."],
-        },
-      ],
-      more: "See all questions →",
-    },
     cta: {
-      title: "What would you pay with Outfox?",
+      title: "Do you want to pay less with Outfox?",
       text: "Get your price now and we’ll tell you as soon as we open. No commitment.",
       button: "Get your price →",
     },
+    // "Our story" section. {award}, {year}, {rating} and {count} are filled in from src/content/proof.js.
+    story: {
+      heading: "Started in the UK in 2017. Now coming to Spain.",
+      intro: "We help thousands of UK homes pay less for their energy. Now we're bringing the same to Spain.",
+      cta: "Read our story",
+      slideshow: {
+        label: "Photos of the Outfox Energy team",
+        roleDescription: "carousel",
+        imgAlt: "The Outfox Energy team in the UK",
+        pause: "Pause slideshow",
+        play: "Play slideshow",
+        goTo: "Go to photo {n} of {total}",
+      },
+      cards: {
+        price: {
+          title: "Fair, clear prices",
+          text: "{award} at the Uswitch Energy Awards {year} (small supplier, UK).",
+        },
+        trustpilot: {
+          title: "Customer service people rate",
+          text: "Excellent: {rating} out of 5 on Trustpilot from more than {count} UK customer reviews.",
+        },
+        uswitch: {
+          title: "Award-winning in the UK",
+          text: "Winner, {award} at the Uswitch Energy Awards {year} (small supplier).",
+        },
+      },
+    },
     footer: {
-      blurb: "Electricity and gas for homes in Spain. A market-indexed or a fixed price, without the hassle.",
       soon: "Coming soon",
       soonShort: "soon",
       columns: [
         {
           title: "Outfox",
           links: [
-            { text: "Tariffs", href: "tariffs" },
             { text: "About us", href: "about" },
-            { text: "Sign up", href: "signup" },
-            { text: "FAQs", href: "faq" },
-            { text: "Contact", href: "contact" },
-          ],
-        },
-        {
-          title: "Help",
-          links: [
-            { text: "CNMC price comparison", href: "cnmc", external: true },
           ],
         },
         {

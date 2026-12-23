@@ -90,6 +90,22 @@ export const PARTNERS = [
           es: "Colaboración entre Outfox Energy y Exeter Chiefs en Sandy Park",
           en: "Outfox Energy and Exeter Chiefs partnership at Sandy Park",
         },
+        slides: [
+          {
+            src: "/assets/partner-exeter-match-1.png",
+            alt: {
+              es: "Jugador de Exeter Chiefs con la camiseta de Outfox Energy recogiendo el balón",
+              en: "Exeter Chiefs player in the Outfox Energy shirt gathering the ball",
+            },
+          },
+          {
+            src: "/assets/partner-exeter-match-2.png",
+            alt: {
+              es: "Jugador de Exeter Chiefs con la camiseta de Outfox Energy a punto de patear",
+              en: "Exeter Chiefs player in the Outfox Energy shirt lining up a kick",
+            },
+          },
+        ],
         placeholderLabel: {
           es: "Foto de partido / equipación – pendiente",
           en: "Match / kit photo – pending",
@@ -168,6 +184,22 @@ export const PARTNERS = [
           es: "Camiseta y pantalón del Derby County patrocinados por Outfox Energy",
           en: "Derby County shirt and shorts sponsored by Outfox Energy",
         },
+        slides: [
+          {
+            src: "/assets/partner-derby-match-1.png",
+            alt: {
+              es: "Jugadores del Derby County con la camiseta de Outfox Energy celebrando un gol",
+              en: "Derby County players in Outfox Energy shirts celebrating a goal",
+            },
+          },
+          {
+            src: "/assets/partner-derby-match-2.png",
+            alt: {
+              es: "Pride Park con vallas publicitarias de Outfox Energy junto al campo",
+              en: "Pride Park with Outfox Energy pitchside advertising boards",
+            },
+          },
+        ],
         placeholderLabel: {
           es: "Foto de partido / equipación – pendiente",
           en: "Match / kit photo – pending",

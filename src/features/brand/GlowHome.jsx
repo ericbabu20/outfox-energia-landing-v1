@@ -2,6 +2,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { A, contact, LowerSections, SiteFooter } from "./BrandHome";
 import { BrandChat } from "./BrandChat";
+import { proofCopy } from "../../content/proof";
+import { consentCopy, saveUpdatesSignup, updatesSignupError, updatesSignupRecord } from "../../content/updatesConsent";
+import { UpdatesConsent } from "./UpdatesConsent";
+import { StoryBadges, StoryPoints, StorySlideshow } from "./StoryProof";
+import { UkReviewsSection } from "./UkReviewsSection";
+import { UpdatesDialog } from "./UpdatesDialog";
 import { brandCopy } from "./copy";
 import { useBrandPage, useReveal } from "./hooks";
 import glowCss from "./glow.css?inline";
@@ -9,28 +15,11 @@ import glowCss from "./glow.css?inline";
 /**
  * The "glow" version of the home page (routes /glow and /en/glow).
  * Same words, same brand and same links as the other versions; what changes is the look and the way it scrolls:
- *   1. a white hero with a soft lilac bowl of light at the top,
- *   2. a statement that appears letter by letter while you scroll,
- *   3. a dark panel with a photo and the price form,
- *   4. then the usual tariffs, FAQ and footer on white.
- * The styles are in glow.css; the moving parts (the glow and the letters) are in the effect of GlowHome below.
+ *   1. a hero with a video and a soft lilac bowl of light at the top,
+ *   2. our story (with a photo slideshow) and the UK reviews,
+ *   3. then the usual sections and footer on white.
+ * The styles are in glow.css; the moving parts (the glow and the headline letters) are in the effect of GlowHome below.
  */
-
-/** The statement, in four lines. Together they say exactly what editorialCopy.statement says. */
-const statementLines = {
-  es: [
-    "Creemos que la mejor energía es la que se entiende.",
-    "Dos tarifas claras, un precio con todos los impuestos",
-    "y un cambio sin cortes ni papeleo, para que sepas",
-    "siempre lo que pagas.",
-  ],
-  en: [
-    "We believe the best energy is the kind you understand.",
-    "Two clear tariffs, one price with every tax included",
-    "and a switch with no cuts and no paperwork,",
-    "so you always know what you pay.",
-  ],
-};
 
 const HERO_VIDEO = {
   desktop: { src: "/media/hero-bg-montage.mp4", poster: undefined },
@@ -43,89 +32,9 @@ const heroLines = {
 };
 
 const heroButtons = {
-  es: { call: "Habla con nuestro representante", quote: "Calcula tu precio", shortCall: "Llámanos" },
-  en: { call: "Talk to our representative", quote: "Get a Quote", shortCall: "Call us" },
+  es: { quote: "Calcula tu precio", contact: "Escríbenos" },
+  en: { quote: "Get a Quote", contact: "Email us" },
 };
-
-const promiseCards = {
-  es: [
-    {
-      title: "Dos tarifas claras",
-      body: "Dos tarifas claras, un precio con todos los impuestos.",
-    },
-    {
-      title: "Sin cortes ni papeleo",
-      body: "Y un cambio sin cortes ni papeleo.",
-    },
-    {
-      title: "Siempre sabes lo que pagas",
-      body: "Para que sepas siempre lo que pagas.",
-    },
-  ],
-  en: [
-    {
-      title: "Two clear tariffs",
-      body: "Two clear tariffs, one price with every tax included.",
-    },
-    {
-      title: "No cuts, no paperwork",
-      body: "A switch with no cuts and no paperwork.",
-    },
-    {
-      title: "Always know what you pay",
-      body: "So you always know what you pay.",
-    },
-  ],
-};
-
-const PROMISE_ICONS = [
-  "/assets/promise-1.png",
-  "/assets/promise-2.png",
-  "/assets/promise-3.png",
-];
-
-function PromiseArt({ index }) {
-  return (
-    <img
-      className="gx-promise-icon"
-      src={PROMISE_ICONS[index]}
-      alt=""
-      aria-hidden="true"
-      loading="lazy"
-      decoding="async"
-    />
-  );
-}
-
-const STORY_SLIDES = [
-  "/media/about/team-1.jpg",
-  "/media/about/team-2.jpg",
-  "/media/about/team-3.jpg",
-  "/media/about/team-4.jpg",
-];
-
-const storyBrief = {
-  es: {
-    eyebrow: "Nuestra historia",
-    heading: "Empezamos en Reino Unido en 2017. Ahora llegamos a España.",
-    text: "Desde 2017 hemos ayudado a miles de hogares a pagar menos por su energía, con precios claros y personas reales al otro lado. Traemos esa misma forma de hacer las cosas a España: luz y gas más simples, sin letra pequeña.",
-    cta: "Conoce nuestra historia",
-    imgAlt: "El equipo de Outfox Energía",
-  },
-  en: {
-    eyebrow: "Our story",
-    heading: "Started in the UK in 2017. Now coming to Spain.",
-    text: "Since 2017 we've helped thousands of homes pay less for their energy, with clear prices and real people on hand to help. Now we're bringing the same approach to Spain: simpler, fairer electricity and gas.",
-    cta: "Read our story",
-    imgAlt: "The Outfox Energía team",
-  },
-};
-
-const phoneIcon = (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-  </svg>
-);
 
 /** Width of the pill that appears in the bar (it has to fit the label). */
 const ctaWidth = { es: "190px", en: "172px" };
@@ -148,9 +57,6 @@ function reducedMotion() {
 const BOWL_CORE = hex("#d4b8fb");
 const BOWL_RIM = hex("#d9dcff");
 const WHITE = [255, 255, 255];
-const INK = hex("#120c1c");
-const ACCENT = hex("#7100f1");
-const REVEAL_BLUE = hex("#8a2bff");
 const DARK_GHOST = hex("#7a6c99");
 const DARK_ACCENT = hex("#d7b5ff");
 
@@ -310,14 +216,20 @@ function drawBowl(context, image, tipIn, half, soft, aspect) {
 
 const chevron = (
   <svg viewBox="0 0 12 12" aria-hidden="true">
-    <path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="#120c1c" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
 /** A button with the glowing dot that grows into an arrow when you point at it. */
-function GlowButton({ to, locale, large, light, tabIndex, children }) {
+function GlowButton({ to, locale, large, light, tabIndex, onClick, children }) {
   return (
-    <A className={`gx-btn${large ? " lg" : ""}${light ? " light" : ""}`} to={to} locale={locale} tabIndex={tabIndex}>
+    <A
+      className={`gx-btn${large ? " lg" : ""}${light ? " light" : ""}`}
+      to={to}
+      locale={locale}
+      tabIndex={tabIndex}
+      onClick={onClick}
+    >
       <span className="lbl">{children}</span>
       <span className="dot">{chevron}</span>
     </A>
@@ -339,16 +251,12 @@ export function GlowHome({ locale }) {
   const copy = brandCopy[locale];
   const { hero, nav } = copy;
   const en = locale === "en";
-  const lines = statementLines[locale];
-  const statementText = lines.join(" ");
   const heroTitle = `${hero.h1} ${hero.h1Accent}`;
   const rootRef = useRef(null);
   const restRef = useRef(null);
   const canvasRef = useRef(null);
   const navRef = useRef(null);
   const h1Ref = useRef(null);
-  const stmtRef = useRef(null);
-  const stmtBoxRef = useRef(null);
   useBrandPage(copy, locale, glowCss);
   useReveal(restRef, locale);
   useLayoutEffect(() => {
@@ -365,25 +273,20 @@ export function GlowHome({ locale }) {
     const root = rootRef.current;
     const canvas = canvasRef.current;
     const navEl = navRef.current;
-    const stmtBox = stmtBoxRef.current;
-    const stmtEl = stmtRef.current;
-    if (!root || !canvas || !navEl || !stmtBox || !stmtEl) return undefined;
+    if (!root || !canvas || !navEl) return undefined;
 
     const calm = reducedMotion();
     const context = canvas.getContext("2d");
     const image = context.createImageData(CANVAS_W, CANVAS_H);
 
-    // 1. Cut the three texts into letters, all hidden for now.
+    // 1. Cut the headline into letters, all hidden for now.
     const [h1a, h1b] = heroLines[locale];
     const heroLetters = splitLetters(h1Ref.current, [
       { text: `${h1a}\n` },
       { text: h1b, highlight: true },
     ]);
-    const stmtLetters = splitLetters(stmtBox, [{ text: lines.join("\n") }]);
     const paintHero = (p) => paintLetters(heroLetters, p, 0.35, WHITE, DARK_ACCENT, DARK_GHOST, DARK_ACCENT);
-    const paintStatement = (p) => paintLetters(stmtLetters, p, 0.16, INK, REVEAL_BLUE, WHITE);
     paintHero(calm ? 1 : 0);
-    paintStatement(0);
 
     // 2. The state of the glow: "cur" is what is drawn, "tgt" is where it is heading.
     const intro = { from: { tip: -0.3, half: 0.3, soft: 0.1 }, wait: 250, length: 1050 };
@@ -418,13 +321,8 @@ export function GlowHome({ locale }) {
         navEl.classList.toggle("compact", compact);
       }
 
-      // the statement rises into place, then its letters appear one by one
-      const rise = clamp((q - 0.69) / 0.74);
-      stmtEl.style.transform = `translateY(${(0.205 * (1 - rise) * (1 - rise) * vh).toFixed(1)}px)`;
-      const statementProgress = clamp((q - 0.56) / 2.03);
-      paintStatement(statementProgress);
-      setCta(statementProgress > 0.4);
-
+      // the "get your price" pill joins the bar once most of the hero has scrolled away
+      setCta(q > 0.6);
     };
 
     // 4. The animation loop: letters of the headline, the glow, and the drawing.
@@ -493,20 +391,34 @@ export function GlowHome({ locale }) {
     return () => mq.removeEventListener("change", onChange);
   }, []);
   const heroVideo = isMobile ? HERO_VIDEO.mobile : HERO_VIDEO.desktop;
+  const storyProof = proofCopy(locale);
 
-  const [slide, setSlide] = useState(0);
-  const [slidePaused, setSlidePaused] = useState(false);
   const [heroAlign, setHeroAlign] = useState("center");
-  const [sec2Style, setSec2Style] = useState("scroll");
+  // Prototype switch: "form" shows the email form in the hero and the band at the bottom, "button" a single
+  // Get updates button in both places that opens the pop-up.
+  const [heroCta, setHeroCta] = useState("form");
   const [menuOpen, setMenuOpen] = useState(false);
-  useEffect(() => {
-    if (slidePaused || reducedMotion()) return undefined;
-    const timer = window.setInterval(() => {
-      setSlide((current) => (current + 1) % STORY_SLIDES.length);
-    }, 1800);
-    return () => window.clearInterval(timer);
-  }, [slidePaused]);
-
+  const [updatesOpen, setUpdatesOpen] = useState(false);
+  // The header buttons still link to #novedades, so they work even before the page's scripts have loaded.
+  const openUpdates = (event) => {
+    event.preventDefault();
+    setUpdatesOpen(true);
+  };
+  const [heroEmail, setHeroEmail] = useState("");
+  const [heroConsent, setHeroConsent] = useState(false);
+  const [heroEmailStatus, setHeroEmailStatus] = useState("idle");
+  const handleHeroEmailSubmit = (event) => {
+    event.preventDefault();
+    const problem = updatesSignupError(heroEmail, heroConsent);
+    if (problem) {
+      setHeroEmailStatus(problem);
+      return;
+    }
+    saveUpdatesSignup(updatesSignupRecord({ email: heroEmail, locale, source: "home-hero" }));
+    setHeroEmailStatus("sent");
+    setHeroEmail("");
+    setHeroConsent(false);
+  };
   const base = en ? "/en/glow" : "/glow";
 
   return (
@@ -540,8 +452,8 @@ export function GlowHome({ locale }) {
             </Link>
           </div>
           <div className="gx-navcta">
-            <GlowButton to="signup" locale={locale} tabIndex={-1}>
-              {nav.cta}
+            <GlowButton to="updates-here" locale={locale} tabIndex={-1} onClick={openUpdates}>
+              {nav.updates}
             </GlowButton>
           </div>
           <button
@@ -571,8 +483,16 @@ export function GlowHome({ locale }) {
             {item.text}
           </A>
         ))}
-        <A className="gx-mnav-cta" to="signup" locale={locale} onClick={() => setMenuOpen(false)}>
-          {nav.cta}
+        <A
+          className="gx-mnav-cta"
+          to="updates-here"
+          locale={locale}
+          onClick={(event) => {
+            setMenuOpen(false);
+            openUpdates(event);
+          }}
+        >
+          {nav.updates}
         </A>
       </nav>
 
@@ -602,23 +522,83 @@ export function GlowHome({ locale }) {
                       {heroButtons[locale].quote}
                     </GlowButton>
                     <A className="gx-btn lg gx-btn-outline" to="contact" locale={locale}>
-                      <span className="lbl">{heroButtons[locale].shortCall}</span>
+                      <span className="lbl">{heroButtons[locale].contact}</span>
                     </A>
                   </div>
                 ) : (
                   <>
                     <p className="gx-hero-lede gx-fade" style={{ "--d": "0.55s" }}>
-                      {hero.lede}
+                      {en
+                        ? "We’re coming to shake up the market. We open in Spain in February 2027: leave your email and we’ll tell you that day."
+                        : "Venimos a sacudir el mercado. Abrimos en España en febrero de 2027: déjanos tu email y te avisaremos ese día."}
                     </p>
-                    <div className="gx-hero-actions gx-fade" style={{ "--d": "0.75s" }}>
-                      <A className="gx-hero-btn gx-hero-btn-purple" to="contact" locale={locale}>
-                        {phoneIcon}
-                        <span>{heroButtons[locale].call}</span>
-                      </A>
-                      <A className="gx-hero-btn gx-hero-btn-cream" to="signup" locale={locale}>
-                        <span>{heroButtons[locale].quote}</span>
-                      </A>
-                    </div>
+                    {heroCta === "button" ? (
+                      <div className="gx-hero-actions gx-fade" style={{ "--d": "0.75s" }}>
+                        <A className="gx-story-btn gx-story-btn-light" to="updates-here" locale={locale} onClick={openUpdates}>
+                          {nav.updates}
+                        </A>
+                      </div>
+                    ) : (
+                      <>
+                        <form
+                          className="gx-hero-form gx-fade"
+                          style={{ "--d": "0.75s" }}
+                          onSubmit={handleHeroEmailSubmit}
+                          noValidate
+                        >
+                          <div className="gx-hero-email">
+                            <span className="gx-hero-email-icon" aria-hidden="true">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="3" vectorEffect="non-scaling-stroke" />
+                                <path d="m3 7 9 6 9-6" vectorEffect="non-scaling-stroke" />
+                              </svg>
+                            </span>
+                            <label className="gx-sr" htmlFor="hero-updates-email">
+                              {en ? "Email address" : "Correo electrónico"}
+                            </label>
+                            <input
+                              id="hero-updates-email"
+                              type="email"
+                              autoComplete="email"
+                              placeholder={en ? "Enter your email" : "Introduce tu email"}
+                              value={heroEmail}
+                              aria-invalid={heroEmailStatus === "email"}
+                              aria-describedby={heroEmailStatus === "email" ? "hero-updates-error" : undefined}
+                              onChange={(event) => {
+                                setHeroEmail(event.target.value);
+                                if (heroEmailStatus !== "idle") setHeroEmailStatus("idle");
+                              }}
+                            />
+                            <button type="submit" className="gx-hero-email-btn">
+                              {en ? "Get updates" : "Avísame"}
+                            </button>
+                          </div>
+                          <UpdatesConsent
+                            id="hero-updates-consent"
+                            className="gx-hero-consent"
+                            locale={locale}
+                            checked={heroConsent}
+                            invalid={heroEmailStatus === "consent"}
+                            errorId="hero-updates-error"
+                            onChange={(checked) => {
+                              setHeroConsent(checked);
+                              if (heroEmailStatus !== "idle") setHeroEmailStatus("idle");
+                            }}
+                          />
+                        </form>
+                        {heroEmailStatus === "email" || heroEmailStatus === "consent" ? (
+                          <p id="hero-updates-error" className="gx-hero-email-msg gx-hero-email-err" role="alert">
+                            {consentCopy(locale)[heroEmailStatus === "email" ? "invalidEmail" : "required"]}
+                          </p>
+                        ) : heroEmailStatus === "sent" ? (
+                          <p className="gx-hero-email-msg gx-hero-email-ok" role="status">
+                            {en
+                              ? "Thanks! We’ll let you know as soon as we open in Spain."
+                              : "¡Gracias! Te avisaremos en cuanto abramos en España."}
+                          </p>
+                        ) : null}
+                      </>
+                    )}
                     <ul className="gx-hero-ticks gx-fade" style={{ "--d": "0.95s" }}>
                       {hero.trust.map((item) => (
                         <li key={item}>
@@ -665,22 +645,22 @@ export function GlowHome({ locale }) {
                   Classic
                 </button>
                 <span className="gx-demo-sep" aria-hidden="true" />
-                <span className="gx-demo-lbl">Sec 2</span>
+                <span className="gx-demo-lbl">CTA</span>
                 <button
                   type="button"
-                  aria-pressed={sec2Style === "scroll"}
-                  className={sec2Style === "scroll" ? "active" : ""}
-                  onClick={() => setSec2Style("scroll")}
+                  aria-pressed={heroCta === "form"}
+                  className={heroCta === "form" ? "active" : ""}
+                  onClick={() => setHeroCta("form")}
                 >
-                  Scroll
+                  Form
                 </button>
                 <button
                   type="button"
-                  aria-pressed={sec2Style === "standard"}
-                  className={sec2Style === "standard" ? "active" : ""}
-                  onClick={() => setSec2Style("standard")}
+                  aria-pressed={heroCta === "button"}
+                  className={heroCta === "button" ? "active" : ""}
+                  onClick={() => setHeroCta("button")}
                 >
-                  Standard
+                  Button
                 </button>
               </div>
             </div>
@@ -697,89 +677,51 @@ export function GlowHome({ locale }) {
           </div>
         </section>
 
-        <section
-          className={sec2Style === "standard" ? "gx-statement gx-statement-std" : "gx-statement"}
-          id="statement"
-        >
-          <div className={sec2Style === "standard" ? "gx-pin gx-pin-std" : "gx-pin"}>
-            {sec2Style === "standard" ? (
-              <div className="gx-stmt-card">
-                <div className="gx-stmt-std-head">
-                  <h2 className="gx-stmt-std-h2">{lines[0]}</h2>
-                  <p className="gx-stmt-std-sub">{statementText}</p>
-                </div>
-                <div className="gx-promise-grid">
-                  {promiseCards[locale].map((card, idx) => (
-                    <article key={card.title} className="gx-promise-card">
-                      <div className="gx-promise-banner">
-                        <PromiseArt index={idx} />
-                      </div>
-                      <div className="gx-promise-content">
-                        <h3>{card.title}</h3>
-                        <p>{card.body}</p>
-                      </div>
-                    </article>
-                  ))}
+        {/* Brief about our story with link to the About us page */}
+        <section className="gx-story" id="nuestra-historia" aria-labelledby="gx-story-title">
+          <div className="gx-story-inner">
+            <div className="gx-story-split">
+              <div className="gx-story-top">
+                <h2 id="gx-story-title">{copy.story.heading}</h2>
+                <p className="gx-story-lead">{copy.story.intro}</p>
+                <StoryPoints locale={locale} copy={copy.story.cards} />
+                <div className="gx-story-cta">
+                  <Link className="gx-story-btn" to={en ? "/sobre-nosotros?lang=en" : "/sobre-nosotros"}>
+                    {copy.story.cta}
+                  </Link>
                 </div>
               </div>
-            ) : null}
-            <p className="gx-stmt" ref={stmtRef} style={sec2Style === "standard" ? { display: "none" } : undefined}>
-              <span className="gx-sr">{statementText}</span>
-              <span ref={stmtBoxRef} aria-hidden="true" />
-            </p>
+              <div className="gx-story-media">
+                <StorySlideshow copy={copy.story.slideshow} />
+              </div>
+            </div>
+
+            <div className="gx-story-backed">
+              <p className="gx-story-source">{storyProof.source}</p>
+              <StoryBadges locale={locale} />
+            </div>
           </div>
         </section>
 
-        {/* Section 3: Brief about our story with link to the About us page */}
-        <section className="gx-story" id="nuestra-historia" aria-labelledby="gx-story-title">
-          <div className="gx-story-inner">
-            <div className="gx-story-copy">
-              <p className="gx-story-eyebrow">{storyBrief[locale].eyebrow}</p>
-              <h2 id="gx-story-title">{storyBrief[locale].heading}</h2>
-              <p className="gx-story-text">{storyBrief[locale].text}</p>
-              <Link className="gx-story-btn" to={en ? "/sobre-nosotros?lang=en" : "/sobre-nosotros"}>
-                {storyBrief[locale].cta}
-              </Link>
-            </div>
-            <div
-              className="gx-story-media"
-              onMouseEnter={() => setSlidePaused(true)}
-              onMouseLeave={() => setSlidePaused(false)}
-            >
-              {STORY_SLIDES.map((src, idx) => (
-                <img
-                  key={src}
-                  src={src}
-                  alt={`${storyBrief[locale].imgAlt} (${idx + 1})`}
-                  className={idx === slide ? "gx-slide active" : "gx-slide"}
-                  loading={idx === 0 ? "eager" : "lazy"}
-                />
-              ))}
-              <div className="gx-slide-dots" role="tablist" aria-label={storyBrief[locale].imgAlt}>
-                {STORY_SLIDES.map((src, idx) => (
-                  <button
-                    key={src}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === slide}
-                    aria-label={`${idx + 1} / ${STORY_SLIDES.length}`}
-                    className={idx === slide ? "gx-slide-dot active" : "gx-slide-dot"}
-                    onClick={() => setSlide(idx)}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Section 4: UK Trustpilot customer reviews (from Figma) */}
+        <UkReviewsSection locale={locale} />
 
       </main>
 
       {/* Everything below the dark panel is the same content as on the other versions, on white. */}
       <div ref={restRef} className="vx-root gx-rest">
-        <LowerSections copy={copy} locale={locale} includeTariffs={false} includeFeature={false} />
+        <LowerSections
+          copy={copy}
+          locale={locale}
+          includeTariffs={false}
+          includeFeature={false}
+          onGetUpdates={() => setUpdatesOpen(true)}
+        />
         <SiteFooter copy={copy} locale={locale} logoSrc="/assets/logo-wordmark.png" />
         <BrandChat copy={copy} contact={contact} contactHref="#contacto" />
       </div>
+
+      <UpdatesDialog open={updatesOpen} onClose={() => setUpdatesOpen(false)} copy={copy} locale={locale} />
     </div>
   );
 }

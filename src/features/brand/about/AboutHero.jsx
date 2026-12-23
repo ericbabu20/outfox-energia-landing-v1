@@ -3,6 +3,7 @@ const TEAM_PHOTOS = [
   "/media/about/team-2.jpg",
   "/media/about/team-3.jpg",
   "/media/about/team-4.jpg",
+  "/media/about/team-5.jpg",
 ];
 
 /**

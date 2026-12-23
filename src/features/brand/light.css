@@ -218,7 +218,7 @@ a {
 }
 
 /* Bottom CTA band (clean centered email updates UX on white) */
-.vx-root .ctaband.ctaband-updates {
+:is(.vx-root, .ab-root) .ctaband.ctaband-updates {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -231,7 +231,7 @@ a {
   box-shadow: none;
   color: #000000;
 }
-.vx-root .ctaband.ctaband-updates h2 {
+:is(.vx-root, .ab-root) .ctaband.ctaband-updates h2 {
   margin: 0;
   font-family: var(--f-display);
   font-weight: 700;
@@ -240,23 +240,55 @@ a {
   letter-spacing: -0.035em;
   color: #000000;
 }
-.vx-root .ctaband-sub {
+:is(.vx-root, .ab-root) .ctaband-sub {
   margin: 12px 0 0;
   max-width: 58ch;
   font-size: clamp(15.5px, 1.3vw, 17px);
   line-height: 1.55;
   color: #4b5058;
 }
-.vx-root .ctaband-form {
+:is(.vx-root, .ab-root) .ctaband-form {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 12px;
   width: 100%;
   max-width: 520px;
   margin-top: 28px;
 }
-.vx-root .ctaband-form input {
+:is(.vx-root, .ab-root) .ctaband-consent {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 4px;
+  text-align: left;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #4b5058;
+}
+:is(.vx-root, .ab-root) .ctaband-consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: #7100f1;
+  cursor: pointer;
+}
+:is(.vx-root, .ab-root) .ctaband-consent input[aria-invalid="true"] {
+  outline: 2px solid #b42318;
+  outline-offset: 2px;
+}
+:is(.vx-root, .ab-root) .ctaband-consent label {
+  cursor: pointer;
+}
+:is(.vx-root, .ab-root) .ctaband-consent a {
+  color: #001e28;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:is(.vx-root, .ab-root) .ctaband-form input[type="email"] {
   flex: 1 1 280px;
   min-width: 0;
   height: 50px;
@@ -269,18 +301,18 @@ a {
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.vx-root .ctaband-form input::placeholder {
+:is(.vx-root, .ab-root) .ctaband-form input[type="email"]::placeholder {
   color: #5f666d;
   opacity: 1;
 }
-.vx-root .ctaband-form input:focus {
+:is(.vx-root, .ab-root) .ctaband-form input[type="email"]:focus {
   border-color: #7100f1;
   box-shadow: 0 0 0 3px rgba(113, 0, 241, 0.12);
 }
-.vx-root .ctaband-form input[aria-invalid="true"] {
+:is(.vx-root, .ab-root) .ctaband-form input[type="email"][aria-invalid="true"] {
   border-color: #b42318;
 }
-.vx-root .ctaband-submit {
+:is(.vx-root, .ab-root) .ctaband-submit {
   flex: none;
   height: 50px;
   padding: 0 6px 0 22px;
@@ -294,15 +326,18 @@ a {
   gap: 12px;
   cursor: pointer;
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
   transition: background 0.2s ease, transform 0.15s ease;
 }
-.vx-root .ctaband-submit:hover {
-  background: #0a2d3a;
+@media (hover: hover) {
+  :is(.vx-root, .ab-root) .ctaband-submit:hover {
+    background: #0a2d3a;
+  }
 }
-.vx-root .ctaband-submit:active {
+:is(.vx-root, .ab-root) .ctaband-submit:active {
   transform: scale(0.98);
 }
-.vx-root .ctaband-arrow {
+:is(.vx-root, .ab-root) .ctaband-arrow {
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -313,25 +348,25 @@ a {
   font-size: 16px;
   line-height: 1;
 }
-.vx-root .ctaband-note {
+:is(.vx-root, .ab-root) .ctaband-note {
   margin: 16px 0 0;
   font-size: 13.5px;
   line-height: 1.5;
   color: #4b5058;
 }
-.vx-root .ctaband-note a {
+:is(.vx-root, .ab-root) .ctaband-note a {
   color: #001e28;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.vx-root .ctaband-err {
+:is(.vx-root, .ab-root) .ctaband-err {
   color: #b42318;
 }
-.vx-root .ctaband-ok {
+:is(.vx-root, .ab-root) .ctaband-ok {
   color: #001e28;
   font-weight: 600;
 }
-.vx-root .sr-only {
+:is(.vx-root, .ab-root) .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -343,13 +378,17 @@ a {
   border: 0;
 }
 @media (max-width: 540px) {
-  .vx-root .ctaband-form {
+  :is(.vx-root, .ab-root) .ctaband-form {
     flex-direction: column;
   }
-  .vx-root .ctaband-form input,
-  .vx-root .ctaband-submit {
+  :is(.vx-root, .ab-root) .ctaband-form input[type="email"],
+  :is(.vx-root, .ab-root) .ctaband-submit {
     width: 100%;
     justify-content: space-between;
+  }
+  :is(.vx-root, .ab-root) .ctaband-consent {
+    flex: none;
+    width: 100%;
   }
 }
 
@@ -446,7 +485,8 @@ a {
 }
 .vx-root .hw-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
 }
@@ -464,6 +504,136 @@ a {
 .vx-root .hw-head .lede {
   letter-spacing: 0;
   line-height: 1.58;
+}
+
+/* How to switch: three cards in a row, joined by a dotted path that runs behind them at icon height. */
+.vx-root .hw-sec .hw-head {
+  text-align: center;
+  margin: 0 auto;
+  max-width: 720px;
+}
+.vx-root .hw-sec .hw-head .lede {
+  margin: 12px auto 0;
+}
+.vx-root .hw-journey {
+  --hw-pad: 28px;
+  --hw-icon: 96px;
+  position: relative;
+  list-style: none;
+  margin: clamp(36px, 5vw, 56px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4.5vw, 64px);
+}
+.vx-root .hw-journey::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--hw-pad) + var(--hw-icon) / 2 - 1px);
+  left: 12%;
+  right: 12%;
+  height: 3px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #9b6cf0 0 8px, transparent 8px 16px);
+  animation: hw-march 1.2s linear infinite;
+}
+@keyframes hw-march {
+  to {
+    background-position: 16px 0;
+  }
+}
+.vx-root .hw-stop {
+  position: relative;
+  z-index: 1;
+  padding: var(--hw-pad) var(--hw-pad) 32px;
+  border-radius: 24px;
+  background: #f6f4fb;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.vx-root .hw-stop:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(43, 38, 68, 0.1);
+}
+.vx-root .hw-stop-num {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  font: 700 56px / 1 var(--f-display);
+  letter-spacing: -0.04em;
+  color: rgba(113, 0, 241, 0.12);
+}
+.vx-root .hw-stop-icon {
+  display: block;
+  width: var(--hw-icon);
+  height: var(--hw-icon);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.vx-root .hw-stop-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  mix-blend-mode: multiply;
+}
+.vx-root .hw-stop h3 {
+  margin: 24px 0 0;
+  font: 600 22px / 1.25 var(--f-display);
+  letter-spacing: -0.02em;
+  color: #000000;
+}
+.vx-root .hw-stop p {
+  margin: 8px 0 0;
+  font: 400 16px / 1.55 var(--f-body);
+  color: rgba(0, 0, 0, 0.68);
+}
+.vx-root .hw-stop-last {
+  background: #2b2644;
+}
+.vx-root .hw-stop-last .hw-stop-num {
+  color: rgba(255, 255, 255, 0.14);
+}
+.vx-root .hw-stop-last h3 {
+  color: #ffffff;
+}
+.vx-root .hw-stop-last p {
+  color: rgba(255, 255, 255, 0.72);
+}
+/* Stacked on small screens: the path turns to run down through the icons. */
+@media (max-width: 899px) {
+  .vx-root .hw-journey {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .vx-root .hw-journey::before {
+    top: 12%;
+    bottom: 12%;
+    left: calc(var(--hw-pad) + var(--hw-icon) / 2 - 1px);
+    right: auto;
+    width: 3px;
+    height: auto;
+    background: repeating-linear-gradient(180deg, #9b6cf0 0 8px, transparent 8px 16px);
+    animation-name: hw-march-down;
+  }
+}
+@keyframes hw-march-down {
+  to {
+    background-position: 0 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vx-root .hw-journey::before {
+    animation: none;
+  }
+  .vx-root .hw-stop {
+    transition: none;
+  }
+  .vx-root .hw-stop:hover {
+    transform: none;
+  }
 }
 
 .vx-root .hw-rail {
@@ -498,6 +668,14 @@ a {
   background: #f7f6fb;
   border-color: #e7e5ee;
   box-shadow: 0 10px 26px -22px rgba(7, 29, 38, 0.28);
+}
+.vx-root .hw-step-btn.is-static,
+.vx-root .hw-step-btn.is-static:hover,
+.vx-root .hw-step-btn.is-static:active {
+  cursor: default;
+  background: transparent;
+  transform: none;
+  box-shadow: none;
 }
 .vx-root .hw-step-btn:focus-visible {
   outline: 2px solid #7100f1;
@@ -827,6 +1005,15 @@ a {
 .vx-root .sec.band {
   background: #f7f6fb;
 }
+/* "Why Outfox": 4 cards, so 2 per row instead of 3. */
+.vx-root .grid3.why-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 640px) {
+  .vx-root .grid3.why-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 920px) {
   .vx-root .hw-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -898,4 +1085,128 @@ a {
 .ed-root .ed-card.dark small,
 .ed-root .ed-stat-dark small {
   color: #3a3a42;
+}
+
+/* Black pill with a white arrow circle (home and About pages). */
+:is(.gx-root, .ab-root) :is(a, button).gx-story-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 8px 8px 32px;
+  border-radius: 999px;
+  background: #000000;
+  color: #ffffff;
+  font: 500 16px / 1 var(--f-body);
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+:is(.gx-root, .ab-root) .ctaband-cta {
+  margin-top: 28px;
+}
+:is(.gx-root, .ab-root) :is(a, button).gx-story-btn::after {
+  content: "→";
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000000;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  transition: transform 0.2s var(--gx-ease, ease);
+}
+:is(.gx-root, .ab-root) :is(a, button).gx-story-btn:hover {
+  background: #1f2937;
+}
+:is(.gx-root, .ab-root) :is(a, button).gx-story-btn:hover::after {
+  transform: translateX(2px);
+}
+/* The same pill on a dark background (hero): white pill, black arrow circle. */
+:is(.gx-root, .ab-root) :is(a, button).gx-story-btn.gx-story-btn-light {
+  background: #ffffff;
+  color: #000000;
+}
+:is(.gx-root, .ab-root) :is(a, button).gx-story-btn.gx-story-btn-light::after {
+  background: #000000;
+  color: #ffffff;
+}
+:is(.gx-root, .ab-root) :is(a, button).gx-story-btn.gx-story-btn-light:hover {
+  background: #ece9f5;
+}
+:is(.gx-root, .ab-root) :is(a, button).gx-story-btn:focus-visible {
+  outline: 2px solid #7100f1;
+  outline-offset: 3px;
+}
+
+/* "Get updates" pop-up (home and About pages). The card inside is the same one as the band at the bottom. */
+html.gx-dialog-open {
+  overflow: hidden;
+}
+.gx-updates-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.gx-updates-dialog::backdrop {
+  background: rgba(20, 14, 38, 0.55);
+  backdrop-filter: blur(6px);
+}
+.gx-updates-dialog[open] {
+  animation: gx-dialog-in 0.28s var(--gx-ease, ease) both;
+}
+@keyframes gx-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+.gx-updates-dialog-body {
+  position: relative;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: clamp(36px, 6vw, 56px) clamp(20px, 5vw, 48px) clamp(28px, 5vw, 44px);
+  border-radius: 28px;
+  background: #ffffff;
+  box-shadow: 0 30px 80px rgba(20, 14, 38, 0.3);
+}
+:is(.gx-root, .ab-root) .gx-updates-dialog .ctaband.ctaband-updates {
+  padding: 0;
+  background: transparent;
+}
+:is(.gx-root, .ab-root) .gx-updates-dialog .ctaband.ctaband-updates h2 {
+  font-size: clamp(26px, 4vw, 36px);
+}
+.gx-updates-dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f0f5;
+  color: #000000;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.gx-updates-dialog-close:hover {
+  background: #e4e2ec;
+}
+.gx-updates-dialog-close:focus-visible {
+  outline: 2px solid #7100f1;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gx-updates-dialog[open] {
+    animation: none;
+  }
 }

@@ -71,16 +71,6 @@ export function BrandChat({ copy, contact, contactHref }) {
             <b>{chat.email}</b>
             <span>{contact.email}</span>
           </a>
-          {contact.phone ? (
-            <a className="chan" href={`tel:${contact.phone.replace(/\s/g, "")}`}>
-              <i>
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                  <path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A16 16 0 0 1 3 6a3 3 0 0 1 3-3z" fill="currentColor" />
-                </svg>
-              </i>
-              <b>{contact.phone}</b>
-            </a>
-          ) : null}
           <a className="chan" href={contactHref} onClick={() => setOpen(false)}>
             <i>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">

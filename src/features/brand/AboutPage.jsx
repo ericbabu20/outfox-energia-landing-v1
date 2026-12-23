@@ -2,17 +2,16 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ABOUT_PAGE_VERSION, isAboutPreviewEnv } from "../../config/about";
 import { aboutCopy } from "../../lib/i18n/about";
-import { A, contact, SiteFooter } from "./BrandHome";
+import { A, contact, EmailUpdatesBand, SiteFooter } from "./BrandHome";
 import { BrandChat } from "./BrandChat";
 import { brandCopy } from "./copy";
+import { UpdatesDialog } from "./UpdatesDialog";
 import { useBrandPage } from "./hooks";
 import { AboutHero } from "./about/AboutHero";
 import { AboutLaunchVideo } from "./about/AboutLaunchVideo";
 import { AboutFounderNote } from "./about/AboutFounderNote";
 import { AboutStoryExperience } from "./about/AboutStoryExperience";
-import { AboutSupportSection } from "./about/AboutSupportSection";
 import { AboutPartnerships } from "./about/AboutPartnerships";
-import { AboutClosingCta } from "./about/AboutClosingCta";
 import aboutCss from "./about.css?inline";
 
 function resolveVersion(param) {
@@ -33,7 +32,12 @@ export function AboutPage() {
   const copy = brandCopy[locale];
   const ab = aboutCopy[locale];
   const [menuOpen, setMenuOpen] = useState(false);
+  const [updatesOpen, setUpdatesOpen] = useState(false);
   const rootRef = useRef(null);
+  const openUpdates = (event) => {
+    event.preventDefault();
+    setUpdatesOpen(true);
+  };
 
   const pageMeta = {
     htmlLang: ab.htmlLang,
@@ -92,12 +96,9 @@ export function AboutPage() {
 
   const homeHref = en ? "/en/glow" : "/glow";
   const tariffsHref = `${homeHref}#tarifas`;
-  const faqHref = `${homeHref}#preguntas`;
 
   const navLinkFor = (href) => {
     if (href === "tariffs") return tariffsHref;
-    if (href === "faq") return faqHref;
-    if (href === "contact") return "#contacto";
     return null;
   };
 
@@ -156,8 +157,8 @@ export function AboutPage() {
                 EN
               </button>
             </div>
-            <A className="ab-cta" to="signup" locale={locale}>
-              {copy.nav.cta}
+            <A className="ab-cta" to="updates-here" locale={locale} onClick={openUpdates}>
+              {copy.nav.updates}
             </A>
             <button
               type="button"
@@ -176,8 +177,15 @@ export function AboutPage() {
 
         <nav className="ab-mnav" id="ab-mnav" hidden={!menuOpen} aria-label={copy.nav.menuLabel}>
           {copy.nav.items.map((item) => renderNavItem(item, () => setMenuOpen(false)))}
-          <A to="signup" locale={locale} onClick={() => setMenuOpen(false)}>
-            {copy.nav.cta}
+          <A
+            to="updates-here"
+            locale={locale}
+            onClick={(event) => {
+              setMenuOpen(false);
+              openUpdates(event);
+            }}
+          >
+            {copy.nav.updates}
           </A>
         </nav>
       </header>
@@ -197,15 +205,14 @@ export function AboutPage() {
         {/* 4. Our story: the UK experience + stat tiles */}
         <AboutStoryExperience story={ab.story} />
 
-        {/* 5. Real people who help you */}
-        <AboutSupportSection support={ab.support} />
-
         {/* 6. Partnerships summary cards -> Partnerships page */}
         <AboutPartnerships partnerships={ab.partnerships} locale={locale} />
 
         {/* 8. Closing CTA */}
-        <AboutClosingCta closing={ab.closing} locale={locale} />
+        <EmailUpdatesBand copy={copy} locale={locale} className="ab-fade" onGetUpdates={() => setUpdatesOpen(true)} />
       </main>
+
+      <UpdatesDialog open={updatesOpen} onClose={() => setUpdatesOpen(false)} copy={copy} locale={locale} />
 
       {isAboutPreviewEnv ? (
         <div

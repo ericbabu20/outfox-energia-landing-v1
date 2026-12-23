@@ -42,12 +42,9 @@ export function LegalPage({ page, locale }) {
 
   const homeHref = en ? "/en/glow" : "/glow";
   const tariffsHref = `${homeHref}#tarifas`;
-  const faqHref = `${homeHref}#preguntas`;
 
   const navLinkFor = (href) => {
     if (href === "tariffs") return tariffsHref;
-    if (href === "faq") return faqHref;
-    if (href === "contact") return "#contacto";
     return null;
   };
 
@@ -106,8 +103,8 @@ export function LegalPage({ page, locale }) {
                 EN
               </button>
             </div>
-            <A className="ab-cta" to="signup" locale={locale}>
-              {copy.nav.cta}
+            <A className="ab-cta" to="updates" locale={locale}>
+              {copy.nav.updates}
             </A>
             <button
               type="button"
@@ -126,8 +123,8 @@ export function LegalPage({ page, locale }) {
 
         <nav className="ab-mnav" id="lg-mnav" hidden={!menuOpen} aria-label={copy.nav.menuLabel}>
           {copy.nav.items.map((item) => renderNavItem(item, () => setMenuOpen(false)))}
-          <A to="signup" locale={locale} onClick={() => setMenuOpen(false)}>
-            {copy.nav.cta}
+          <A to="updates" locale={locale} onClick={() => setMenuOpen(false)}>
+            {copy.nav.updates}
           </A>
         </nav>
       </header>

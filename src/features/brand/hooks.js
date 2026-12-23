@@ -9,6 +9,17 @@ function reducedMotion() {
 
 /** Adds the <meta>/<link> tags of this page to <head> and returns a function that puts everything back. */
 function addHeadTags(tags) {
+  // A <meta> with the same name in index.html would be read before ours, so it is set aside while the page is open.
+  const replaced = tags.flatMap(({ tag, attrs }) => {
+    if (tag !== "meta") return [];
+    const key = attrs.name ? `name="${attrs.name}"` : `property="${attrs.property}"`;
+    return [...document.head.querySelectorAll(`meta[${key}]:not([data-brand-home])`)];
+  });
+  const placeholders = replaced.map((element) => {
+    const marker = document.createComment("");
+    element.replaceWith(marker);
+    return marker;
+  });
   const added = tags.map(({ tag, attrs }) => {
     const element = document.createElement(tag);
     Object.entries(attrs).forEach(([name, value]) => element.setAttribute(name, value));
@@ -16,7 +27,10 @@ function addHeadTags(tags) {
     document.head.appendChild(element);
     return element;
   });
-  return () => added.forEach((element) => element.remove());
+  return () => {
+    added.forEach((element) => element.remove());
+    placeholders.forEach((marker, index) => marker.replaceWith(replaced[index]));
+  };
 }
 
 /**
@@ -56,14 +70,16 @@ export function useBrandPage(copy, locale, extraCss = "", { light = true } = {})
     document.title = copy.metaTitle;
     document.documentElement.lang = copy.htmlLang;
     const origin = "https://outfoxenergia.es";
+    // `copy.paths` ({ es, en }) gives a page its own addresses; without it they are the home page's.
+    const paths = copy.paths ?? { es: "/", en: "/en" };
     const removeTags = addHeadTags([
       { tag: "meta", attrs: { name: "description", content: copy.metaDescription } },
       // Pre-launch: keep the page out of search engines.
       { tag: "meta", attrs: { name: "robots", content: "noindex, nofollow" } },
       { tag: "meta", attrs: { name: "theme-color", content: "#120c1c" } },
-      { tag: "link", attrs: { rel: "canonical", href: locale === "en" ? `${origin}/en` : `${origin}/` } },
-      { tag: "link", attrs: { rel: "alternate", hreflang: "es", href: `${origin}/` } },
-      { tag: "link", attrs: { rel: "alternate", hreflang: "en", href: `${origin}/en` } },
+      { tag: "link", attrs: { rel: "canonical", href: `${origin}${paths[locale === "en" ? "en" : "es"]}` } },
+      { tag: "link", attrs: { rel: "alternate", hreflang: "es", href: `${origin}${paths.es}` } },
+      { tag: "link", attrs: { rel: "alternate", hreflang: "en", href: `${origin}${paths.en}` } },
       { tag: "link", attrs: { rel: "icon", type: "image/png", href: "/assets/favicon.png" } },
       { tag: "link", attrs: { rel: "apple-touch-icon", href: "/assets/apple-touch-icon.png" } },
       { tag: "meta", attrs: { property: "og:title", content: copy.metaTitle } },

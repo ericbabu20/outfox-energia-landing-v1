@@ -1,6 +1,6 @@
 /**
  * The few extra words the editorial version of the home page needs, on top of copy.js (Spanish and English).
- * Everything else (prices, tariffs, FAQ, ...) is taken from copy.js, so the two versions always say the same thing.
+ * Everything else (prices, tariffs, ...) is taken from copy.js, so the two versions always say the same thing.
  */
 export const editorialCopy = {
   es: {
