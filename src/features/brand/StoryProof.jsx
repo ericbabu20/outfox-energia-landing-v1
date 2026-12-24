@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { fillTemplate, proofCards, proofCopy } from "../../content/proof";
 /**
  * Parts of the "Our story" section on the home page:
- * - StorySlideshow: the team photos, with dots and a pause/play button.
+ * - StorySlideshow: the team photos, with dots to pick a photo.
  * - StoryPoints: the proof points with icons (price, Trustpilot, Uswitch).
  * - StoryBadges: the Uswitch, Trustpilot and BSI certification badges scrolling sideways.
  * Words: `story` in copy.js. Numbers and award names: src/content/proof.js.
@@ -16,30 +16,29 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const prefersReducedMotion = () => typeof window !== "undefined" && Boolean(window.matchMedia?.(REDUCED_MOTION).matches);
 
 /**
- * Moves on every 5 seconds. Hovering pauses it; keyboard focus inside it stops it (the button can restart it).
- * Never starts on its own when the visitor has asked for reduced motion.
+ * Moves on every 5 seconds. Hovering it or keyboard focus on a dot pauses it until the pointer or focus leaves.
+ * Never moves on its own when the visitor has asked for reduced motion.
  */
 export function StorySlideshow({ copy }) {
   const total = STORY_SLIDES.length;
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
+  const [reducedMotion, setReducedMotion] = useState(prefersReducedMotion);
   const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
 
   useEffect(() => {
     const query = window.matchMedia?.(REDUCED_MOTION);
     if (!query) return undefined;
-    const stopIfReduced = (event) => {
-      if (event.matches) setPlaying(false);
-    };
-    query.addEventListener("change", stopIfReduced);
-    return () => query.removeEventListener("change", stopIfReduced);
+    const update = (event) => setReducedMotion(event.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
   }, []);
 
   useEffect(() => {
-    if (!playing || hovered) return undefined;
+    if (reducedMotion || hovered || focused) return undefined;
     const timer = window.setInterval(() => setIndex((current) => (current + 1) % total), SLIDE_MS);
     return () => window.clearInterval(timer);
-  }, [playing, hovered, total]);
+  }, [reducedMotion, hovered, focused, total]);
 
   return (
     <div
@@ -50,7 +49,10 @@ export function StorySlideshow({ copy }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={(event) => {
-        if (event.target.matches(":focus-visible")) setPlaying(false);
+        if (event.target.matches(":focus-visible")) setFocused(true);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
     >
       {STORY_SLIDES.map((src, idx) => (
@@ -65,23 +67,6 @@ export function StorySlideshow({ copy }) {
         />
       ))}
       <div className="gx-slide-controls">
-        <button
-          type="button"
-          className="gx-slide-toggle"
-          aria-label={playing ? copy.pause : copy.play}
-          onClick={() => setPlaying((current) => !current)}
-        >
-          {playing ? (
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-              <rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor" />
-              <rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-              <path d="M4 2.5v11a.75.75 0 0 0 1.13.65l9.1-5.5a.75.75 0 0 0 0-1.3l-9.1-5.5A.75.75 0 0 0 4 2.5Z" fill="currentColor" />
-            </svg>
-          )}
-        </button>
         <div className="gx-slide-dots">
           {STORY_SLIDES.map((src, idx) => (
             <button

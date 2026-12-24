@@ -1017,42 +1017,25 @@
 .gx-slide-controls {
   position: absolute;
   left: 50%;
-  bottom: 14px;
+  bottom: 12px;
   transform: translateX(-50%);
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 8px 4px 4px;
+  padding: 0 4px;
   border-radius: 999px;
-  background: rgba(18, 12, 28, 0.58);
+  background: rgba(18, 12, 28, 0.5);
   backdrop-filter: blur(8px);
-}
-.gx-slide-toggle {
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-.gx-slide-toggle:hover {
-  background: rgba(255, 255, 255, 0.3);
 }
 .gx-slide-dots {
   display: flex;
   align-items: center;
 }
-/* Each dot is a 24px button (easy to hit); the visible dot is drawn inside it. */
+/* Each dot is a 20px button (easy to hit); the visible dot is drawn inside it. */
 .gx-slide-dot {
   position: relative;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -1065,21 +1048,20 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   transform: translate(-50%, -50%);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.6);
   transition: width 0.25s var(--gx-ease), background 0.25s ease;
 }
 .gx-slide-dot.active {
-  width: 32px;
+  width: 26px;
 }
 .gx-slide-dot.active::before {
-  width: 20px;
+  width: 16px;
   background: #ffffff;
 }
-.gx-slide-toggle:focus-visible,
 .gx-slide-dot:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 1px;

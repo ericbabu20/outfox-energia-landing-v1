@@ -538,14 +538,11 @@
   font: 500 12.5px/1 var(--f-body);
 }
 
-/* ---------- 4. Our Story: The UK Experience + Stats ---------- */
+/* ---------- 4. Our Story: The UK Experience ---------- */
 /* =========================================================
-   Section 4: Outfox Energía – winding road timeline (.ofx-tl)
+   Section 4: Outfox Energía – simple roadmap (.ofx-tl, .ofx-rm)
    ========================================================= */
 .ofx-tl {
-  --purple: #7100F1;
-  --blue: #3590F3;
-  --green: #1C7C54;
   --ink: #001E28;
   --ink-2: #4a5a60;
   --line: #e6e3ee;
@@ -553,10 +550,6 @@
   color: var(--ink);
   background: #ffffff;
   padding: clamp(64px, 7vw, 96px) clamp(20px, 4vw, 32px) clamp(56px, 6vw, 80px);
-  overflow: hidden;
-}
-.ofx-tl * {
-  box-sizing: border-box;
 }
 .ofx-tl__inner {
   max-width: 1240px;
@@ -570,7 +563,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--purple);
+  color: #7100F1;
   margin: 0 0 14px;
 }
 .ofx-tl__title {
@@ -589,342 +582,98 @@
   margin: 0;
 }
 
-/* Stage. Default (phones, or if the road can't be measured): a vertical road with cards
-   stacked beside it. JS adds .is-mapped at >=768px and positions each card beside its pin. */
-.ofx-tl__stage {
+/* Phones: the stops stack down a vertical line, the numbered marker on the left. */
+.ofx-rm {
+  --marker: 48px;
   position: relative;
-  margin-top: clamp(32px, 4vw, 56px);
-  padding: 8px 0 0 72px;
-}
-.ofx-tl__svg {
-  display: none;
-}
-.ofx-tl__vroad {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 64px;
-  height: 100%;
-}
-.ofx-tl__steps {
   list-style: none;
-  margin: 0;
+  margin: clamp(40px, 5vw, 64px) 0 0;
   padding: 0;
+  display: grid;
+  gap: 32px;
 }
-
-.ofx-tl__stage.is-mapped {
-  aspect-ratio: 3 / 2;
-  padding: 0;
-}
-.ofx-tl__stage.is-mapped .ofx-tl__svg {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.ofx-tl__stage.is-mapped .ofx-tl__vroad {
-  display: none;
-}
-
-/* Road reveal */
-.ofx-tl__reveal {
-  stroke-dasharray: var(--len);
-  stroke-dashoffset: var(--len);
-  transition: stroke-dashoffset 2.2s cubic-bezier(0.45, 0.05, 0.2, 1);
-}
-.ofx-tl.is-in .ofx-tl__reveal {
-  stroke-dashoffset: 0;
-}
-.ofx-tl__lane {
-  stroke-dasharray: 16 14;
-  animation: ofx-lane 2.4s linear infinite;
-}
-@keyframes ofx-lane {
-  to {
-    stroke-dashoffset: -30;
-  }
-}
-
-/* Connectors (in the SVG, under the pins) */
-.ofx-link {
-  opacity: 0;
-}
-.ofx-tl.is-in .ofx-link {
-  opacity: 0.75;
-  transition: opacity 0.5s ease var(--d);
-}
-
-/* 3D pins */
-.ofx-pin {
-  opacity: 0;
-}
-.ofx-pin__body {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-}
-.ofx-tl.is-in .ofx-pin {
-  opacity: 1;
-  transition: opacity 0.2s ease var(--d);
-}
-.ofx-tl.is-in .ofx-pin__body {
-  animation: ofx-drop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d) both;
-}
-.ofx-tl.is-in .ofx-pin__shadow {
-  animation: ofx-shadow 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d) both;
-}
-@keyframes ofx-drop {
-  0% {
-    transform: translateY(-70px) scale(0.9);
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes ofx-shadow {
-  0% {
-    transform: scale(0.3);
-    opacity: 0;
-  }
-  100% {
-    transform: none;
-    opacity: 1;
-  }
-}
-.ofx-pin__shadow {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-}
-.ofx-pin__pulse {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  opacity: 0;
-}
-.ofx-tl.is-in .ofx-pin__pulse {
-  animation: ofx-pulse 2.4s ease-out var(--d) infinite;
-}
-@keyframes ofx-pulse {
-  0% {
-    transform: scale(0.5);
-    opacity: 0.55;
-  }
-  100% {
-    transform: scale(1.8);
-    opacity: 0;
-  }
-}
-
-/* Milestone cards */
-.ofx-banner {
-  --c: var(--purple);
-  --c-ink: var(--c);
-  position: relative;
-  margin: 0 0 36px;
-  opacity: 0;
-  transform: translateX(16px);
-  transition: opacity 0.5s ease var(--d), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d);
-}
-.ofx-banner:last-child {
-  margin-bottom: 8px;
-}
-.ofx-tl.is-in .ofx-banner {
-  opacity: 1;
-  transform: none;
-}
-.ofx-tl__stage.is-mapped .ofx-banner {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: clamp(220px, 26%, 300px);
-  margin: 0;
-  perspective: 1000px;
-}
-.ofx-tl__stage.is-mapped .ofx-banner[data-side="right"] {
-  transform: translateX(24px);
-}
-.ofx-tl__stage.is-mapped .ofx-banner[data-side="left"] {
-  transform: translateX(-24px);
-}
-.ofx-tl.is-in .ofx-tl__stage.is-mapped .ofx-banner {
-  transform: none;
-}
-
-.ofx-banner__board {
-  position: relative;
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 0 28px 28px;
-  border: 1px solid var(--line);
-  box-shadow:
-    0 6px 0 -1px color-mix(in srgb, var(--c) 85%, #000),
-    0 30px 50px -20px rgba(0, 30, 40, 0.35),
-    0 10px 20px -12px rgba(0, 30, 40, 0.2);
-  transform-style: preserve-3d;
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.ofx-tl__stage.is-mapped .ofx-banner[data-side="right"] .ofx-banner__board {
-  transform: rotateY(-7deg);
-}
-.ofx-tl__stage.is-mapped .ofx-banner[data-side="left"] .ofx-banner__board {
-  transform: rotateY(7deg);
-}
-@media (hover: hover) {
-  .ofx-tl__stage.is-mapped .ofx-banner:hover .ofx-banner__board {
-    transform: none;
-  }
-}
-
-.ofx-banner__tag {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: -16px 0 16px -40px;
-  padding: 8px 34px 8px 40px;
-  background: var(--c);
-  color: #ffffff;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
-}
-.ofx-banner__tag-wrap {
-  position: relative;
-}
-.ofx-banner__tag-wrap::after {
+.ofx-rm::before {
   content: "";
   position: absolute;
-  left: -12px;
-  top: 100%;
-  width: 12px;
-  height: 10px;
-  margin-top: -16px;
-  background: color-mix(in srgb, var(--c) 55%, #000);
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  left: calc(var(--marker) / 2 - 1px);
+  top: calc(var(--marker) / 2);
+  bottom: calc(var(--marker) / 2);
+  width: 2px;
+  background: var(--line);
 }
-.ofx-banner__when {
+.ofx-rm__stop {
+  --c: #7100F1;
+  --c-ink: var(--c);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--marker) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  align-content: start;
+}
+/* The darker `ink` tone keeps the white number readable on every colour. */
+.ofx-rm__marker {
+  width: var(--marker);
+  height: var(--marker);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-ink);
+  color: #ffffff;
+  font: 700 1rem / 1 var(--f-display);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 6px #ffffff;
+}
+.ofx-rm__body {
+  padding-top: 10px;
+}
+.ofx-rm__when {
+  margin: 0 0 6px;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--c-ink);
-  margin: 0 0 8px;
   letter-spacing: 0.02em;
+  color: var(--c-ink);
 }
-.ofx-banner__title {
+.ofx-rm__title {
+  margin: 0 0 8px;
   font-family: var(--f-display);
-  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  margin: 0 0 10px;
   text-wrap: balance;
 }
-.ofx-banner__text {
+.ofx-rm__text {
+  margin: 0;
+  max-width: 36ch;
   font-size: 1rem;
   line-height: 1.6;
   color: var(--ink-2);
-  margin: 0;
 }
 
-.ofx-banner__mpin {
-  position: absolute;
-  left: -62px;
-  top: 6px;
-  width: 44px;
-  height: 58px;
-}
-.ofx-tl__stage.is-mapped .ofx-banner__mpin {
-  display: none;
-}
-
-/* 768–1023px: same map on a taller stage (the SVG crops its sides) */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .ofx-tl__stage.is-mapped {
-    aspect-ratio: 11 / 10;
+/* From 768px: the stops sit side by side on one horizontal line, markers on the line, text below. */
+@media (min-width: 768px) {
+  .ofx-rm {
+    --gap: clamp(24px, 4vw, 56px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
   }
-  .ofx-tl__stage.is-mapped .ofx-scn-minor {
-    display: none;
+  /* The line runs from the first marker to the last one (the last marker sits at the start of the third column). */
+  .ofx-rm::before {
+    left: calc(var(--marker) / 2);
+    right: calc((100% - 2 * var(--gap)) / 3 - var(--marker) / 2);
+    top: calc(var(--marker) / 2 - 1px);
+    bottom: auto;
+    width: auto;
+    height: 2px;
   }
-  .ofx-tl__stage.is-mapped .ofx-sun {
-    transform: translate(-85px, 10px);
+  .ofx-rm__stop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
-}
-/* Below 1200px the cards narrow towards 220px, so tighten their type to keep them off the road */
-@media (min-width: 768px) and (max-width: 1199px) {
-  .ofx-tl__stage.is-mapped .ofx-banner__board {
-    padding: 0 20px 20px;
-  }
-  .ofx-tl__stage.is-mapped .ofx-banner__tag {
-    font-size: 1.0625rem;
-    padding: 6px 28px 6px 32px;
-    margin: -16px 0 12px -32px;
-  }
-  .ofx-tl__stage.is-mapped .ofx-banner__tag-wrap::after {
-    left: -4px;
-  }
-  .ofx-tl__stage.is-mapped .ofx-banner__title {
-    font-size: 1.1875rem;
-    margin-bottom: 8px;
-  }
-  .ofx-tl__stage.is-mapped .ofx-banner__text {
-    font-size: 0.9375rem;
-    line-height: 1.5;
-  }
-}
-
-/* 768–899px: square stage and the smallest card type, so cards 02 and 03 both fit above pin 2 */
-@media (min-width: 768px) and (max-width: 899px) {
-  .ofx-tl__stage.is-mapped {
-    aspect-ratio: 1 / 1;
-  }
-  .ofx-tl__stage.is-mapped .ofx-banner__when {
-    font-size: 0.8125rem;
-    margin-bottom: 6px;
-  }
-  .ofx-tl__stage.is-mapped .ofx-banner__title {
-    font-size: 1.125rem;
-  }
-  .ofx-tl__stage.is-mapped .ofx-banner__text {
-    font-size: 0.875rem;
-    line-height: 1.45;
-  }
-}
-
-@media (max-width: 767px) {
-  .ofx-tl {
-    padding: 64px 18px 48px;
-  }
-  .ofx-banner__board {
-    padding: 0 20px 22px;
-  }
-  .ofx-banner__tag {
-    margin-left: -20px;
-    padding-left: 20px;
-  }
-  .ofx-banner__tag-wrap::after {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ofx-tl * {
-    animation: none !important;
-    transition: none !important;
-  }
-  .ofx-tl .ofx-pin {
-    opacity: 1;
-  }
-  .ofx-tl .ofx-banner {
-    opacity: 1;
-    transform: none;
-  }
-  .ofx-tl .ofx-link {
-    opacity: 0.75;
-  }
-  .ofx-tl .ofx-tl__reveal {
-    stroke-dashoffset: 0;
+  .ofx-rm__body {
+    padding-top: 0;
   }
 }
 .ab-stats {

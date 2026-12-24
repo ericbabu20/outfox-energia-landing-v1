@@ -396,7 +396,7 @@ export function GlowHome({ locale }) {
   const [heroAlign, setHeroAlign] = useState("center");
   // Prototype switch: "form" shows the email form in the hero and the band at the bottom, "button" a single
   // Get updates button in both places that opens the pop-up.
-  const [heroCta, setHeroCta] = useState("form");
+  const [heroCta, setHeroCta] = useState("button");
   const [menuOpen, setMenuOpen] = useState(false);
   const [updatesOpen, setUpdatesOpen] = useState(false);
   // The header buttons still link to #novedades, so they work even before the page's scripts have loaded.
