@@ -10,13 +10,13 @@ import { fillTemplate, proofCards, proofCopy } from "../../content/proof";
  */
 
 const STORY_SLIDES = ["/media/about/team-1.jpg", "/media/about/team-2.jpg", "/media/about/team-3.jpg", "/media/about/team-4.jpg"];
-const SLIDE_MS = 5000;
+const SLIDE_MS = 3000;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 const prefersReducedMotion = () => typeof window !== "undefined" && Boolean(window.matchMedia?.(REDUCED_MOTION).matches);
 
 /**
- * Moves on every 5 seconds. Hovering it or keyboard focus on a dot pauses it until the pointer or focus leaves.
+ * Moves on every 3 seconds. Hovering it or keyboard focus on a dot pauses it until the pointer or focus leaves.
  * Never moves on its own when the visitor has asked for reduced motion.
  */
 export function StorySlideshow({ copy }) {
