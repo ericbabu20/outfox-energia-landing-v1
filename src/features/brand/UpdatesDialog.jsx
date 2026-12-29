@@ -1,15 +1,31 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { updatesCopy } from "../../lib/i18n/updates";
 import { UpdatesSignupCard } from "./BrandHome";
 
 /**
- * The "Get updates" form in a pop-up, opened from the header button.
- * A native <dialog>: keyboard focus stays inside while open and goes back to the button after.
+ * Opens and closes the pop-up. `openFrom(element)` remembers the button that opened it,
+ * so the keyboard focus goes back there afterwards.
+ */
+export function useUpdatesDialog() {
+  const [open, setOpen] = useState(false);
+  const openerRef = useRef(null);
+  const openFrom = (element) => {
+    openerRef.current = element;
+    setOpen(true);
+  };
+  return { openFrom, dialogProps: { open, openerRef, onClose: () => setOpen(false) } };
+}
+
+/**
+ * The "Get updates" form in a pop-up, opened from the "Get updates" buttons.
+ * A native <dialog>: keyboard focus stays inside while open.
  * Esc, the close button and a click on the dimmed backdrop all close it.
  * The inner .vx-root is what gives the card the same look as the band at the bottom of the page (light.css).
  */
-export function UpdatesDialog({ open, onClose, copy, locale }) {
+export function UpdatesDialog({ open, openerRef, onClose, locale }) {
   const ref = useRef(null);
   const en = locale === "en";
+  const copy = updatesCopy(locale);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -28,7 +44,10 @@ export function UpdatesDialog({ open, onClose, copy, locale }) {
       ref={ref}
       className="gx-updates-dialog"
       aria-labelledby="gx-updates-dialog-title"
-      onClose={onClose}
+      onClose={() => {
+        onClose();
+        openerRef.current?.focus({ preventScroll: true });
+      }}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           event.preventDefault();
@@ -48,10 +67,10 @@ export function UpdatesDialog({ open, onClose, copy, locale }) {
         </button>
         {open ? (
           <UpdatesSignupCard
-            copy={copy}
+            title={copy.popupTitle}
+            text={copy.popupText}
             locale={locale}
-            idPrefix="popup-updates"
-            source="updates-popup"
+            formLocation="popup"
             headingId="gx-updates-dialog-title"
           />
         ) : null}

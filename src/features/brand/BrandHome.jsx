@@ -2,13 +2,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { legal } from "../../config/legal";
 import { CONTACT_EMAIL } from "../../content/contact";
-import { consentCopy, saveUpdatesSignup, updatesSignupError, updatesSignupRecord } from "../../content/updatesConsent";
 import { ph } from "../../lib/dev";
+import { updatesCopy } from "../../lib/i18n/updates";
 import { legalNoticeHref, privacyHref, signupPreviewHref } from "../../lib/routes";
 import { brandCopy, hourlyPrices } from "./copy";
 import { BrandChat } from "./BrandChat";
 import { HowItWorksSection } from "./HowItWorksSection";
-import { UpdatesConsent } from "./UpdatesConsent";
+import { UpdatesForm } from "./UpdatesForm";
 import { useBrandPage, useCycle, useReveal } from "./hooks";
 
 /**
@@ -631,111 +631,41 @@ export function LowerSections({ copy, locale, includeTariffs = true, includeFeat
  * open the pop-up); without it, the email form itself.
  */
 export function EmailUpdatesBand({ copy, locale, className = "", onGetUpdates }) {
-  const en = locale === "en";
+  const updates = updatesCopy(locale);
   return (
     <section className="sec tight" id="novedades">
       <div className="wrap">
         {onGetUpdates ? (
           <div className={`ctaband ctaband-updates${className ? ` ${className}` : ""}`}>
             <h2>{copy.cta.title}</h2>
-            <p className="ctaband-sub">
-              {en
-                ? "Leave your email and we’ll tell you as soon as we open in Spain."
-                : "Déjanos tu email y te avisaremos en cuanto abramos en España."}
-            </p>
+            <p className="ctaband-sub">{updates.closingText}</p>
             <div className="ctaband-cta">
               <button type="button" className="gx-story-btn" onClick={onGetUpdates}>
-                {en ? "Get updates" : "Avísame"}
+                {updates.button}
               </button>
             </div>
           </div>
         ) : (
-          <UpdatesSignupCard copy={copy} locale={locale} className={className} idPrefix="home-updates" source="updates-band" />
+          <UpdatesSignupCard
+            title={copy.cta.title}
+            text={updates.closingText}
+            locale={locale}
+            formLocation="closing"
+            className={className}
+          />
         )}
       </div>
     </section>
   );
 }
 
-/** The "Get updates" card: heading, email field, consent tickbox and messages. Used in the band and in the header pop-up. */
-export function UpdatesSignupCard({ copy, locale, className = "", idPrefix, source, headingId }) {
-  const en = locale === "en";
-  const [email, setEmail] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [status, setStatus] = useState("idle");
-  const consentText = consentCopy(locale);
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const problem = updatesSignupError(email, consent);
-    if (problem) {
-      setStatus(problem);
-      return;
-    }
-    saveUpdatesSignup(updatesSignupRecord({ email, locale, source }));
-    setStatus("sent");
-    setEmail("");
-    setConsent(false);
-  };
-
-  const errorId = `${idPrefix}-error`;
+/** A heading and a line of text above the email form. Used in the closing band and in the pop-up. */
+export function UpdatesSignupCard({ title, text, locale, formLocation, className = "", headingId }) {
   return (
     <div className={`ctaband ctaband-updates${className ? ` ${className}` : ""}`}>
-      <h2 id={headingId}>{copy.cta.title}</h2>
-      <p className="ctaband-sub">
-        {en
-          ? "Leave your email and we’ll tell you as soon as we open in Spain."
-          : "Déjanos tu email y te avisaremos en cuanto abramos en España."}
-      </p>
-
-      <form className="ctaband-form" onSubmit={handleSubmit} noValidate>
-        <label className="sr-only" htmlFor={`${idPrefix}-email`}>
-          {en ? "Email address" : "Correo electrónico"}
-        </label>
-        <input
-          id={`${idPrefix}-email`}
-          type="email"
-          autoComplete="email"
-          placeholder={en ? "name@email.com" : "nombre@email.com"}
-          value={email}
-          aria-invalid={status === "email"}
-          aria-describedby={status === "email" ? errorId : undefined}
-          onChange={(event) => {
-            setEmail(event.target.value);
-            if (status !== "idle") setStatus("idle");
-          }}
-        />
-        <button type="submit" className="ctaband-submit">
-          <span>{en ? "Get updates" : "Avísame"}</span>
-          <span className="ctaband-arrow" aria-hidden="true">
-            →
-          </span>
-        </button>
-        <UpdatesConsent
-          id={`${idPrefix}-consent`}
-          className="ctaband-consent"
-          locale={locale}
-          checked={consent}
-          invalid={status === "consent"}
-          errorId={errorId}
-          onChange={(checked) => {
-            setConsent(checked);
-            if (status !== "idle") setStatus("idle");
-          }}
-        />
-      </form>
-
-      {status === "email" || status === "consent" ? (
-        <p id={errorId} className="ctaband-note ctaband-err" role="alert">
-          {status === "email" ? consentText.invalidEmail : consentText.required}
-        </p>
-      ) : status === "sent" ? (
-        <p className="ctaband-note ctaband-ok" role="status">
-          {en
-            ? "Thanks! We’ll let you know as soon as we open in Spain."
-            : "¡Gracias! Te avisaremos en cuanto abramos en España."}
-        </p>
-      ) : null}
+      <h2 id={headingId}>{title}</h2>
+      <p className="ctaband-sub">{text}</p>
+      <UpdatesForm locale={locale} formLocation={formLocation} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 export const legal = {
-  companyName: "Outfox Energia, S.L.",
+  companyName: "EV-Parking S.L.",
+  // TODO OFXS-15: Legal to confirm that the NIF, address, registry and sole director below are those of EV-Parking S.L.
   nif: "B44959922",
   address: "Avda. Alberto Alcocer 8, 2º A, 28036 Madrid",
   // Fits "Registro Mercantil de …" and "Mercantile Registry of …".

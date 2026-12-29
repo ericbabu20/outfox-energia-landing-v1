@@ -1413,48 +1413,6 @@
   background: var(--ab-purple);
   transform: translateY(-1px);
 }
-.ab-capture-form {
-  margin-top: 8px;
-  display: grid;
-  gap: 12px;
-}
-.ab-capture-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.ab-capture-input {
-  flex: 1 1 240px;
-  height: 52px;
-  padding: 0 18px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(0, 30, 40, 0.22);
-  background: var(--ab-white);
-  color: var(--ab-teal);
-  font: 400 15px/1 var(--f-body);
-}
-.ab-capture-consent {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: var(--ab-muted);
-  cursor: pointer;
-}
-.ab-capture-consent input {
-  margin-top: 3px;
-  accent-color: var(--ab-purple);
-}
-.ab-capture-consent a {
-  color: var(--ab-purple);
-  font-weight: 600;
-}
-.ab-capture-ok {
-  margin-top: 6px;
-  font-weight: 600;
-  color: var(--ab-teal);
-}
 
 /* ---------- Dev/Staging V1 | V2 floating toggle ---------- */
 .ab-version-toggle {
@@ -1539,12 +1497,6 @@
     grid-template-columns: 1fr;
     text-align: center;
     justify-items: center;
-  }
-  .ab-capture-row {
-    justify-content: center;
-  }
-  .ab-capture-consent {
-    text-align: left;
   }
 }
 

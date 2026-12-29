@@ -273,17 +273,23 @@ a {
   width: 18px;
   height: 18px;
   margin: 1px 0 0;
+  /* always a white box: the dark version of an empty box looks as if it were already ticked */
+  color-scheme: light;
   accent-color: #7100f1;
   cursor: pointer;
-}
-:is(.vx-root, .ab-root) .ctaband-consent input[aria-invalid="true"] {
-  outline: 2px solid #b42318;
-  outline-offset: 2px;
 }
 :is(.vx-root, .ab-root) .ctaband-consent label {
   cursor: pointer;
 }
-:is(.vx-root, .ab-root) .ctaband-consent a {
+:is(.vx-root, .ab-root) .ctaband-notice {
+  flex: 1 1 100%;
+  margin: 0;
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #5f666d;
+}
+:is(.vx-root, .ab-root) .ctaband-notice a {
   color: #001e28;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -383,10 +389,12 @@ a {
   }
   :is(.vx-root, .ab-root) .ctaband-form input[type="email"],
   :is(.vx-root, .ab-root) .ctaband-submit {
+    flex: none;
     width: 100%;
     justify-content: space-between;
   }
-  :is(.vx-root, .ab-root) .ctaband-consent {
+  :is(.vx-root, .ab-root) .ctaband-consent,
+  :is(.vx-root, .ab-root) .ctaband-notice {
     flex: none;
     width: 100%;
   }
@@ -1175,6 +1183,12 @@ html.gx-dialog-open {
   border-radius: 28px;
   background: #ffffff;
   box-shadow: 0 30px 80px rgba(20, 14, 38, 0.3);
+}
+/* Phones: keep the heading clear of the close button. */
+@media (max-width: 540px) {
+  .gx-updates-dialog-body {
+    padding-top: 60px;
+  }
 }
 :is(.gx-root, .ab-root) .gx-updates-dialog .ctaband.ctaband-updates {
   padding: 0;

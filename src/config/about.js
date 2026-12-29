@@ -13,7 +13,7 @@ export const ABOUT_PAGE_VERSION = "v1";
 /**
  * Controls the closing CTA block on /sobre-nosotros:
  * - false (default): shows a single primary CTA button linking to "Get your price".
- * - true: shows an email capture field + "Avísame / Notify me" button + privacy consent checkbox.
+ * - true: shows the shared email sign-up form (src/features/brand/UpdatesForm.jsx).
  */
 export const ABOUT_EMAIL_CAPTURE = false;
 

@@ -171,14 +171,6 @@ export const aboutCopy = {
       text: "Muy pronto podrás cambiarte a Outfox Energía en unos minutos.",
       ctaLabel: "Calcula tu precio",
       foxAlt: "Mascota de Outfox Energía",
-      // TODO: needs approval — email capture has no backend yet (controlled by ABOUT_EMAIL_CAPTURE)
-      emailLabel: "Correo electrónico",
-      emailPlaceholder: "tu@correo.es",
-      notifyButton: "Avísame",
-      consentPrefix: "Acepto la ",
-      consentLink: "política de privacidad",
-      consentSuffix: " para recibir el aviso de lanzamiento.",
-      submittedMessage: "¡Gracias! Te avisaremos en cuanto abramos. (Prototipo: no se envía ningún dato todavía.)",
     },
     versionToggle: {
       ariaLabel: "Selector de versión de vista previa",
@@ -355,14 +347,6 @@ export const aboutCopy = {
       text: "Soon you'll be able to switch to Outfox Energía in minutes.",
       ctaLabel: "Get your price",
       foxAlt: "Outfox Energía mascot",
-      // TODO: needs approval — email capture has no backend yet (controlled by ABOUT_EMAIL_CAPTURE)
-      emailLabel: "Email address",
-      emailPlaceholder: "you@example.com",
-      notifyButton: "Notify me",
-      consentPrefix: "I accept the ",
-      consentLink: "privacy policy",
-      consentSuffix: " to receive a launch notification.",
-      submittedMessage: "Thanks! We'll let you know as soon as we launch. (Prototype: no data is sent yet.)",
     },
     versionToggle: {
       ariaLabel: "Preview version toggle",

@@ -3,11 +3,10 @@ import { Link } from "react-router";
 import { A, contact, LowerSections, SiteFooter } from "./BrandHome";
 import { BrandChat } from "./BrandChat";
 import { proofCopy } from "../../content/proof";
-import { consentCopy, saveUpdatesSignup, updatesSignupError, updatesSignupRecord } from "../../content/updatesConsent";
-import { UpdatesConsent } from "./UpdatesConsent";
 import { StoryBadges, StoryPoints, StorySlideshow } from "./StoryProof";
 import { UkReviewsSection } from "./UkReviewsSection";
-import { UpdatesDialog } from "./UpdatesDialog";
+import { UpdatesDialog, useUpdatesDialog } from "./UpdatesDialog";
+import { UpdatesForm } from "./UpdatesForm";
 import { brandCopy } from "./copy";
 import { useBrandPage, useReveal } from "./hooks";
 import glowCss from "./glow.css?inline";
@@ -394,30 +393,16 @@ export function GlowHome({ locale }) {
   const storyProof = proofCopy(locale);
 
   const [heroAlign, setHeroAlign] = useState("center");
-  // Prototype switch: "form" shows the email form in the hero and the band at the bottom, "button" a single
-  // Get updates button in both places that opens the pop-up.
+  // Prototype switch: "form" shows the email form in the hero, "button" a Get updates button that opens the pop-up.
+  // The band at the bottom always has the button.
   const [heroCta, setHeroCta] = useState("button");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [updatesOpen, setUpdatesOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+  const { openFrom, dialogProps } = useUpdatesDialog();
   // The header buttons still link to #novedades, so they work even before the page's scripts have loaded.
   const openUpdates = (event) => {
     event.preventDefault();
-    setUpdatesOpen(true);
-  };
-  const [heroEmail, setHeroEmail] = useState("");
-  const [heroConsent, setHeroConsent] = useState(false);
-  const [heroEmailStatus, setHeroEmailStatus] = useState("idle");
-  const handleHeroEmailSubmit = (event) => {
-    event.preventDefault();
-    const problem = updatesSignupError(heroEmail, heroConsent);
-    if (problem) {
-      setHeroEmailStatus(problem);
-      return;
-    }
-    saveUpdatesSignup(updatesSignupRecord({ email: heroEmail, locale, source: "home-hero" }));
-    setHeroEmailStatus("sent");
-    setHeroEmail("");
-    setHeroConsent(false);
+    openFrom(event.currentTarget);
   };
   const base = en ? "/en/glow" : "/glow";
 
@@ -457,6 +442,7 @@ export function GlowHome({ locale }) {
             </GlowButton>
           </div>
           <button
+            ref={menuButtonRef}
             type="button"
             className="gx-menubtn"
             aria-expanded={menuOpen}
@@ -488,8 +474,10 @@ export function GlowHome({ locale }) {
           to="updates-here"
           locale={locale}
           onClick={(event) => {
+            event.preventDefault();
             setMenuOpen(false);
-            openUpdates(event);
+            // This link disappears with the menu, so the focus goes back to the menu button.
+            openFrom(menuButtonRef.current);
           }}
         >
           {nav.updates}
@@ -539,65 +527,7 @@ export function GlowHome({ locale }) {
                         </A>
                       </div>
                     ) : (
-                      <>
-                        <form
-                          className="gx-hero-form gx-fade"
-                          style={{ "--d": "0.75s" }}
-                          onSubmit={handleHeroEmailSubmit}
-                          noValidate
-                        >
-                          <div className="gx-hero-email">
-                            <span className="gx-hero-email-icon" aria-hidden="true">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                <rect x="2" y="4" width="20" height="16" rx="3" vectorEffect="non-scaling-stroke" />
-                                <path d="m3 7 9 6 9-6" vectorEffect="non-scaling-stroke" />
-                              </svg>
-                            </span>
-                            <label className="gx-sr" htmlFor="hero-updates-email">
-                              {en ? "Email address" : "Correo electrónico"}
-                            </label>
-                            <input
-                              id="hero-updates-email"
-                              type="email"
-                              autoComplete="email"
-                              placeholder={en ? "Enter your email" : "Introduce tu email"}
-                              value={heroEmail}
-                              aria-invalid={heroEmailStatus === "email"}
-                              aria-describedby={heroEmailStatus === "email" ? "hero-updates-error" : undefined}
-                              onChange={(event) => {
-                                setHeroEmail(event.target.value);
-                                if (heroEmailStatus !== "idle") setHeroEmailStatus("idle");
-                              }}
-                            />
-                            <button type="submit" className="gx-hero-email-btn">
-                              {en ? "Get updates" : "Avísame"}
-                            </button>
-                          </div>
-                          <UpdatesConsent
-                            id="hero-updates-consent"
-                            className="gx-hero-consent"
-                            locale={locale}
-                            checked={heroConsent}
-                            invalid={heroEmailStatus === "consent"}
-                            errorId="hero-updates-error"
-                            onChange={(checked) => {
-                              setHeroConsent(checked);
-                              if (heroEmailStatus !== "idle") setHeroEmailStatus("idle");
-                            }}
-                          />
-                        </form>
-                        {heroEmailStatus === "email" || heroEmailStatus === "consent" ? (
-                          <p id="hero-updates-error" className="gx-hero-email-msg gx-hero-email-err" role="alert">
-                            {consentCopy(locale)[heroEmailStatus === "email" ? "invalidEmail" : "required"]}
-                          </p>
-                        ) : heroEmailStatus === "sent" ? (
-                          <p className="gx-hero-email-msg gx-hero-email-ok" role="status">
-                            {en
-                              ? "Thanks! We’ll let you know as soon as we open in Spain."
-                              : "¡Gracias! Te avisaremos en cuanto abramos en España."}
-                          </p>
-                        ) : null}
-                      </>
+                      <UpdatesForm locale={locale} formLocation="header" look="hero" style={{ "--d": "0.75s" }} />
                     )}
                     <ul className="gx-hero-ticks gx-fade" style={{ "--d": "0.95s" }}>
                       {hero.trust.map((item) => (
@@ -715,13 +645,13 @@ export function GlowHome({ locale }) {
           locale={locale}
           includeTariffs={false}
           includeFeature={false}
-          onGetUpdates={() => setUpdatesOpen(true)}
+          onGetUpdates={openUpdates}
         />
         <SiteFooter copy={copy} locale={locale} logoSrc="/assets/logo-wordmark.png" />
         <BrandChat copy={copy} contact={contact} contactHref="#contacto" />
       </div>
 
-      <UpdatesDialog open={updatesOpen} onClose={() => setUpdatesOpen(false)} copy={copy} locale={locale} />
+      <UpdatesDialog {...dialogProps} locale={locale} />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { aboutCopy } from "../../lib/i18n/about";
 import { A, contact, EmailUpdatesBand, SiteFooter } from "./BrandHome";
 import { BrandChat } from "./BrandChat";
 import { brandCopy } from "./copy";
-import { UpdatesDialog } from "./UpdatesDialog";
+import { UpdatesDialog, useUpdatesDialog } from "./UpdatesDialog";
 import { useBrandPage } from "./hooks";
 import { AboutHero } from "./about/AboutHero";
 import { AboutLaunchVideo } from "./about/AboutLaunchVideo";
@@ -32,11 +32,12 @@ export function AboutPage() {
   const copy = brandCopy[locale];
   const ab = aboutCopy[locale];
   const [menuOpen, setMenuOpen] = useState(false);
-  const [updatesOpen, setUpdatesOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+  const { openFrom, dialogProps } = useUpdatesDialog();
   const rootRef = useRef(null);
   const openUpdates = (event) => {
     event.preventDefault();
-    setUpdatesOpen(true);
+    openFrom(event.currentTarget);
   };
 
   const pageMeta = {
@@ -161,6 +162,7 @@ export function AboutPage() {
               {copy.nav.updates}
             </A>
             <button
+              ref={menuButtonRef}
               type="button"
               className="ab-menubtn"
               aria-expanded={menuOpen}
@@ -181,8 +183,10 @@ export function AboutPage() {
             to="updates-here"
             locale={locale}
             onClick={(event) => {
+              event.preventDefault();
               setMenuOpen(false);
-              openUpdates(event);
+              // This link disappears with the menu, so the focus goes back to the menu button.
+              openFrom(menuButtonRef.current);
             }}
           >
             {copy.nav.updates}
@@ -209,10 +213,10 @@ export function AboutPage() {
         <AboutPartnerships partnerships={ab.partnerships} locale={locale} />
 
         {/* 8. Closing CTA */}
-        <EmailUpdatesBand copy={copy} locale={locale} className="ab-fade" onGetUpdates={() => setUpdatesOpen(true)} />
+        <EmailUpdatesBand copy={copy} locale={locale} className="ab-fade" onGetUpdates={openUpdates} />
       </main>
 
-      <UpdatesDialog open={updatesOpen} onClose={() => setUpdatesOpen(false)} copy={copy} locale={locale} />
+      <UpdatesDialog {...dialogProps} locale={locale} />
 
       {isAboutPreviewEnv ? (
         <div
