@@ -158,9 +158,11 @@ export const brandCopy = {
     footer: {
       soon: "Próximamente",
       soonShort: "pronto",
+      follow: "Síguenos",
+      contact: "Contacto",
       columns: [
         {
-          title: "Outfox",
+          title: "Empresa",
           links: [
             { text: "Sobre nosotros", href: "about" },
           ],
@@ -169,7 +171,7 @@ export const brandCopy = {
           title: "Legal",
           links: [
             { text: "Aviso legal", href: "notice" },
-            { text: "Privacidad", href: "privacy" },
+            { text: "Política de privacidad", href: "privacy" },
           ],
         },
       ],
@@ -340,9 +342,11 @@ export const brandCopy = {
     footer: {
       soon: "Coming soon",
       soonShort: "soon",
+      follow: "Follow us",
+      contact: "Contact us",
       columns: [
         {
-          title: "Outfox",
+          title: "Company",
           links: [
             { text: "About us", href: "about" },
           ],
@@ -351,7 +355,7 @@ export const brandCopy = {
           title: "Legal",
           links: [
             { text: "Legal notice", href: "notice" },
-            { text: "Privacy", href: "privacy" },
+            { text: "Privacy policy", href: "privacy" },
           ],
         },
       ],

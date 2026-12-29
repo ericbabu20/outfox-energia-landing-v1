@@ -9,6 +9,7 @@ export function PartnershipsSharedValues({ shared }) {
           <div className="pt-shared-head ab-fade">
             <h2 id="partnerships-shared-title">{shared.heading}</h2>
             <span className="pt-shared-rule" aria-hidden="true" />
+            {shared.intro ? <p className="pt-shared-intro">{shared.intro}</p> : null}
           </div>
 
           <ol className="pt-shared-list">

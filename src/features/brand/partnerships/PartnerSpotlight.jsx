@@ -4,13 +4,21 @@
  * Odd-indexed partners mirror (copy left, photo right) on desktop; mobile always stacks photo first.
  */
 import { useEffect, useState } from "react";
+import { PartnerGallery } from "./PartnerGallery";
 
 const SLIDE_MS = 1800;
 
+/** On wide screens the photo is cropped to portrait; `objectPosition` says which part must stay in view. */
+const focusOn = (photo) => (photo.objectPosition ? { "--pt-focus": photo.objectPosition } : undefined);
+
+/** Changes photo by itself until the visitor picks one with the dots. Hovering or focusing it pauses it. */
 function ClubSlideshow({ slides, locale, title }) {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [picked, setPicked] = useState(false);
   const count = slides.length;
+  const paused = hovered || focused || picked;
 
   useEffect(() => {
     if (paused || count < 2) return undefined;
@@ -20,30 +28,42 @@ function ClubSlideshow({ slides, locale, title }) {
   }, [paused, count]);
 
   return (
-    <div className="pt-slides" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <div
+      className="pt-slides"
+      onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+    >
       {slides.map((slide, i) => (
         <img
           key={slide.src}
           className={`pt-slide${i === active ? " is-active" : ""}`}
           src={slide.src}
           alt={slide.alt[locale]}
+          aria-hidden={i !== active || undefined}
+          style={focusOn(slide)}
           width="800"
           height="1000"
           loading={i === 0 ? "eager" : "lazy"}
           decoding="async"
         />
       ))}
-      <div className="pt-slide-dots" role="tablist" aria-label={title}>
+      <div className="pt-slide-dots" role="group" aria-label={title}>
         {slides.map((slide, i) => (
           <button
             key={slide.src}
             type="button"
-            role="tab"
-            aria-selected={i === active}
+            aria-current={i === active || undefined}
             aria-label={`${i + 1} / ${count}`}
             className={`pt-slide-dot${i === active ? " is-active" : ""}`}
-            onClick={() => setActive(i)}
-          />
+            onClick={() => {
+              setActive(i);
+              setPicked(true);
+            }}
+          >
+            <span />
+          </button>
         ))}
       </div>
     </div>
@@ -54,8 +74,8 @@ export function PartnerSpotlight({ partner, locale, mirrored = false }) {
   const en = locale === "en";
   const sport = partner.sport[locale];
   const facts = partner.facts[locale];
-  const aboutHeading = partner.aboutHeading[locale];
-  const about = partner.about[locale];
+  const whyHeading = partner.whyHeading[locale];
+  const why = partner.why[locale];
   const quote = partner.quote;
   const featureImg = partner.images.feature;
   const crestImg = partner.images.crest;
@@ -75,7 +95,7 @@ export function PartnerSpotlight({ partner, locale, mirrored = false }) {
           <div className="pt-club-media ab-fade">
             {featureImg.src && featureImg.slides?.length ? (
               <ClubSlideshow
-                slides={[{ src: featureImg.src, alt: featureImg.alt }, ...featureImg.slides]}
+                slides={[featureImg, ...featureImg.slides]}
                 locale={locale}
                 title={`${partner.name} – ${en ? "photos" : "fotos"}`}
               />
@@ -83,6 +103,7 @@ export function PartnerSpotlight({ partner, locale, mirrored = false }) {
               <img
                 src={featureImg.src}
                 alt={featureImg.alt[locale]}
+                style={focusOn(featureImg)}
                 width="800"
                 height="600"
                 loading="lazy"
@@ -120,8 +141,10 @@ export function PartnerSpotlight({ partner, locale, mirrored = false }) {
             </ul>
 
             <div className="pt-club-about">
-              <h3>{aboutHeading}</h3>
-              <p>{about}</p>
+              <h3>{whyHeading}</h3>
+              {why.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
 
             {quote ? (
@@ -135,6 +158,10 @@ export function PartnerSpotlight({ partner, locale, mirrored = false }) {
           </div>
         </div>
       </div>
+
+      {partner.images.gallery?.length ? (
+        <PartnerGallery photos={partner.images.gallery} name={partner.name} locale={locale} />
+      ) : null}
     </section>
   );
 }

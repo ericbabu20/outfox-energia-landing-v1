@@ -14,6 +14,13 @@ html {
   }
 }
 
+.pt-root main :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+.pt-root main :is(p, li) {
+  text-wrap: pretty;
+}
+
 /* Offset anchor jumps below the sticky frosted header */
 .pt-partner-sec {
   scroll-margin-top: 96px;
@@ -47,7 +54,7 @@ html {
 .pt-hero h1 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(38px, 5vw, 60px);
   line-height: 1.04;
   letter-spacing: -0.035em;
@@ -148,7 +155,8 @@ html {
   position: relative;
   aspect-ratio: 4 / 5;
   border-radius: 24px;
-  overflow: hidden;
+  /* "clip", not "hidden": a hidden box can still be scrolled by focusing a dot, which shifts the photo. */
+  overflow: clip;
   background: #f4f4f7;
   box-shadow: 0 24px 48px -30px rgba(18, 12, 28, 0.32);
 }
@@ -156,7 +164,7 @@ html {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: var(--pt-focus, center 30%);
   display: block;
   outline: 1px solid oklch(0 0 0 / 0.1);
   outline-offset: -1px;
@@ -183,33 +191,48 @@ html {
   transform: translateX(-50%);
   z-index: 2;
   display: flex;
-  gap: 7px;
-  padding: 6px 10px;
+  align-items: center;
+  height: 28px;
+  padding: 0 4px;
   border-radius: 999px;
-  background: rgba(18, 12, 28, 0.42);
+  background: rgba(18, 12, 28, 0.55);
   backdrop-filter: blur(8px);
 }
 .pt-slide-dot {
-  width: 8px;
-  height: 8px;
+  width: 32px;
+  height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.5);
+  background: none;
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  transition: width 0.25s cubic-bezier(0.22, 0.7, 0.2, 1), background 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
 }
-.pt-slide-dot.is-active {
+.pt-slide-dot span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  transition: width 0.25s cubic-bezier(0.22, 0.7, 0.2, 1), background 0.25s ease, transform 0.1s ease-out;
+}
+.pt-slide-dot.is-active span {
   width: 22px;
   background: #ffffff;
 }
-.pt-slide-dot:focus-visible {
+.pt-slide-dot:active span {
+  transform: scale(0.8);
+}
+.ab-root .pt-slide-dot:focus-visible {
+  outline: none;
+}
+.pt-slide-dot:focus-visible span {
   outline: 2px solid #ffffff;
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
   .pt-club-media .pt-slide,
-  .pt-slide-dot {
+  .pt-slide-dot span {
     transition: none;
   }
 }
@@ -305,6 +328,9 @@ html {
   font: 400 15.5px / 1.7 var(--f-body);
   color: #4a4a52;
 }
+.pt-club-about p + p {
+  margin-top: 12px;
+}
 .pt-club-quote {
   margin: 30px 0 0;
 }
@@ -332,8 +358,172 @@ html {
   .pt-club-media {
     aspect-ratio: 4 / 3;
   }
+  /* The wider crop has room for both logos, so it goes back to the middle. */
+  .pt-club-media img {
+    object-position: center 30%;
+  }
   .pt-club-copy {
     max-width: none;
+  }
+}
+
+/* ---------- Partner photo row (PartnerGallery.jsx): glides sideways; swipe on phones and with reduced motion ---------- */
+.pt-gallery {
+  --pt-gallery-gap: 16px;
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.pt-gallery-view {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 20px;
+  scrollbar-width: none;
+}
+.pt-gallery-view::-webkit-scrollbar {
+  display: none;
+}
+.pt-gallery-view:focus-visible {
+  outline: 2px solid #7100f1;
+  outline-offset: 4px;
+}
+.pt-gallery-view.is-moving {
+  overflow: hidden;
+}
+.pt-gallery-track {
+  display: flex;
+  width: max-content;
+}
+.is-moving .pt-gallery-track {
+  animation: pt-gallery-glide 48s linear infinite;
+}
+@media (hover: hover) {
+  .is-moving:hover .pt-gallery-track {
+    animation-play-state: paused;
+  }
+}
+.pt-gallery-set {
+  margin: 0;
+  padding: 0 20px;
+  list-style: none;
+  display: flex;
+  gap: var(--pt-gallery-gap);
+}
+/* Each set ends with one gap, so half the track is exactly one set and the loop has no jump. */
+.is-moving .pt-gallery-set {
+  padding: 0 var(--pt-gallery-gap) 0 0;
+}
+.pt-gallery-set li {
+  flex: 0 0 auto;
+  width: clamp(220px, 22vw, 320px);
+  aspect-ratio: 1;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f4f4f7;
+  scroll-snap-align: start;
+}
+.pt-gallery-set img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@keyframes pt-gallery-glide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.pt-gallery-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.pt-gallery-controls button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e7e5ee;
+  color: #071d26;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, transform 0.1s ease-out;
+}
+@media (hover: hover) {
+  .pt-gallery-controls button:hover {
+    background: #d9d5e5;
+  }
+}
+.pt-gallery-controls button:active {
+  transform: scale(0.94);
+}
+.pt-gallery-controls button:focus-visible {
+  outline: 2px solid #7100f1;
+  outline-offset: 3px;
+}
+
+/* ---------- More than a logo (fan engagement cards) ---------- */
+.pt-fans-sec {
+  background: #ffffff;
+}
+.pt-fans-head {
+  max-width: 640px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+.pt-fans-head h2 {
+  margin: 0;
+  font: 600 clamp(32px, 4.2vw, 52px) / 1.04 var(--f-display);
+  letter-spacing: -0.035em;
+  color: #071d26;
+}
+.pt-fans-head p {
+  margin: 16px 0 0;
+  font: 300 clamp(17px, 1.45vw, 20px) / 1.55 var(--f-body);
+  color: #3a3f47;
+}
+.pt-fans-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+.pt-fans-card {
+  padding: 24px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f7f6fb;
+}
+.pt-fans-card > img {
+  width: calc(100% + 48px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin: -24px -24px 20px;
+  object-fit: cover;
+  display: block;
+}
+.pt-fans-card h3 {
+  margin: 0 0 8px;
+  font: 600 clamp(19px, 1.6vw, 22px) / 1.2 var(--f-display);
+  letter-spacing: -0.02em;
+  color: #071d26;
+}
+.pt-fans-card p {
+  margin: 0;
+  font: 300 15.5px / 1.6 var(--f-body);
+  color: #4a4a52;
+}
+@media (max-width: 960px) {
+  .pt-fans-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .pt-fans-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -357,7 +547,7 @@ html {
 .pt-shared-head h2 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(32px, 4.2vw, 52px);
   line-height: 1.04;
   letter-spacing: -0.035em;
@@ -369,6 +559,12 @@ html {
   height: 3px;
   border-radius: 999px;
   background: #7100f1;
+}
+.pt-shared-intro {
+  margin: 0;
+  max-width: 34ch;
+  font: 300 clamp(16px, 1.3vw, 18px) / 1.6 var(--f-body);
+  color: #3a3f47;
 }
 .pt-shared-list {
   margin: 0;

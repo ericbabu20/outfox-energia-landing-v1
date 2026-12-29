@@ -417,8 +417,6 @@ const socialLinks = {
 export function SiteFooter({ copy, locale, logoSrc = "/assets/logo-wordmark.png" }) {
   const { footer } = copy;
   const en = locale === "en";
-  const pageLinks = footer.columns[0]?.links ?? [];
-  const moreLinks = [...(footer.columns[1]?.links ?? []), ...(footer.columns[2]?.links ?? [])];
   return (
     <footer className="foot foot-purple" id="contacto">
       <div className="foot-top">
@@ -427,9 +425,7 @@ export function SiteFooter({ copy, locale, logoSrc = "/assets/logo-wordmark.png"
             <Link className="logo" to={en ? "/en" : "/"}>
               <img src={logoSrc} alt="Outfox Energía" width="180" height="31" />
             </Link>
-            <p className="foot-social-label">
-              {en ? "Follow us on social media" : "Síguenos en redes sociales"}
-            </p>
+            <p className="foot-social-label">{footer.follow}</p>
             <div className="foot-socials" role="group" aria-label={en ? "Social media" : "Redes sociales"}>
               <a
                 className="foot-soc"
@@ -455,7 +451,7 @@ export function SiteFooter({ copy, locale, logoSrc = "/assets/logo-wordmark.png"
                   <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
                 </svg>
               </a>
-              <span className="foot-soc" role="img" title={footer.soon} aria-label="YouTube">
+              <span className="foot-soc" role="img" title={footer.soon} aria-label={`YouTube (${footer.soon})`}>
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
                   <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z" />
                 </svg>
@@ -477,7 +473,7 @@ export function SiteFooter({ copy, locale, logoSrc = "/assets/logo-wordmark.png"
           <div className="foot-right">
             <div className="foot-cols">
               <div className="foot-col foot-col-contact">
-                <h2>{en ? "Contact" : "Contacto"}</h2>
+                <h2>{footer.contact}</h2>
                 <div className="foot-contact-row">
                   <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
                     <path d="M2.5 4.5A1.5 1.5 0 0 1 4 3h12a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17H4a1.5 1.5 0 0 1-1.5-1.5v-11Zm1.7.3L10 9.15 15.8 4.8H4.2ZM16 6.55l-5.55 4.16a.75.75 0 0 1-.9 0L4 6.55v8.95h12V6.55Z" />
@@ -493,31 +489,20 @@ export function SiteFooter({ copy, locale, logoSrc = "/assets/logo-wordmark.png"
                 </div>
               </div>
 
-              <div className="foot-col">
-                <h2>{en ? "Page" : "Páginas"}</h2>
-                <ul>
-                  {pageLinks.map((link) => (
-                    <li key={link.href}>
-                      <A to={link.href} locale={locale} external={link.external}>
-                        {link.text}
-                      </A>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="foot-col">
-                <h2>{en ? "More" : "Más"}</h2>
-                <ul>
-                  {moreLinks.map((link) => (
-                    <li key={link.href}>
-                      <A to={link.href} locale={locale} external={link.external}>
-                        {link.text}
-                      </A>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {footer.columns.map((column) => (
+                <div key={column.title} className="foot-col">
+                  <h2>{column.title}</h2>
+                  <ul>
+                    {column.links.map((link) => (
+                      <li key={link.href}>
+                        <A to={link.href} locale={locale} external={link.external}>
+                          {link.text}
+                        </A>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </div>

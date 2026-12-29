@@ -1,10 +1,23 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import siteCss from "./site.css?inline";
 import lightCss from "./light.css?inline";
 
 /** True when the visitor asked their system for less motion. */
 function reducedMotion() {
   return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+
+/** True while the CSS media query matches; updates when the window or the system setting changes. */
+export function useMediaQuery(query) {
+  const subscribe = useCallback(
+    (onChange) => {
+      const list = window.matchMedia(query);
+      list.addEventListener("change", onChange);
+      return () => list.removeEventListener("change", onChange);
+    },
+    [query],
+  );
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
 }
 
 /** Adds the <meta>/<link> tags of this page to <head> and returns a function that puts everything back. */

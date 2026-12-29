@@ -151,8 +151,9 @@ export const aboutCopy = {
       eyebrow: "Colaboraciones",
       heading: "Nuestras colaboraciones",
       intro:
-        "Apoyamos a clubes que comparten nuestra forma de ser: ambición, esfuerzo y las personas primero.",
+        "Estamos orgullosos de apoyar a clubes que juegan como trabajamos nosotros: con ambición, corazón y las personas primero.",
       ctaLabel: "Descubre nuestras colaboraciones",
+      photos: { photo: "Foto {n} de {total}, {name}", pause: "Pausar fotos", play: "Reanudar fotos" },
     },
     mission: {
       eyebrow: "Nuestra misión",
@@ -334,8 +335,9 @@ export const aboutCopy = {
       eyebrow: "Partnerships",
       heading: "Our partnerships",
       intro:
-        "We back clubs that share how we work: ambition, hard work and putting people first.",
+        "We're proud to back clubs that play the way we work: with ambition, heart and people first.",
       ctaLabel: "Explore our partnerships",
+      photos: { photo: "Photo {n} of {total}, {name}", pause: "Pause photos", play: "Play photos" },
     },
     mission: {
       eyebrow: "Our mission",

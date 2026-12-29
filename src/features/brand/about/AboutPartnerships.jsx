@@ -1,80 +1,81 @@
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { PARTNERS, PARTNERSHIPS_ROUTES } from "../../../lib/i18n/partnerships";
+import { PartnerCard } from "./PartnerCard";
+import { usePartnerSlideshow } from "./usePartnerSlideshow";
+
+const Arrow = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      d="M5 12h14M13 6l6 6-6 6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const SLIDE_LISTS = PARTNERS.map(({ images }) => images.slides ?? (images.card.src ? [images.card] : []));
 
 /**
  * Section 7: Partnerships summary on the About Us page.
- * Renders equal partner cards from the shared PARTNERS config array,
- * each linking to its anchor on the Partnerships page, plus a secondary CTA button.
+ * Dark band with one photo card per partner (from the shared PARTNERS config), each linking to its anchor on the
+ * Partnerships page. One controller (usePartnerSlideshow) makes the cards take turns changing photo.
  */
 export function AboutPartnerships({ partnerships, locale }) {
   const basePath = PARTNERSHIPS_ROUTES[locale] || PARTNERSHIPS_ROUTES.es;
+  const sectionRef = useRef(null);
+  const show = usePartnerSlideshow(SLIDE_LISTS, sectionRef);
+  const labels = partnerships.photos;
+  // Only photos the visitor picks are announced, never the automatic changes.
+  const [announcement, setAnnouncement] = useState("");
 
   return (
-    <section className="ab-section ab-partners-sec" id="patrocinios" aria-labelledby="about-partners-title">
+    <section ref={sectionRef} className="ab-section ab-partners-sec" id="patrocinios" aria-labelledby="about-partners-title">
       <div className="wrap">
         <div className="ab-partners-head ab-fade">
-          <span className="ab-eyebrow">{partnerships.eyebrow}</span>
           <h2 id="about-partners-title">{partnerships.heading}</h2>
-          <p>{partnerships.intro}</p>
+          <div className="ab-partners-intro">
+            <p>{partnerships.intro}</p>
+            <Link to={basePath} className="ab-partners-link">
+              {partnerships.ctaLabel}
+              <Arrow />
+            </Link>
+          </div>
         </div>
 
-        <div className="ab-partner-cards">
-          {PARTNERS.map((partner) => {
-            const img = partner.images.card;
-            const sport = partner.sport[locale];
-            const summary = partner.summary[locale];
-            const alt = img.alt[locale];
-            const placeholderLabel = img.placeholderLabel[locale];
-
-            return (
-              <Link
-                key={partner.id}
+        <ul className="ab-poster-grid">
+          {PARTNERS.map((partner, i) => (
+            <li key={partner.id} className="ab-fade">
+              <PartnerCard
+                partner={partner}
+                position={i}
+                slides={SLIDE_LISTS[i]}
+                locale={locale}
                 to={`${basePath}#${partner.anchor}`}
-                className="ab-partner-card ab-fade"
-              >
-                <div className="ab-partner-card-media">
-                  {img.src ? (
-                    <img
-                      src={img.src}
-                      alt={alt}
-                      width="640"
-                      height="400"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <div className="ab-partner-card-placeholder" role="img" aria-label={alt}>
-                      <span className="ab-partner-ring" aria-hidden="true" />
-                      <span>{placeholderLabel}</span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="ab-partner-card-body">
-                  <span className="ab-partner-chip">{sport}</span>
-                  <h3>{partner.name}</h3>
-                  <p>{summary}</p>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-
-        <div className="ab-partners-actions ab-fade">
-          <Link to={basePath} className="ab-secondary-btn">
-            {partnerships.ctaLabel}
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M5 12h14M13 6l6 6-6 6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                labels={labels}
+                show={show}
+                onAnnounce={setAnnouncement}
+                arrow={<Arrow />}
               />
-            </svg>
-          </Link>
-        </div>
+            </li>
+          ))}
+        </ul>
+
+        {show.autoplay ? (
+          <div className="ab-poster-controls">
+            <button type="button" aria-label={show.playing ? labels.pause : labels.play} onClick={show.toggle}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d={show.playing ? "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" : "M8 5v14l11-7z"} />
+              </svg>
+            </button>
+          </div>
+        ) : null}
+        <p className="ab-poster-live" aria-live="polite">
+          {announcement}
+        </p>
       </div>
     </section>
   );

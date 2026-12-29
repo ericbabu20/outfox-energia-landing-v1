@@ -166,9 +166,13 @@
   place-items: center;
   cursor: pointer;
 }
+/* Floats over the page instead of pushing it down, and opens and closes from the menu button. */
 .ab-mnav {
-  max-width: 1180px;
-  margin: 10px auto 0;
+  position: absolute;
+  top: 100%;
+  left: var(--gut);
+  right: var(--gut);
+  margin-top: 10px;
   padding: 14px 18px;
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.96);
@@ -177,17 +181,79 @@
   box-shadow: 0 16px 36px -18px rgba(0, 30, 40, 0.24);
   display: grid;
   gap: 6px;
+  transform-origin: calc(100% - 32px) 0;
+  transition: opacity 0.18s ease-out, transform 0.18s cubic-bezier(0.22, 0.7, 0.2, 1), display 0.18s allow-discrete;
+}
+.ab-mnav[hidden] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+@starting-style {
+  .ab-mnav:not([hidden]) {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 }
 .ab-mnav a {
   color: var(--ab-teal);
   text-decoration: none;
-  padding: 10px 8px;
+  padding: 13px 8px;
   border-radius: 12px;
   font: 500 15px/1.2 var(--f-body);
 }
 .ab-mnav a:hover,
 .ab-mnav a[aria-current="page"] {
   background: #f4f4f6;
+}
+
+/* Small header and footer controls: same look, but a comfortable area to tap. */
+.ab-root :is(.ab-logo, .ab-nav a, .ab-lang button, .ab-cta, .ab-menubtn, a.foot-soc, .foot-col a) {
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+.ab-root :is(.ab-logo, .ab-nav a, .ab-lang button, .ab-cta, .ab-menubtn, a.foot-soc, .foot-col a)::before {
+  content: "";
+  position: absolute;
+  inset: -11px 0;
+}
+.ab-root .ab-nav a::before {
+  inset: -7px -10px;
+}
+.ab-root .ab-right > :is(.ab-cta, .ab-menubtn)::before {
+  inset: -3px;
+}
+.ab-root a.foot-soc::before {
+  inset: -11px;
+}
+.ab-root .foot-col a::before {
+  inset: -7px 0;
+}
+
+/* Buttons react the moment they are pressed. */
+.ab-lang button,
+.ab-cta,
+.ab-menubtn {
+  transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease-out;
+}
+:is(.ab-lang button, .ab-cta, .ab-menubtn):active {
+  transform: scale(0.96);
+}
+
+/* Visitors who asked their system for less see-through or more contrast get a solid header. */
+@media (prefers-reduced-transparency: reduce) {
+  .ab-bar,
+  .ab-mnav {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .ab-bar,
+  .ab-mnav {
+    background: #ffffff;
+    border-color: var(--ab-teal);
+  }
 }
 
 /* ---------- shared section rhythm ---------- */
@@ -885,122 +951,332 @@
   color: var(--ab-muted);
 }
 
-/* ---------- 7. Partnerships (2 equal cards + CTA to Partnerships page) ---------- */
+/* ---------- 7. Partnerships (dark band, tall photo panels linking to the Partnerships page) ---------- */
+/* --ab-header-bottom: where the floating header ends, so nothing lands underneath it. */
 .ab-partners-sec {
-  background: var(--ab-white);
+  --ab-header-bottom: 76px;
+  padding-top: 120px;
+  background: #001e28;
+  color: #ffffff;
 }
 .ab-partners-head {
-  max-width: 720px;
   display: grid;
-  gap: 12px;
-  margin-bottom: clamp(28px, 4vw, 44px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 5vw, 72px);
+  align-items: end;
+  margin-bottom: clamp(32px, 4vw, 52px);
 }
 .ab-partners-head h2 {
+  margin: 0;
   font-family: var(--f-display);
   font-weight: 600;
-  font-size: clamp(28px, 3.6vw, 44px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  color: var(--ab-teal);
+  font-size: clamp(36px, 5.2vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: #ffffff;
 }
-.ab-partners-head p {
+.ab-partners-intro {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  max-width: 440px;
+}
+.ab-partners-intro p {
   margin: 0;
-  font-size: 16.5px;
-  line-height: 1.6;
-  color: var(--ab-muted);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.74);
 }
-.ab-partner-cards {
+.ab-partners-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c9a6ff;
+  font: 600 15px/1.2 var(--f-body);
+  text-decoration: none;
+}
+.ab-partners-link svg {
+  transition: transform 0.2s ease;
+}
+.ab-partners-link:hover svg {
+  transform: translateX(3px);
+}
+.ab-partners-link:focus-visible {
+  outline: 2px solid #c9a6ff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.ab-poster-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 28px);
+  gap: clamp(16px, 2vw, 24px);
 }
-.ab-partner-card {
-  display: flex;
-  flex-direction: column;
-  border-radius: 24px;
-  overflow: hidden;
-  background: var(--ab-surface);
-  border: 1px solid rgba(0, 30, 40, 0.1);
-  color: var(--ab-teal);
-  text-decoration: none;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-}
-.ab-partner-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(113, 0, 241, 0.35);
-  box-shadow: 0 18px 40px -24px rgba(0, 30, 40, 0.28);
-}
-.ab-partner-card-media {
+/* The aspect ratio reserves the space, so nothing moves while photos load. */
+.ab-poster {
   position: relative;
-  aspect-ratio: 16 / 10;
-  background: #e5e7eb;
+  aspect-ratio: 4 / 5;
+  max-height: 620px;
+  width: 100%;
+  border-radius: 20px;
   overflow: hidden;
+  background: #0b2c38;
+  color: #ffffff;
+  isolation: isolate;
+  scroll-margin-top: calc(var(--ab-header-bottom) + 24px);
 }
-.ab-partner-card-media img {
+.ab-poster-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  scroll-margin-top: calc(var(--ab-header-bottom) + 24px);
+}
+.ab-poster:has(.ab-poster-link:focus-visible) {
+  outline: 3px solid #c9a6ff;
+  outline-offset: 4px;
+}
+.ab-poster-track {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+/* Crossfade: the new photo fades in on top while the old one stays put underneath, then drops away. */
+.ab-slide {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0s linear 1.2s;
+}
+.ab-slide.is-active {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 1.2s ease;
+}
+.ab-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 25%;
   display: block;
-  transition: transform 0.45s cubic-bezier(0.22, 0.7, 0.2, 1);
 }
-.ab-partner-card:hover .ab-partner-card-media img {
-  transform: scale(1.03);
-}
-.ab-partner-card-placeholder {
-  width: 100%;
-  height: 100%;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  text-align: center;
-  background: #e5e7eb;
-  color: #374151;
-  font: 500 13.5px/1.4 var(--f-body);
-}
-.ab-partner-ring {
-  width: 52px;
-  height: 52px;
+.ab-poster-arrow {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  border: 2.5px solid var(--ab-purple);
-}
-.ab-partner-card-body {
-  padding: clamp(20px, 2.6vw, 28px);
   display: grid;
-  gap: 10px;
-  align-content: start;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  color: #001e28;
+  pointer-events: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
-.ab-partner-chip {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(113, 0, 241, 0.1);
-  color: var(--ab-purple);
-  font: 600 12.5px/1 var(--f-body);
-  letter-spacing: 0.03em;
+.ab-poster:hover .ab-poster-arrow {
+  background: #7100f1;
+  color: #ffffff;
+  transform: rotate(-45deg);
 }
-.ab-partner-card-body h3 {
+/* The gradient belongs to the words, so they sit on at least 76% dark however the text wraps.
+   That keeps them above 4.5:1 even on a pure white photo. */
+.ab-poster-copy {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 140px clamp(20px, 2.6vw, 32px) clamp(20px, 2.6vw, 32px);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 30, 40, 0) 0,
+    rgba(0, 30, 40, 0.76) 132px,
+    rgba(0, 30, 40, 0.92) 100%
+  );
+  pointer-events: none;
+}
+.ab-poster-meta {
+  margin: 0 0 10px;
+  font: 600 13px/1.2 var(--f-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+.ab-poster-copy h3 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: clamp(22px, 2vw, 26px);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  color: var(--ab-teal);
+  font-weight: 600;
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: #ffffff;
 }
-.ab-partner-card-body p {
-  margin: 0;
+.ab-poster-role {
+  margin: 10px 0 0;
   font-size: 15.5px;
-  line-height: 1.55;
-  color: var(--ab-muted);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
 }
-.ab-partners-actions {
-  margin-top: clamp(26px, 3.5vw, 36px);
+/* Apple-style progress, level with the arrow: a frosted capsule of dots. The current dot stretches into a pill that
+   fills from left to right, then shrinks back as the next one stretches. Each button is 24px wide and 40px tall. */
+.ab-poster-segments {
+  position: absolute;
+  z-index: 3;
+  top: 22px;
+  left: 20px;
+  height: 40px;
+  padding: 0 8px;
+  border-radius: 999px;
+  display: flex;
+  background: rgba(0, 30, 40, 0.68);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+.ab-poster-segments button {
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.ab-poster-segments button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -6px;
+}
+.ab-segment {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.6);
+  transition: width 0.5s cubic-bezier(0.32, 0.72, 0, 1), background 0.3s ease, transform 0.1s ease-out;
+}
+.ab-segment.is-active {
+  width: 48px;
+  background: rgba(255, 255, 255, 0.4);
+}
+.ab-poster-segments button:hover .ab-segment:not(.is-active) {
+  background: #ffffff;
+}
+.ab-poster-segments button:active .ab-segment {
+  transform: scale(0.85);
+}
+/* Full unless PartnerCard is animating it, so a photo the visitor picked shows a solid pill. */
+.ab-segment-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #ffffff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.ab-segment.is-active .ab-segment-fill {
+  opacity: 1;
+  transition: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ab-poster-segments {
+    background: #001e28;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+.ab-poster-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.ab-poster-controls button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: none;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.ab-poster-controls button:hover {
+  background: #ffffff;
+  color: #001e28;
+}
+.ab-poster-controls button:focus-visible {
+  outline: 2px solid #c9a6ff;
+  outline-offset: 3px;
+}
+.ab-poster-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-slide,
+  .ab-slide.is-active,
+  .ab-segment,
+  .ab-segment-fill,
+  .ab-poster-arrow,
+  .ab-partners-link svg {
+    transition: none;
+  }
+}
+/* Phones: the cards stack and each one is a swipe carousel. */
+@media (max-width: 767.98px) {
+  .ab-partners-sec {
+    --ab-header-bottom: 70px;
+    padding-top: 88px;
+  }
+  .ab-partners-head,
+  .ab-poster-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ab-poster {
+    aspect-ratio: 4 / 4.4;
+  }
+  .ab-poster-track {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .ab-poster-track::-webkit-scrollbar {
+    display: none;
+  }
+  .ab-slide,
+  .ab-slide.is-active {
+    position: relative;
+    inset: auto;
+    flex: 0 0 100%;
+    height: 100%;
+    opacity: 1;
+    transition: none;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .ab-poster-arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .ab-poster-segments {
+    top: 20px;
+  }
 }
 .ab-secondary-btn {
   display: inline-flex;
@@ -1239,8 +1515,7 @@
   .ab-split,
   .ab-stats,
   .ab-stats[data-count="2"],
-  .ab-simple-grid,
-  .ab-partner-cards {
+  .ab-simple-grid {
     grid-template-columns: 1fr;
   }
   .ab-founder-media,

@@ -6,6 +6,7 @@ import { BrandChat } from "./BrandChat";
 import { brandCopy } from "./copy";
 import { useBrandPage } from "./hooks";
 import { PartnershipsHero } from "./partnerships/PartnershipsHero";
+import { PartnershipsFans } from "./partnerships/PartnershipsFans";
 import { PartnerSpotlight } from "./partnerships/PartnerSpotlight";
 import { PartnershipsSharedValues } from "./partnerships/PartnershipsSharedValues";
 import aboutCss from "./about.css?inline";
@@ -190,6 +191,8 @@ export function PartnershipsPage({ locale = "es" }) {
             mirrored={index % 2 === 1}
           />
         ))}
+
+        <PartnershipsFans fans={pt.fans} />
 
         {/* B4. What we share */}
         <PartnershipsSharedValues shared={pt.shared} />

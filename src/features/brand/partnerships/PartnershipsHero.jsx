@@ -17,6 +17,7 @@ export function PartnershipsHero({ hero, partners, locale }) {
             <img
               src={img.src}
               alt={alt}
+              style={{ objectPosition: img.objectPosition }}
               width="360"
               height="360"
               decoding="async"
