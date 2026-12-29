@@ -281,8 +281,29 @@ table.t{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
   .foot.foot-purple .foot-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px}
   .foot.foot-purple .foot-col-contact{grid-column:1/-1}
 }
+/* the wrappers of a section only do something on phones */
+.foot-panel,.foot-panel-in{display:contents}
+/* Phones: logo, sections that open and close, social icons in the middle, copyright. */
 @media (max-width:560px){
-  .foot.foot-purple .foot-cols{grid-template-columns:minmax(0,1fr)}
+  .foot.foot-purple .foot-top{padding:32px 0 24px}
+  .foot.foot-purple .foot-grid{gap:16px}
+  .foot.foot-purple .foot-brand{display:contents}
+  .foot.foot-purple .foot-social-label{display:none}
+  .foot.foot-purple .foot-socials{order:1;justify-content:center;gap:28px}
+  .foot.foot-purple .foot-cols{grid-template-columns:minmax(0,1fr);gap:0}
+  .foot.foot-purple .foot-col{gap:0}
+  .foot.foot-purple .foot-col h2{padding:0;border:0}
+  .foot-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0;border:0;background:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .foot-toggle svg{flex:none;transition:transform .25s ease}
+  .foot-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .foot-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .25s ease,visibility .25s}
+  .foot-panel.open{grid-template-rows:1fr;visibility:visible}
+  .foot-panel-in{display:grid;gap:12px;min-height:0;overflow:hidden}
+  .foot.foot-purple .foot-panel-in>:first-child{margin-top:6px}
+  .foot.foot-purple .foot-panel-in>:last-child{margin-bottom:16px}
+  .foot.foot-purple :is(.foot-contact-row,.foot-contact-row a,.foot-address){font-size:14px}
+  .foot.foot-purple .foot-copy{font-size:13px;text-wrap:balance}
+  .foot.foot-purple .foot-grid :focus-visible{outline-color:#fff;outline-offset:2px}
 }
 
 /* chat launcher (opens Zendesk messaging) */

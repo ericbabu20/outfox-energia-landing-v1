@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useSearchParams } from "react-router";
 import { AboutPage } from "./features/brand/AboutPage";
 import { BlogPage } from "./features/brand/BlogPage";
+import { FaqPage } from "./features/brand/FaqPage";
 import { GlowHome } from "./features/brand/GlowHome";
 import { PartnershipsPage } from "./features/brand/PartnershipsPage";
 import { CookieBanner } from "./components/CookieBanner";
@@ -31,6 +32,9 @@ export function App() {
       <Route path="/sobre-nosotros" element={<AboutPage />} />
       {/* Blog listing & reading page (/blog, /blog?lang=en, /blog?article=<slug>). */}
       <Route path="/blog" element={<BlogPage />} />
+      {/* Preguntas frecuentes / FAQ. "#<question>" at the end opens that question (see src/content/faq.js). */}
+      <Route path="/preguntas-frecuentes" element={<FaqPage key="es" locale="es" />} />
+      <Route path="/en/faq" element={<FaqPage key="en" locale="en" />} />
       {/* Colaboraciones / Partnerships (i18n routes; linked from About Us and sitemap, not main nav). */}
       <Route path="/es/colaboraciones" element={<PartnershipsPage key="es" locale="es" />} />
       <Route path="/en/partnerships" element={<PartnershipsPage key="en" locale="en" />} />

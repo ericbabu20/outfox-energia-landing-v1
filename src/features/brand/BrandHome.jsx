@@ -1,15 +1,15 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { legal } from "../../config/legal";
 import { CONTACT_EMAIL } from "../../content/contact";
 import { ph } from "../../lib/dev";
 import { updatesCopy } from "../../lib/i18n/updates";
-import { legalNoticeHref, privacyHref, signupPreviewHref } from "../../lib/routes";
+import { aboutHref, faqHref, legalNoticeHref, privacyHref, signupPreviewHref } from "../../lib/routes";
 import { brandCopy, hourlyPrices } from "./copy";
 import { BrandChat } from "./BrandChat";
 import { HowItWorksSection } from "./HowItWorksSection";
 import { UpdatesForm } from "./UpdatesForm";
-import { useBrandPage, useCycle, useReveal } from "./hooks";
+import { useBrandPage, useCycle, useMediaQuery, useReveal } from "./hooks";
 
 /**
  * The Outfox Energía home page, built from the brand spec ("aubergine night" look).
@@ -28,9 +28,11 @@ export function linkFor(key, locale, plan) {
     case "how":
       return "#como-funciona";
     case "about":
-      return locale === "en" ? "/sobre-nosotros?lang=en" : "/sobre-nosotros";
+      return aboutHref(locale);
     case "blog":
       return locale === "en" ? "/blog?lang=en" : "/blog";
+    case "faq":
+      return faqHref(locale);
     case "contact":
       return `mailto:${CONTACT_EMAIL}`;
     case "updates":
@@ -414,6 +416,32 @@ const socialLinks = {
   linkedin: "https://www.linkedin.com/company/outfox-energia/",
 };
 
+/** A titled part of the footer. On phones only the title shows, and tapping it opens or closes the rest (site.css). */
+function FooterSection({ title, className = "", children }) {
+  const phone = useMediaQuery("(max-width: 560px)");
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <div className={`foot-col${className ? ` ${className}` : ""}`}>
+      <h2>
+        {phone ? (
+          <button type="button" className="foot-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+            {title}
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        ) : (
+          title
+        )}
+      </h2>
+      <div id={id} className={`foot-panel${open ? " open" : ""}`}>
+        <div className="foot-panel-in">{children}</div>
+      </div>
+    </div>
+  );
+}
+
 export function SiteFooter({ copy, locale, logoSrc = "/assets/logo-wordmark.png" }) {
   const { footer } = copy;
   const en = locale === "en";
@@ -472,8 +500,7 @@ export function SiteFooter({ copy, locale, logoSrc = "/assets/logo-wordmark.png"
 
           <div className="foot-right">
             <div className="foot-cols">
-              <div className="foot-col foot-col-contact">
-                <h2>{footer.contact}</h2>
+              <FooterSection title={footer.contact} className="foot-col-contact">
                 <div className="foot-contact-row">
                   <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
                     <path d="M2.5 4.5A1.5 1.5 0 0 1 4 3h12a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17H4a1.5 1.5 0 0 1-1.5-1.5v-11Zm1.7.3L10 9.15 15.8 4.8H4.2ZM16 6.55l-5.55 4.16a.75.75 0 0 1-.9 0L4 6.55v8.95h12V6.55Z" />
@@ -487,11 +514,10 @@ export function SiteFooter({ copy, locale, logoSrc = "/assets/logo-wordmark.png"
                   </svg>
                   <p className="foot-address">{legal.address}</p>
                 </div>
-              </div>
+              </FooterSection>
 
               {footer.columns.map((column) => (
-                <div key={column.title} className="foot-col">
-                  <h2>{column.title}</h2>
+                <FooterSection key={column.title} title={column.title}>
                   <ul>
                     {column.links.map((link) => (
                       <li key={link.href}>
@@ -501,7 +527,7 @@ export function SiteFooter({ copy, locale, logoSrc = "/assets/logo-wordmark.png"
                       </li>
                     ))}
                   </ul>
-                </div>
+                </FooterSection>
               ))}
             </div>
           </div>
@@ -628,15 +654,18 @@ export function LowerSections({ copy, locale, includeTariffs = true, includeFeat
 
 /**
  * The "Get updates" band. With `onGetUpdates` it shows a single button that calls it (the home and About pages
- * open the pop-up); without it, the email form itself.
+ * open the pop-up); without it, the email form itself. `fox` adds the mascot next to the button version.
  */
-export function EmailUpdatesBand({ copy, locale, className = "", onGetUpdates }) {
+export function EmailUpdatesBand({ copy, locale, className = "", onGetUpdates, fox = false }) {
   const updates = updatesCopy(locale);
   return (
     <section className="sec tight" id="novedades">
       <div className="wrap">
         {onGetUpdates ? (
           <div className={`ctaband ctaband-updates${className ? ` ${className}` : ""}`}>
+            {fox ? (
+              <img className="ctaband-mascot" src="/assets/fox-blink.webp" width="512" height="768" alt="" loading="lazy" decoding="async" />
+            ) : null}
             <h2>{copy.cta.title}</h2>
             <p className="ctaband-sub">{updates.closingText}</p>
             <div className="ctaband-cta">

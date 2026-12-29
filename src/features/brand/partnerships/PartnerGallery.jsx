@@ -1,22 +1,35 @@
 import { useEffect, useRef, useState } from "react";
 import { partnershipsCopy } from "../../../lib/i18n/partnerships";
 import { useMediaQuery } from "../hooks";
+import { useGentleDrift } from "../useGentleDrift";
 
 /** Row speed: seconds for one photo to travel its own width. Lower is faster. */
 const SECONDS_PER_PHOTO = 4;
+/** The same pace on phones, in pixels per second (a photo is about 236px there). */
+const PHONE_SPEED = 60;
 
 /**
  * Full-width row of square photos under a partner spotlight. It glides sideways in an endless loop, with a pause
- * button. On phones and with reduced motion it stays still and the visitor swipes or scrolls it instead.
+ * button. On phones the visitor can also swipe it. With reduced motion it stays still and is only scrolled by hand.
  */
 export function PartnerGallery({ photos, name, locale }) {
   const labels = partnershipsCopy[locale].gallery;
   const phone = useMediaQuery("(max-width: 767.98px)");
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const moves = !phone && !reducedMotion;
+  const moves = !reducedMotion;
+  const swipes = phone || reducedMotion;
   const [paused, setPaused] = useState(false);
   const [near, setNear] = useState(false);
   const ref = useRef(null);
+  const viewRef = useRef(null);
+  // Wider screens glide with a CSS animation; that one can't be swiped, so phones scroll the row itself.
+  useGentleDrift(viewRef, {
+    count: photos.length,
+    loop: moves && phone,
+    playing: !paused,
+    speed: PHONE_SPEED,
+    itemSelector: "li",
+  });
 
   // Load the whole row shortly before it is reached: "lazy" alone would let photos slide in blank from the side.
   useEffect(() => {
@@ -42,10 +55,11 @@ export function PartnerGallery({ photos, name, locale }) {
   return (
     <div ref={ref} className="pt-gallery ab-fade">
       <div
-        className={`pt-gallery-view${moves ? " is-moving" : ""}`}
+        ref={viewRef}
+        className={`pt-gallery-view${moves ? " is-loop" : ""}${swipes ? "" : " is-moving"}`}
         role="region"
         aria-label={labels.label.replace("{name}", name)}
-        tabIndex={moves ? undefined : 0}
+        tabIndex={swipes ? 0 : undefined}
       >
         <div
           className="pt-gallery-track"

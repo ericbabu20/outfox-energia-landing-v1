@@ -1,0 +1,266 @@
+/*
+ * Styles for /preguntas-frecuentes and /en/faq (FaqPage.jsx).
+ * The header comes from about.css; the heading, search box and topic buttons from blog.css.
+ * Colours are the --ab-* ones of about.css.
+ */
+
+/*
+ * Nothing lands under the floating header, whether by link, by keyboard or by script (scroll-margin-top below).
+ * The browser's own scroll correction is off: while an answer opens it would push the question off the screen.
+ */
+html {
+  scroll-padding-top: 0;
+  overflow-anchor: none;
+}
+.fq-root {
+  --fq-header: calc(var(--ab-header-bottom, 76px) + 12px);
+  /* The outline of the search box and the topic buttons, dark enough to see (3:1 on white). */
+  --fq-edge: color-mix(in srgb, var(--ab-teal) 55%, var(--ab-white));
+  --copy: var(--ab-muted);
+}
+.fq-root :is(main, .fq-item, main a, main button, main input) {
+  scroll-margin-top: var(--fq-header);
+}
+
+.fq-header-cta {
+  border: 0;
+  cursor: pointer;
+}
+
+.fq-main {
+  flex: 1;
+  padding: clamp(40px, 5.5vw, 72px) 0 clamp(56px, 7vw, 96px);
+}
+.fq-wrap {
+  max-width: 852px;
+  margin: 0 auto;
+  padding: 0 var(--gut);
+}
+
+/* ---------- search and topics ---------- */
+.fq-tools {
+  display: grid;
+  gap: 16px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.fq-root .ofx-search {
+  min-width: 0;
+}
+.fq-root .ofx-search input {
+  height: 52px;
+  padding-right: 52px;
+  border-color: var(--fq-edge);
+}
+/* Empty box: no clear button, so the hint can use its space. */
+.fq-root .ofx-search input:placeholder-shown {
+  padding-right: 14px;
+  text-overflow: ellipsis;
+}
+.fq-root .ofx-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.fq-root .ofx-search > svg {
+  top: 16px;
+}
+.fq-clear {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: var(--ab-teal);
+  cursor: pointer;
+}
+.fq-root .ofx-filters {
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.fq-root .ofx-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-color: var(--fq-edge);
+}
+.fq-root .ofx-filters button[aria-pressed="true"] {
+  border-color: var(--ab-purple);
+}
+.fq-count {
+  margin: 24px 0 0;
+  font: 400 14.5px/1.4 var(--f-body);
+  color: var(--ab-muted);
+}
+
+/* ---------- questions ---------- */
+.fq-group {
+  display: grid;
+  gap: 12px;
+  margin-top: 36px;
+}
+.fq-group:first-child {
+  margin-top: 16px;
+}
+.fq-group h2 {
+  margin-bottom: 4px;
+  font: 600 clamp(22px, 2.4vw, 28px)/1.2 var(--f-display);
+  letter-spacing: -0.025em;
+  color: var(--ab-teal);
+}
+.fq-item {
+  border: 1px solid var(--ab-line);
+  border-radius: 18px;
+  background: var(--ab-white);
+  transition: background 0.2s ease;
+}
+.fq-item.is-open {
+  background: var(--ab-surface);
+}
+.fq-item h3 {
+  letter-spacing: 0;
+}
+.fq-item h3 button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 60px;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  font: 600 17px/1.4 var(--f-body);
+  color: var(--ab-teal);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .fq-item h3 button:hover {
+    color: var(--ab-purple);
+  }
+}
+.fq-item h3 svg {
+  flex: none;
+  color: var(--ab-purple);
+  transition: transform 0.25s ease;
+}
+.fq-item.is-open h3 svg {
+  transform: rotate(180deg);
+}
+/* Opens smoothly and closes at once. With reduced motion site.css switches the movement off. */
+.fq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.fq-item.is-open .fq-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.25s ease;
+}
+.fq-panel-in {
+  min-height: 0;
+  overflow: hidden;
+}
+.fq-panel-in > :last-child {
+  padding-bottom: 20px;
+}
+.fq-answer {
+  max-width: 70ch;
+  padding: 0 20px;
+  font: 400 16.5px/1.65 var(--f-body);
+  color: var(--ab-muted);
+}
+.fq-source {
+  padding: 12px 20px 0;
+  font: 400 14px/1.5 var(--f-body);
+  color: var(--ab-muted);
+}
+.fq-source a,
+.fq-none a {
+  display: inline-block;
+  padding: 3px 0;
+  color: var(--ab-purple);
+}
+/* The panel clips what sticks out, so this outline goes on the inside. */
+.fq-root .fq-panel a:focus-visible {
+  outline-offset: -2px;
+}
+
+.fq-none {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 56px 0;
+  text-align: center;
+  font: 400 17px/1.5 var(--f-body);
+  color: var(--ab-muted);
+}
+
+/* ---------- "Still have questions?" ---------- */
+.fq-cta {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: clamp(48px, 6vw, 72px);
+  padding: clamp(32px, 5vw, 52px) 20px;
+  border-radius: 24px;
+  background: var(--ab-surface);
+  text-align: center;
+}
+.fq-cta h2 {
+  font: 600 clamp(26px, 3.2vw, 38px)/1.12 var(--f-display);
+  letter-spacing: -0.03em;
+  color: var(--ab-teal);
+}
+.fq-cta p {
+  font: 400 17px/1.55 var(--f-body);
+  color: var(--ab-muted);
+}
+.fq-cta p.fq-cta-email {
+  font-weight: 600;
+  color: var(--ab-teal);
+  overflow-wrap: anywhere;
+}
+.fq-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.fq-btn-line {
+  min-height: 56px;
+  padding: 0 32px;
+  border: 1px solid var(--ab-teal);
+  border-radius: 999px;
+  background: var(--ab-white);
+  font: 500 16px/1 var(--f-body);
+  color: var(--ab-teal);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+@media (hover: hover) {
+  .fq-btn-line:hover {
+    background: var(--ab-teal);
+    color: var(--ab-white);
+  }
+}
+@media (max-width: 560px) {
+  .fq-cta-buttons {
+    flex-direction: column;
+    justify-self: stretch;
+  }
+  .fq-cta-buttons .gx-story-btn {
+    justify-content: space-between;
+  }
+}

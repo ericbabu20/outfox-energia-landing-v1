@@ -3,7 +3,7 @@
  * The three steps as a journey: three cards joined by a dotted path, each with a 3D icon.
  * The last step is the dark card, because that is where the customer stops doing anything.
  */
-const STEP_ICONS = ["/assets/how-email.jpg", "/assets/how-signup.jpg", "/assets/how-done.jpg"];
+const STEP_ICONS = ["/assets/why-price.jpg", "/assets/how-signup.jpg", "/assets/how-done.jpg"];
 
 export function HowItWorksSection({ how, Title }) {
   return (

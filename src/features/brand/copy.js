@@ -23,6 +23,7 @@ export const brandCopy = {
       items: [
         { text: "Sobre nosotros", href: "about" },
         { text: "Blog", href: "blog" },
+        { text: "Preguntas frecuentes", href: "faq" },
       ],
       account: "Área de cliente",
       cta: "Calcula tu precio",
@@ -104,12 +105,12 @@ export const brandCopy = {
     },
     how: {
       // Approved copy (Jira OFXS-12): change it only through the PO.
-      title: ["Cómo ", "cambiarte."],
-      lede: "Es fácil. Son tres pasos.",
+      title: ["Cambiarte es ", "fácil."],
+      lede: "Cuando abramos en España, podrás hacerlo en tres pasos.",
       steps: [
-        { title: "Deja tu email", text: "Te avisamos cuando abramos." },
-        { title: "Contrata por internet", text: "Con tu DNI, tu cuenta del banco y el código CUPS de tu factura." },
-        { title: "Nosotros hacemos el resto", text: "No te quedas sin luz ni gas. No hace falta cambiar el contador." },
+        { title: "Elige tu tarifa", text: "Mira nuestros precios y quédate con el que más te convenga." },
+        { title: "Contrata por internet", text: "Ten a mano tu DNI o NIE, tu número de cuenta y tu última factura." },
+        { title: "Nos encargamos del resto", text: "Hacemos el cambio por ti, sin cortes de luz ni gas. Solo notarás la diferencia en tu factura." },
       ],
     },
     why: {
@@ -207,6 +208,7 @@ export const brandCopy = {
       items: [
         { text: "About us", href: "about" },
         { text: "Blog", href: "blog" },
+        { text: "FAQs", href: "faq" },
       ],
       account: "My account",
       cta: "Get your price",
@@ -288,12 +290,12 @@ export const brandCopy = {
     },
     how: {
       // Approved copy (Jira OFXS-12): change it only through the PO.
-      title: ["How ", "to", " switch."],
-      lede: "It’s easy. Just three steps.",
+      title: ["Switching will be ", "easy."],
+      lede: "When we open in Spain, it’ll take just three steps.",
       steps: [
-        { title: "Leave your email", text: "We’ll tell you when we open." },
-        { title: "Sign up online", text: "With your DNI or NIE, your bank account and the CUPS code on your bill." },
-        { title: "We do the rest", text: "Your electricity and gas keep running. You keep your meter." },
+        { title: "Choose your tariff", text: "Take a look at our prices and pick the one that’s right for you." },
+        { title: "Sign up online", text: "You’ll need your DNI or NIE, your bank details and the CUPS code from your bill." },
+        { title: "We’ll do the rest", text: "We’ll handle the switch, and your electricity and gas will stay on. The only change you’ll notice is on your bill." },
       ],
     },
     why: {

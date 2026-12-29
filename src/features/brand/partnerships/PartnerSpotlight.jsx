@@ -2,6 +2,8 @@
  * B2 & B3. Partner spotlight section, styled with the landing page's building blocks:
  * purple eyebrow, headline with a purple accent word, hero-style tick badges and a light pull quote.
  * Odd-indexed partners mirror (copy left, photo right) on desktop; mobile always stacks photo first.
+ * A partner whose feature photo is `wide` gets its own layout: the whole photo in a landscape frame with the
+ * heading and facts beside it, and the story and quote underneath on the same two columns.
  */
 import { useEffect, useState } from "react";
 import { PartnerGallery } from "./PartnerGallery";
@@ -84,6 +86,44 @@ export function PartnerSpotlight({ partner, locale, mirrored = false }) {
   const accent = nameParts.length > 1 ? nameParts.pop() : "";
   const lead = nameParts.join(" ");
 
+  const heading = (
+    <>
+      <p className="pt-club-eyebrow">
+        {sport} · {en ? "UK partnership" : "Colaboración en Reino Unido"}
+      </p>
+      <h2 id={`partner-title-${partner.id}`}>
+        {lead ? `${lead} ` : null}
+        <span className="pt-club-accent">{accent || partner.name}</span>
+      </h2>
+    </>
+  );
+  const ticks = (
+    <ul className="pt-club-ticks">
+      {facts.map((fact) => (
+        <li key={fact}>
+          <span className="pt-club-tick" aria-hidden="true">✓</span>
+          <span>{fact}</span>
+        </li>
+      ))}
+    </ul>
+  );
+  const story = (
+    <>
+      <h3>{whyHeading}</h3>
+      {why.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+    </>
+  );
+  const pullQuote = quote ? (
+    <figure className="pt-club-quote">
+      <blockquote>
+        <p>{quote[locale]}</p>
+      </blockquote>
+      <figcaption>{quote.attribution}</figcaption>
+    </figure>
+  ) : null;
+
   return (
     <section
       className={`pt-partner-sec pt-club${mirrored ? " pt-club-alt" : ""}`}
@@ -91,6 +131,31 @@ export function PartnerSpotlight({ partner, locale, mirrored = false }) {
       aria-labelledby={`partner-title-${partner.id}`}
     >
       <div className="wrap">
+        {featureImg.wide ? (
+        <div className="pt-wide">
+          <div className="pt-wide-row">
+            <div className="pt-wide-photo ab-fade">
+              <img
+                src={featureImg.src}
+                alt={featureImg.alt[locale]}
+                width={featureImg.width}
+                height={featureImg.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="pt-club-copy ab-fade">
+              {heading}
+              <p className="pt-club-lede">{partner.summary[locale]}</p>
+              {ticks}
+            </div>
+          </div>
+          <div className="pt-wide-row pt-wide-more ab-fade">
+            <div className="pt-wide-story pt-club-about">{story}</div>
+            {pullQuote}
+          </div>
+        </div>
+        ) : (
         <div className={`pt-club-grid${mirrored ? " is-mirrored" : ""}`}>
           <div className="pt-club-media ab-fade">
             {featureImg.src && featureImg.slides?.length ? (
@@ -122,41 +187,14 @@ export function PartnerSpotlight({ partner, locale, mirrored = false }) {
           </div>
 
           <div className="pt-club-copy ab-fade">
-            <p className="pt-club-eyebrow">
-              {sport} · {en ? "UK partnership" : "Colaboración en Reino Unido"}
-            </p>
-            <h2 id={`partner-title-${partner.id}`}>
-              {lead ? `${lead} ` : null}
-              <span className="pt-club-accent">{accent || partner.name}</span>
-            </h2>
+            {heading}
             <p className="pt-club-lede">{partner.summary[locale]}</p>
-
-            <ul className="pt-club-ticks">
-              {facts.map((fact) => (
-                <li key={fact}>
-                  <span className="pt-club-tick" aria-hidden="true">✓</span>
-                  <span>{fact}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="pt-club-about">
-              <h3>{whyHeading}</h3>
-              {why.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-
-            {quote ? (
-              <figure className="pt-club-quote">
-                <blockquote>
-                  <p>{quote[locale]}</p>
-                </blockquote>
-                <figcaption>{quote.attribution}</figcaption>
-              </figure>
-            ) : null}
+            {ticks}
+            <div className="pt-club-about">{story}</div>
+            {pullQuote}
           </div>
         </div>
+        )}
       </div>
 
       {partner.images.gallery?.length ? (

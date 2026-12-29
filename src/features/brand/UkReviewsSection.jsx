@@ -1,4 +1,6 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { useMediaQuery } from "./hooks";
+import { useGentleDrift } from "./useGentleDrift";
 
 const REVIEWS = {
   en: {
@@ -7,6 +9,8 @@ const REVIEWS = {
       "Rated 4.8 out of 5 on Trustpilot from more than 58,000 reviews. Now we’re coming to Spain to do even better.",
     prevLabel: "Previous reviews",
     nextLabel: "Next reviews",
+    pauseLabel: "Pause the moving reviews",
+    playLabel: "Move the reviews",
     starsLabel: "5 out of 5 stars",
     ratingPrefix: "Rated ",
     ratingScore: "4.7 / 5",
@@ -65,6 +69,8 @@ const REVIEWS = {
       "Valorados con 4,8 sobre 5 en Trustpilot con más de 58.000 opiniones. Ahora llegamos a España para hacerlo aún mejor.",
     prevLabel: "Opiniones anteriores",
     nextLabel: "Siguientes opiniones",
+    pauseLabel: "Pausar el movimiento de las opiniones",
+    playLabel: "Mover las opiniones",
     starsLabel: "5 de 5 estrellas",
     ratingPrefix: "Valoración ",
     ratingScore: "4,7 / 5",
@@ -140,12 +146,12 @@ export function UkReviewsSection({ locale = "es" }) {
   const copy = REVIEWS[locale === "en" ? "en" : "es"];
   const trackRef = useRef(null);
 
-  const scrollTrack = (dir) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = Math.min(404, el.clientWidth * 0.85);
-    el.scrollBy({ left: dir * step, behavior: "smooth" });
-  };
+  const [playing, setPlaying] = useState(true);
+  // The cards drift slowly sideways, except for visitors who ask their device for less motion.
+  const loop = !useMediaQuery("(prefers-reduced-motion: reduce)");
+  const count = copy.items.length;
+  const step = useGentleDrift(trackRef, { count, loop, playing });
+  const cards = loop ? [...copy.items, ...copy.items] : copy.items;
 
   return (
     <section className="gx-reviews" id="opiniones" aria-labelledby="gx-reviews-title">
@@ -155,9 +161,9 @@ export function UkReviewsSection({ locale = "es" }) {
           <p>{copy.subtitle}</p>
         </div>
 
-        <div className="gx-reviews-track" ref={trackRef} tabIndex={0} aria-label={copy.heading}>
-          {copy.items.map((item) => (
-            <article className="gx-rev-card" key={`${item.author}-${item.title}`}>
+        <div className={`gx-reviews-track${loop ? " is-loop" : ""}`} ref={trackRef} tabIndex={0} aria-label={copy.heading}>
+          {cards.map((item, i) => (
+            <article className="gx-rev-card" key={`${item.author}-${i}`} aria-hidden={i >= count ? true : undefined}>
               <StarRow label={copy.starsLabel} size={17} />
               <h3>{item.title}</h3>
               <p className="gx-rev-body">{item.body}</p>
@@ -188,11 +194,23 @@ export function UkReviewsSection({ locale = "es" }) {
           </div>
 
           <div className="gx-reviews-nav">
+            {loop ? (
+              <button
+                type="button"
+                className="gx-rev-navbtn"
+                aria-label={playing ? copy.pauseLabel : copy.playLabel}
+                onClick={() => setPlaying(!playing)}
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d={playing ? "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" : "M8 5v14l11-7z"} />
+                </svg>
+              </button>
+            ) : null}
             <button
               type="button"
               className="gx-rev-navbtn"
               aria-label={copy.prevLabel}
-              onClick={() => scrollTrack(-1)}
+              onClick={() => step(-1)}
             >
               <img
                 src="/assets/reviews/arrow-prev.svg"
@@ -206,7 +224,7 @@ export function UkReviewsSection({ locale = "es" }) {
               type="button"
               className="gx-rev-navbtn"
               aria-label={copy.nextLabel}
-              onClick={() => scrollTrack(1)}
+              onClick={() => step(1)}
             >
               <img src="/assets/reviews/arrow-next.svg" alt="" width={20} height={20} />
             </button>

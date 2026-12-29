@@ -317,11 +317,10 @@ html {
   border-top: 1px solid #eceaf3;
 }
 .pt-club-about h3 {
-  margin: 0 0 8px;
-  font: 600 13px / 1.2 var(--f-body);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #5b5766;
+  margin: 0 0 14px;
+  font: 600 clamp(22px, 2vw, 26px) / 1.15 var(--f-display);
+  letter-spacing: -0.02em;
+  color: #071d26;
 }
 .pt-club-about p {
   margin: 0;
@@ -367,15 +366,79 @@ html {
   }
 }
 
-/* ---------- Partner photo row (PartnerGallery.jsx): glides sideways; swipe on phones and with reduced motion ---------- */
+/* ---------- Wide club layout: whole photo with the heading and facts beside it, story and quote below on the same columns ---------- */
+.pt-club:has(.pt-wide) {
+  padding: clamp(48px, 5vw, 72px) 0;
+}
+.pt-wide {
+  display: grid;
+  gap: clamp(32px, 3.6vw, 48px);
+}
+.pt-wide-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 4.5vw, 60px);
+  align-items: center;
+}
+.pt-wide-photo {
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f4f4f7;
+  box-shadow: 0 24px 48px -30px rgba(18, 12, 28, 0.32);
+}
+.pt-wide-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+}
+.pt-wide-more {
+  align-items: start;
+  padding-top: clamp(32px, 3.6vw, 48px);
+  border-top: 1px solid #eceaf3;
+}
+.pt-wide-story.pt-club-about {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px clamp(24px, 2.6vw, 36px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pt-wide-story.pt-club-about h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.pt-wide-story.pt-club-about p {
+  margin: 0;
+}
+.pt-wide-more .pt-club-quote {
+  margin: 0;
+}
+@media (max-width: 960px) {
+  .pt-wide-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+}
+@media (max-width: 640px) {
+  .pt-wide-story.pt-club-about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Partner photo row (PartnerGallery.jsx): glides sideways, and can be swiped on phones; still with reduced motion ---------- */
 .pt-gallery {
+  position: relative;
   --pt-gallery-gap: 16px;
   margin-top: clamp(48px, 6vw, 80px);
 }
 .pt-gallery-view {
   overflow-x: auto;
   scroll-snap-type: x proximity;
-  scroll-padding-inline: 20px;
+  scroll-padding-inline: 16px;
   scrollbar-width: none;
 }
 .pt-gallery-view::-webkit-scrollbar {
@@ -384,6 +447,10 @@ html {
 .pt-gallery-view:focus-visible {
   outline: 2px solid #7100f1;
   outline-offset: 4px;
+}
+/* Snapping to a photo would fight the gliding. */
+.pt-gallery-view.is-loop {
+  scroll-snap-type: none;
 }
 .pt-gallery-view.is-moving {
   overflow: hidden;
@@ -402,13 +469,13 @@ html {
 }
 .pt-gallery-set {
   margin: 0;
-  padding: 0 20px;
+  padding: 0 16px;
   list-style: none;
   display: flex;
   gap: var(--pt-gallery-gap);
 }
 /* Each set ends with one gap, so half the track is exactly one set and the loop has no jump. */
-.is-moving .pt-gallery-set {
+.is-loop .pt-gallery-set {
   padding: 0 var(--pt-gallery-gap) 0 0;
 }
 .pt-gallery-set li {
@@ -431,12 +498,16 @@ html {
     transform: translateX(-50%);
   }
 }
+/* The pause button sits on the photos, in line with the right edge of the text above. */
 .pt-gallery-controls {
+  position: absolute;
+  inset: auto 0 16px;
   display: flex;
   justify-content: flex-end;
-  margin-top: 20px;
+  pointer-events: none;
 }
 .pt-gallery-controls button {
+  pointer-events: auto;
   width: 44px;
   height: 44px;
   padding: 0;
@@ -444,23 +515,25 @@ html {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #e7e5ee;
-  color: #071d26;
+  background: rgba(18, 12, 28, 0.66);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background 0.2s ease, transform 0.1s ease-out;
 }
 @media (hover: hover) {
   .pt-gallery-controls button:hover {
-    background: #d9d5e5;
+    background: rgba(18, 12, 28, 0.85);
   }
 }
 .pt-gallery-controls button:active {
   transform: scale(0.94);
 }
 .pt-gallery-controls button:focus-visible {
-  outline: 2px solid #7100f1;
-  outline-offset: 3px;
+  outline: 2px solid #ffffff;
+  outline-offset: 0;
+  box-shadow: 0 0 0 5px #7100f1;
 }
 
 /* ---------- More than a logo (fan engagement cards) ---------- */

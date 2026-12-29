@@ -207,12 +207,16 @@ export const PARTNERS = [
           en: "Kit photo – pending",
         },
       },
+      // `wide` shows the whole photo in a landscape frame, with the wide section layout (PartnerSpotlight.jsx).
       feature: {
-        // TODO: needs approval — confirm final high-res 4:3 match/kit photo
-        src: "/assets/partner-exeter-chiefs.png",
+        // TODO: needs approval — confirm final high-res photo
+        src: "/assets/partner-exeter-handshake.jpg",
+        wide: true,
+        width: 1024,
+        height: 682,
         alt: {
-          es: "Colaboración entre Outfox Energy y Exeter Chiefs en Sandy Park",
-          en: "Outfox Energy and Exeter Chiefs partnership at Sandy Park",
+          es: "Representantes de Outfox Energy y Exeter Chiefs se dan la mano en el estadio Sandy Park",
+          en: "Outfox Energy and Exeter Chiefs representatives shaking hands at Sandy Park stadium",
         },
         placeholderLabel: {
           es: "Foto de partido / equipación – pendiente",

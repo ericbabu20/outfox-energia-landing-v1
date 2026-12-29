@@ -82,6 +82,7 @@
   color: #3a3a42;
   text-decoration: none;
   padding: 8px 4px;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 .ab-nav a:hover,

@@ -11,6 +11,7 @@ import {
   blogText,
   findArticle,
 } from "../../lib/i18n/blog";
+import { plain } from "../../lib/text";
 import { A, contact, SiteFooter } from "./BrandHome";
 import { BrandChat } from "./BrandChat";
 import { brandCopy } from "./copy";
@@ -19,9 +20,6 @@ import aboutCss from "./about.css?inline";
 import blogCss from "./blog.css?inline";
 
 const combinedCss = `${aboutCss}\n${blogCss}`;
-
-// Accent-insensitive normalisation so "energia" also finds "energía"
-const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 function SvgIcon({ size, paths }) {
   return (

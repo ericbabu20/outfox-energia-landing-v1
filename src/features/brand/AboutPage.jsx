@@ -213,7 +213,7 @@ export function AboutPage() {
         <AboutPartnerships partnerships={ab.partnerships} locale={locale} />
 
         {/* 8. Closing CTA */}
-        <EmailUpdatesBand copy={copy} locale={locale} className="ab-fade" onGetUpdates={openUpdates} />
+        <EmailUpdatesBand copy={copy} locale={locale} className="ab-fade" onGetUpdates={openUpdates} fox />
       </main>
 
       <UpdatesDialog {...dialogProps} locale={locale} />

@@ -2,6 +2,14 @@ export function privacyHref(locale) {
   return locale === "en" ? "/en/privacy" : "/es/privacidad";
 }
 
+export function aboutHref(locale) {
+  return locale === "en" ? "/sobre-nosotros?lang=en" : "/sobre-nosotros";
+}
+
+export function faqHref(locale) {
+  return locale === "en" ? "/en/faq" : "/preguntas-frecuentes";
+}
+
 export function legalNoticeHref(locale) {
   return locale === "en" ? "/en/legal-notice" : "/es/aviso-legal";
 }

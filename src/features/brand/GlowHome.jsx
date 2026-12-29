@@ -590,7 +590,7 @@ export function GlowHome({ locale }) {
                   className={heroCta === "button" ? "active" : ""}
                   onClick={() => setHeroCta("button")}
                 >
-                  Button
+                  V5
                 </button>
               </div>
             </div>
