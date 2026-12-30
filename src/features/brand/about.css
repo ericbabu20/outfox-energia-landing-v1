@@ -607,7 +607,7 @@
 
 /* ---------- 4. Our Story: The UK Experience ---------- */
 /* =========================================================
-   Section 4: Outfox Energía – simple roadmap (.ofx-tl, .ofx-rm)
+   Section 4: Outfox Energía – our story, a rising timeline (.ofx-tl, .ofx-step)
    ========================================================= */
 .ofx-tl {
   --ink: #001E28;
@@ -649,100 +649,191 @@
   margin: 0;
 }
 
-/* Phones: the stops stack down a vertical line, the numbered marker on the left. */
-.ofx-rm {
-  --marker: 48px;
-  position: relative;
+/* Each date sits on the same baseline. The stems rise in chronological order. */
+.ofx-tl__steps {
+  --badge: clamp(44px, 4.3vw, 56px);
+  --gap: clamp(20px, 2.6vw, 36px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: var(--gap);
   list-style: none;
-  margin: clamp(40px, 5vw, 64px) 0 0;
+  margin: 32px 0 0;
   padding: 0;
-  display: grid;
-  gap: 32px;
 }
-.ofx-rm::before {
-  content: "";
-  position: absolute;
-  left: calc(var(--marker) / 2 - 1px);
-  top: calc(var(--marker) / 2);
-  bottom: calc(var(--marker) / 2);
-  width: 2px;
-  background: var(--line);
-}
-.ofx-rm__stop {
-  --c: #7100F1;
-  --c-ink: var(--c);
+.ofx-step {
   position: relative;
-  display: grid;
-  grid-template-columns: var(--marker) minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
-/* The darker `ink` tone keeps the white number readable on every colour. */
-.ofx-rm__marker {
-  width: var(--marker);
-  height: var(--marker);
+.ofx-step__date {
+  order: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 400 clamp(1rem, 1.55vw, 1.25rem)/1.15 var(--f-display);
+}
+.ofx-step__year {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 6px;
+}
+.ofx-step__year small {
+  display: block;
+  color: var(--ink-2);
+  font: 400 0.6875rem/1.2 var(--f-body);
+}
+.ofx-step__icon {
   display: grid;
   place-items: center;
+  flex: none;
+  width: var(--badge);
+  height: var(--badge);
   border-radius: 50%;
-  background: var(--c-ink);
-  color: #ffffff;
-  font: 700 1rem / 1 var(--f-display);
-  font-variant-numeric: tabular-nums;
-  box-shadow: 0 0 0 6px #ffffff;
+  background: var(--ab-purple);
+  color: var(--ab-white);
 }
-.ofx-rm__body {
-  padding-top: 10px;
+.ofx-step__link {
+  position: absolute;
+  left: 100%;
+  bottom: calc(var(--badge) / 2);
+  translate: 0 50%;
+  width: var(--gap);
+  color: var(--ab-line);
 }
-.ofx-rm__when {
-  margin: 0 0 6px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--c-ink);
+.ofx-step__soon {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: var(--ab-purple);
+  background: #f3ecff;
+  font: 600 0.8125rem/1.2 var(--f-body);
 }
-.ofx-rm__title {
-  margin: 0 0 8px;
-  font-family: var(--f-display);
-  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+.ofx-step__title {
+  font: 400 clamp(1.25rem, 2vw, 1.625rem)/1.14 var(--f-display);
+  letter-spacing: -0.025em;
   text-wrap: balance;
+  margin: 0 0 8px;
 }
-.ofx-rm__text {
-  margin: 0;
-  max-width: 36ch;
-  font-size: 1rem;
-  line-height: 1.6;
+.ofx-step__text {
+  font-size: clamp(0.875rem, 1.15vw, 0.9375rem);
+  line-height: 1.5;
   color: var(--ink-2);
+  text-wrap: pretty;
+  max-width: 28ch;
+  margin: 0 auto;
+}
+.ofx-step__stem {
+  position: relative;
+  width: 4px;
+  height: calc(clamp(80px, 9vw, 120px) + var(--rise) * clamp(260px, 26vw, 360px));
+  margin: 32px auto 12px;
+  background: linear-gradient(var(--ab-purple), transparent);
+}
+.ofx-step__stem::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 7px solid var(--ab-purple);
+  background: var(--ab-white);
+}
+@media (min-width: 1024px) {
+  .ofx-tl__head {
+    max-width: min(56%, 640px);
+  }
+  .ofx-tl__steps {
+    margin-top: -48px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .ofx-tl__steps {
+    --badge: 40px;
+    --gap: 16px;
+  }
+}
+@media (min-width: 768px) {
+  .ofx-step {
+    container: story-step / inline-size;
+  }
+}
+/* Let long draft markers use the full column above a narrow date. */
+@container story-step (max-width: 148px) {
+  .ofx-step__year {
+    padding-inline: 4px;
+  }
+  .ofx-step__year small {
+    position: absolute;
+    bottom: calc(var(--badge) + 5px);
+    left: 0;
+    width: 100%;
+    background: var(--ab-white);
+  }
 }
 
-/* From 768px: the stops sit side by side on one horizontal line, markers on the line, text below. */
-@media (min-width: 768px) {
-  .ofx-rm {
-    --gap: clamp(24px, 4vw, 56px);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gap);
+/* On phones the icons and fading stems form a vertical timeline. */
+@media (max-width: 767.98px) {
+  .ofx-tl__steps {
+    display: block;
+    margin-top: 40px;
   }
-  /* The line runs from the first marker to the last one (the last marker sits at the start of the third column). */
-  .ofx-rm::before {
-    left: calc(var(--marker) / 2);
-    right: calc((100% - 2 * var(--gap)) / 3 - var(--marker) / 2);
-    top: calc(var(--marker) / 2 - 1px);
-    bottom: auto;
-    width: auto;
-    height: 2px;
+  .ofx-step {
+    align-items: flex-start;
+    text-align: left;
   }
-  .ofx-rm__stop {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+  .ofx-step:not(:last-child) {
+    padding-bottom: 36px;
   }
-  .ofx-rm__body {
-    padding-top: 0;
+  .ofx-step__date {
+    order: 0;
+    width: fit-content;
+    max-width: 100%;
+    flex-direction: row-reverse;
+  }
+  .ofx-step__year {
+    padding-inline: 14px 20px;
+  }
+  .ofx-step__year small {
+    display: inline;
+  }
+  .ofx-step__copy {
+    margin: 12px 0 0 calc(var(--badge) + 14px);
+  }
+  .ofx-step__text {
+    max-width: none;
+    font-size: 0.9375rem;
+  }
+  .ofx-step__link,
+  .ofx-step:last-child .ofx-step__stem {
+    display: none;
+  }
+  .ofx-step__stem {
+    position: absolute;
+    top: calc(var(--badge) + 20px);
+    bottom: 8px;
+    left: calc(var(--badge) / 2);
+    translate: -50%;
+    width: 3px;
+    height: auto;
+    margin: 0;
+  }
+  .ofx-step__stem::before {
+    width: 14px;
+    height: 14px;
+    border-width: 4px;
   }
 }
+
 .ab-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

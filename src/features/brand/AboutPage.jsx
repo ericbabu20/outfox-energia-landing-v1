@@ -206,8 +206,8 @@ export function AboutPage() {
         {/* 3. Founder's note */}
         <AboutFounderNote founder={ab.founder} />
 
-        {/* 4. Our story: the UK experience + stat tiles */}
-        <AboutStoryExperience story={ab.story} />
+        {/* 4. Our story: the UK experience, timeline */}
+        <AboutStoryExperience story={ab.story} locale={locale} />
 
         {/* 6. Partnerships summary cards -> Partnerships page */}
         <AboutPartnerships partnerships={ab.partnerships} locale={locale} />

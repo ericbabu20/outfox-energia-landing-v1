@@ -50,26 +50,7 @@ export const aboutCopy = {
       eyebrow: "Nuestra historia",
       heading: "Nuestra historia: la experiencia en Reino Unido",
       text: "Outfox nació en Reino Unido en 2017 con una misión: hacer que la energía sea más barata para todos. Desde entonces seguimos entre las comercializadoras más asequibles y fiables del mercado británico, poniendo siempre al cliente primero. Nuestro objetivo sigue siendo el mismo: ayudarte a ahorrar.",
-      milestones: [
-        {
-          id: "mission",
-          eyebrow: "2017 · Reino Unido",
-          title: "Nuestra misión: energía más barata",
-          body: "Nos propusimos que la energía del hogar fuera más barata, más justa y más fácil de entender.",
-        },
-        {
-          id: "growth",
-          eyebrow: "Crecimiento",
-          title: "Miles de hogares, el mismo compromiso",
-          body: "Construimos una comercializadora centrada en precios competitivos y atención cercana, sin letra pequeña.",
-        },
-        {
-          id: "spain",
-          eyebrow: "Ahora · España",
-          title: "Un nuevo capítulo",
-          body: "Traemos esa misma experiencia y forma de trabajar a los hogares de España con Outfox Energía.",
-        },
-      ],
+      // The milestones are in ourStory.js.
       officeImage: {
         // TODO: supply approved office building photo
         src: null,
@@ -226,26 +207,7 @@ export const aboutCopy = {
       eyebrow: "Our story",
       heading: "Our story: the UK experience",
       text: "Outfox started in the UK in 2017 on a mission to make energy cheaper for everyone. Since then we've stayed among the most affordable and reliable suppliers in the UK market, always putting customers first. Our goal is still the same: helping you save.",
-      milestones: [
-        {
-          id: "mission",
-          eyebrow: "2017 · UK",
-          title: "Our mission: cheaper energy",
-          body: "We set out to make home energy cheaper, fairer and easier to understand.",
-        },
-        {
-          id: "growth",
-          eyebrow: "Growing up",
-          title: "Thousands of homes, same promise",
-          body: "We built a supplier focused on competitive pricing and human support, with no small print.",
-        },
-        {
-          id: "spain",
-          eyebrow: "Now · Spain",
-          title: "A new chapter",
-          body: "We're bringing that same experience and straightforward approach to homes across Spain with Outfox Energía.",
-        },
-      ],
+      // The milestones are in ourStory.js.
       officeImage: {
         // TODO: supply approved office building photo
         src: null,

@@ -1,20 +1,8 @@
-/**
- * Colour for each milestone, keyed by the `id` in the i18n copy. `ink` is the AA-safe text tone of `color`.
- * Milestones without an entry here are left out.
- */
-const MILESTONE_COLORS = {
-  mission: { color: "#7100F1", ink: "#7100F1" },
-  growth: { color: "#3590F3", ink: "#1F65B5" },
-  spain: { color: "#1C7C54", ink: "#1C7C54" },
-};
+import { comingSoonLabel, ourStoryMilestones } from "../../../lib/i18n/ourStory";
+import { storyIcons } from "./storyIcons";
 
-/**
- * Section 4: Our story — a simple roadmap. From 768px the milestones sit side by side on a horizontal line;
- * below that they stack down a vertical line. Styles: .ofx-tl and .ofx-rm in about.css.
- */
-export function AboutStoryExperience({ story }) {
-  const milestones = (story.milestones || []).filter((m) => MILESTONE_COLORS[m.id]);
-
+export function AboutStoryExperience({ story, locale }) {
+  const last = ourStoryMilestones.length - 1;
   return (
     <section className="ofx-tl" id="historia" aria-labelledby="about-story-title">
       <div className="ofx-tl__inner">
@@ -26,25 +14,53 @@ export function AboutStoryExperience({ story }) {
           <p className="ofx-tl__lede">{story.text}</p>
         </header>
 
-        <ol className="ofx-rm ab-fade">
-          {milestones.map((m, i) => (
-            <li
-              key={m.id}
-              className="ofx-rm__stop"
-              style={{ "--c": MILESTONE_COLORS[m.id].color, "--c-ink": MILESTONE_COLORS[m.id].ink }}
-            >
-              <span className="ofx-rm__marker" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div className="ofx-rm__body">
-                <p className="ofx-rm__when">{m.eyebrow}</p>
-                <h3 className="ofx-rm__title">{m.title}</h3>
-                <p className="ofx-rm__text">{m.body}</p>
+        <ol className="ofx-tl__steps" role="list">
+          {ourStoryMilestones.map((item, index) => (
+            <li className="ofx-step" key={item.id} style={{ "--rise": index / Math.max(1, last) }}>
+              <div className="ofx-step__date">
+                <StoryYear year={item.year[locale]} />
+                <span className="ofx-step__icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d={storyIcons[item.icon]} />
+                  </svg>
+                </span>
               </div>
+              <div className="ofx-step__copy">
+                {item.current && <span className="ofx-step__soon">{comingSoonLabel[locale]}</span>}
+                <h3 className="ofx-step__title">{item.title[locale]}</h3>
+                <p className="ofx-step__text">{item.text[locale]}</p>
+              </div>
+              <span className="ofx-step__stem" aria-hidden="true" />
+              {index < last && (
+                <svg className="ofx-step__link" viewBox="0 0 36 14" fill="currentColor" aria-hidden="true">
+                  <path d="M0 0h9l6 7-6 7H0l6-7zm11 0h9l6 7-6 7h-9l6-7zm11 0h9l5 7-5 7h-9l6-7z" />
+                </svg>
+              )}
             </li>
           ))}
         </ol>
       </div>
     </section>
+  );
+}
+
+// Keep the draft marker visible without shrinking the year itself.
+function StoryYear({ year }) {
+  const marker = "[PLACEHOLDER] ";
+  const draft = year.startsWith(marker);
+  return (
+    <span className="ofx-step__year">
+      {draft && <small>{marker}</small>}
+      {draft ? year.slice(marker.length) : year}
+    </span>
   );
 }
